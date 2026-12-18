@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f5f7">
 <title>Mockup v4.2 · PC รายการจ็อบ + เปิดจ็อบ · RTV FORM (Consignment)</title>
-<meta name="claude:search" content="Mockup แอปมือถือติดตามการคืนสินค้า RTV แบ่ง 4 ขั้น: PC เปิดจ็อบ, ขนส่ง/คลังรับของ ถ่ายรูป, ตรวจเอกสาร และส่งบัญชี. กรอกฟอร์ม แก้ช่องฟอร์มเองได้ เลือกจ็อบรวมเป็นใบนำส่ง. โหมดมืด/สว่าง มีแถบเมนูล่าง. ข้อมูลในหน้าเป็นตัวอย่างสมมติ.">
+<meta name="claude:search" content="Mockup แอปมือถือติดตามการคืนสินค้า RTV แบ่ง 4 ขั้น: PC เปิดจ็อบ, ขนส่ง/คลังรับของ ถ่ายรูป, ตรวจเอกสาร และส่งบัญชี. กรอกฟอร์ม แก้ช่องฟอร์มเองได้ เลือกจ็อบรวมเป็นใบนำส่ง. ปรับขนาดตัวอักษรได้ มีแถบเมนูล่าง. ข้อมูลในหน้าเป็นตัวอย่างสมมติ.">
 <style>
 :root[data-theme="dark"]{--bg:#11141a;--panel:#171a21;--panel2:#1d212b;--line:#262b36;--ink:#e5e7eb;--mut:#8b93a1;--pri:#06c755;--warnbg:#3a1d1d;--infobg:#172238;--okbg:#0f2a1a;--ambbg:#3a2a10;--paper:#2a2712;--pline:#5c5426;--shadow:0 8px 30px rgba(0,0,0,.5)}
 :root[data-theme="light"]{--bg:#f4f5f7;--panel:#fff;--panel2:#f1f3f6;--line:#dfe3e8;--ink:#1f2937;--mut:#6b7280;--pri:#059b45;--warnbg:#fde8e8;--infobg:#e8f0fe;--okbg:#e3f8ec;--ambbg:#fff4dc;--paper:#fff6b0;--pline:#c9b84a;--shadow:0 8px 30px rgba(0,0,0,.13)}
@@ -144,6 +144,11 @@ table.it tfoot td{padding:5px;font-weight:700;background:var(--panel2)}
 .bnav .ic{font-size:19px;line-height:1.15}
 .bnav button.on{color:var(--ink);font-weight:700;background:var(--panel2)}
 .bnav button.on::before{content:'';position:absolute;top:-4px;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--nc)}
+#top,#role,#vsw,#vbar,#scr,#act,#donecard{zoom:var(--fz,1)}
+.bnav .fz{flex:1.3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--mut);min-height:52px}
+.bnav .fz div{display:flex;gap:4px}
+.bnav .fz button{flex:0 0 auto;min-height:0;width:34px;height:30px;padding:0;font-size:18px;font-weight:800;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px}
+.bnav .fz button:disabled{opacity:.35}
 .bnav .badge{position:absolute;top:2px;left:calc(50% + 5px);min-width:17px;padding:0 4px;border-radius:9px;background:var(--bad);color:#fff;font-size:10px;font-weight:700;line-height:16px}
 .mst{display:flex;gap:3px;margin-top:6px}.mst span{flex:1;text-align:center;font-size:10.5px;padding:2px 0;border-radius:5px;background:var(--panel2);color:var(--mut)}
 .mst span.d{background:var(--okbg);color:var(--ok);font-weight:700}.mst span.c{background:color-mix(in srgb,var(--tr) 22%,var(--panel2));color:var(--ink);font-weight:700}.mst span.r{background:var(--warnbg);color:var(--bad)}
@@ -217,7 +222,6 @@ pre.js{background:var(--panel2);border-radius:10px;padding:10px;font-size:11.5px
 <div class="done" id="done" onclick="if(event.target===this)closeModal()"><div class="card" id="donecard"></div></div>
 <script>
 const $=id=>document.getElementById(id);
-window.confirm=m=>{setTimeout(()=>toast('✓ '+String(m).split('\n')[0]),50);return true};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const n=v=>+String(v||'').replace(/[^\d.]/g,'')||0,fmt=x=>(+x||0).toLocaleString('th-TH');
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2400)}
@@ -293,8 +297,11 @@ function goStep(x){if(x===1){PCV='list';EDIT=null}FED=null;MODE='fill';DMODE='us
 const STTL={1:'ขั้น 1 · จัดทำ (PC)<small>Mockup v4 · เปิดจ็อบ RTV · ทำได้ 3 แบบ A / B / C</small>',2:'ขั้น 2 · รับของ<small>ขนส่ง/คลัง · ถ่ายรูป + ข้อมูลการรับ + กดรับเอกสาร</small>',
  3:'ขั้น 3 · ตรวจ 📄<small>ขนส่ง/คลัง · นับกล่อง · บันทึกปัญหา · ตรวจใบ RTV</small>',4:'ขั้น 4 · ส่ง บช<small>ขนส่ง/คลัง · ส่งจ็อบที่ผ่านการตรวจให้บัญชี</small>'};
 const BN=[{v:'ADMIN',ic:'👑',t:'ภาพรวม',c:'var(--pri)'},{v:'PC',ic:'🟣',t:'PC',c:'var(--pc)'},{v:'TR',ic:'🟠',t:'ขนส่ง',c:'var(--tr)'},{v:'AC',ic:'🔵',t:'บัญชี',c:'var(--ac)'},{v:'more',ic:'☰',t:'เพิ่มเติม',c:'var(--mut)'}];
+let FZ=(()=>{try{return +localStorage.getItem('rtv-v4-fz')||1}catch(e){return 1}})();
+function setFz(d){FZ=Math.round(Math.min(1.5,Math.max(.8,FZ+d))*10)/10;try{localStorage.setItem('rtv-v4-fz',FZ)}catch(e){}document.documentElement.style.setProperty('--fz',FZ);drawNav()}
+document.documentElement.style.setProperty('--fz',FZ);
 function drawNav(st){const cn={PC:stCount(1),TR:stCount(2)+stCount(3)+stCount(4),AC:stCount(4)},on=ROLE;
-  $('bnav').innerHTML=BN.map(b=>`<button data-v="${b.v}" class="${b.v===on?'on':''}" style="--nc:${b.c}" onclick="navGo('${b.v}')"><span class="ic">${b.ic}</span>${b.t}${cn[b.v]?`<span class="badge">${cn[b.v]}</span>`:''}</button>`).join('')}
+  $('bnav').innerHTML=BN.map(b=>b.v==='more'?`<div class="fz" data-v="more"><div><button title="ลดขนาดตัวอักษร" ${FZ<=.8?'disabled':''} onclick="setFz(-.1)">−</button><button title="เพิ่มขนาดตัวอักษร" ${FZ>=1.5?'disabled':''} onclick="setFz(.1)">＋</button></div>ตัวอักษร ${Math.round(FZ*100)}%</div>`:`<button data-v="${b.v}" class="${b.v===on?'on':''}" style="--nc:${b.c}" onclick="navGo('${b.v}')"><span class="ic">${b.ic}</span>${b.t}${cn[b.v]?`<span class="badge">${cn[b.v]}</span>`:''}</button>`).join('')}
 function navGo(v){if(RSTEPS[v]){ROLE=v;return goStep(RSTEPS[v][0])}toast(v==='ADMIN'?'หน้าภาพรวม ยังไม่มีใน mockup นี้':'เมนูเพิ่มเติม ยังไม่มีใน mockup นี้')}
 function render(keep){const y=$('scr').scrollTop;const st=stepOf();
   if(!RSTEPS[ROLE].includes(st)){const f=RSTEPS[ROLE][0];VAR=f===1?LASTPC:{2:'D',3:'E',4:'F'}[f];return render(keep)}
