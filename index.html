@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="th" data-theme="dark">
+<html lang="th" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11141a">
+<meta name="theme-color" content="#f4f5f7">
 <title>Mockup v4.2 · PC รายการจ็อบ + เปิดจ็อบ · RTV FORM (Consignment)</title>
 <meta name="claude:search" content="Mockup แอปมือถือติดตามการคืนสินค้า RTV แบ่ง 4 ขั้น: PC เปิดจ็อบ, ขนส่ง/คลังรับของ ถ่ายรูป, ตรวจเอกสาร และส่งบัญชี. กรอกฟอร์ม แก้ช่องฟอร์มเองได้ เลือกจ็อบรวมเป็นใบนำส่ง. โหมดมืด/สว่าง มีแถบเมนูล่าง. ข้อมูลในหน้าเป็นตัวอย่างสมมติ.">
 <style>
@@ -742,7 +742,7 @@ const csvQ=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
 function csvOf(ids){const rows=[['เลขจ็อบ','เลขที่ RTV','เล่มที่','รหัสสาขา','สาขา','วันที่ส่งคืน','จำนวนกล่อง','ราคารวม (บาท)','ผู้รับของ','วันที่รับ','ผู้ตรวจ','วันที่ตรวจ','แก้ไขก่อนส่ง']];
   ids.forEach(id=>{const j=JOBS.find(x=>x.id===id);if(j)rows.push([j.id,j.data.doc,j.data.book,j.data.brcode,j.data.brname,j.data.retdate,boxN(j),n(j.data.total_amt),j.rcv.by,j.rcv.at,(j.chk||{}).by,(j.chk||{}).at,(j.edits||[]).map(e=>e.at+' '+e.by+': '+e.f.join('/')).join(' | ')])});
   return rows.map(r=>r.map(csvQ).join(',')).join('\r\n')}
-function dlCsv(name,ids){const t=csvOf(ids);modal(`<h3><span>⬇ ${esc(name)}</span><button class="btn sm" onclick="closeModal()">✕</button></h3><div class="mut">หน้าตัวอย่างนี้ดาวน์โหลดไฟล์ไม่ได้ · กดคัดลอกแล้ววางใน Excel</div><textarea id="csvT" class="inp mono" style="width:100%;height:180px" readonly>${esc(t.split('\r\n').map(l=>l.slice(1,-1).split('","').join('\t')).join('\n'))}</textarea><button class="btn pc" style="margin-top:8px;width:100%" onclick="navigator.clipboard.writeText($('csvT').value).then(()=>toast('คัดลอกแล้ว'),()=>{$('csvT').select();toast('เลือกข้อความแล้ว กด Ctrl+C')})">📋 คัดลอก</button>`)}
+function dlCsv(name,ids){const b=new Blob(['\ufeff'+csvOf(ids)],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}
 function rF(){$('scr').className='scr';if(FED)return rFEdit();
   const list=JOBS.filter(x=>x.stage==='send');SEL=new Set([...SEL].filter(id=>list.some(j=>j.id===id)));
   const sel=list.filter(j=>SEL.has(j.id)),sb=sel.reduce((a,j)=>a+boxN(j),0),sa=sel.reduce((a,j)=>a+n(j.data.total_amt),0);
