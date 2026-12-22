@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Return Follow-Up · ส่วนงาน</title>
+<style>
+:root[data-theme="dark"]{--bg:#11141a;--panel:#171a21;--panel2:#1d212b;--line:#262b36;--ink:#e5e7eb;--mut:#8b93a1;--pri:#06c755;--empty:#2a2f3b;--hdr:#2f2a12;--hdrline:#5c4f17;--hdrink:#fde68a;--shadow:0 8px 30px rgba(0,0,0,.5)}
+:root[data-theme="light"]{--bg:#f4f5f7;--panel:#ffffff;--panel2:#f1f3f6;--line:#e2e5ea;--ink:#1f2937;--mut:#6b7280;--pri:#059b45;--empty:#e6e8ec;--hdr:#fef7d6;--hdrline:#f3dc7a;--hdrink:#7a4b0c;--shadow:0 8px 30px rgba(0,0,0,.15)}
+:root{--pc:#8b5cf6;--tr:#f59e0b;--ac:#3b82f6;--ok:#16a34a;--bad:#ef4444}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:8px;padding:10px 16px 6px;max-width:1180px;margin:0 auto}
+.title{font-weight:700;font-size:15px;flex:1}
+.title small{display:block;font-weight:400;color:var(--mut);font-size:11px}
+.iconbtn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 9px;cursor:pointer}
+.nav{display:flex;gap:2px;overflow-x:auto;padding:0 12px;max-width:1180px;margin:0 auto}
+.nav button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 11px;cursor:pointer;color:var(--mut);white-space:nowrap}
+.nav button.on{color:var(--ink);font-weight:600;border-color:var(--nc,var(--pri))}
+.nav .badge{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;margin-left:4px;font-weight:700}
+.tsw{display:flex;gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px;font-size:12px}
+.tsw button{border:0;background:none;border-radius:6px;padding:4px 8px;cursor:pointer;color:var(--mut)}
+.tsw button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.25);font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:14px 16px 90px}
+.narrow{max-width:560px;margin:0 auto}
+.pagehead{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.pagehead h2{margin:0;font-size:17px;flex:1}
+.pagehead .who{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 11px;cursor:pointer;font-size:13px}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.chip .n{opacity:.75;margin-left:4px}
+.search{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:10px}
+.card.click{cursor:pointer}.card.click:hover{border-color:var(--mut)}
+.crow{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.docno{font-weight:700}
+.sub{color:var(--mut);font-size:12px}
+.pill{font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap;font-weight:600;color:#fff}
+.grp{font-size:13px;font-weight:700;margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.grp .cnt{color:var(--mut);font-weight:400}
+.grp i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.segbar{display:flex;gap:3px;margin-top:8px}
+.seg{flex:1;height:11px;border-radius:3px;background:var(--empty)}
+.seg.cur{background:transparent;outline:2px dashed var(--mut);outline-offset:-2px;animation:pulse 1.4s infinite}
+.seg.cur.warn{outline-color:var(--bad)}
+@keyframes pulse{50%{opacity:.45}}
+.btn{border:0;border-radius:9px;padding:9px 12px;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--pri);color:#fff}
+.btn.ghost{background:var(--panel2);border:1px solid var(--line)}
+.btn.danger{background:transparent;border:1px solid var(--bad);color:var(--bad)}
+.btn.ok{background:var(--ok);color:#fff;flex:1}.btn.no{background:var(--bad);color:#fff;flex:1}
+.btn.sm{padding:6px 10px;font-size:13px}
+.act{margin-top:9px;display:flex;gap:8px;align-items:center}
+.ck{width:18px;height:18px;accent-color:var(--pri)}
+.empty{color:var(--mut);text-align:center;padding:26px 10px;border:1px dashed var(--line);border-radius:12px}
+.stamp{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.stamp b{color:var(--ink);font-weight:600}
+.bulk{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:none;gap:10px;align-items:center;box-shadow:var(--shadow);z-index:6;width:min(540px,calc(100vw - 24px))}
+.bulk.show{display:flex}.bulk span{flex:1}
+/* kpi + table */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;border-top:3px solid var(--kc,var(--line))}
+.kpi.on{outline:2px solid var(--pri)}
+.kpi .v{font-size:21px;font-weight:700}.kpi .l{font-size:12px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:1fr 320px;gap:12px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:12px;background:var(--panel2);position:sticky;top:0}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--panel2)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.minibar{display:flex;gap:2px;width:170px}.minibar .seg{height:10px;margin:0}
+.red{color:var(--bad);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.panel h3{margin:0 0 4px;font-size:14px}
+.hb{display:grid;grid-template-columns:92px 1fr 64px;gap:6px;align-items:center;font-size:12px;margin:6px 0}
+.hb .tr{height:10px;background:var(--empty);border-radius:4px;overflow:hidden}
+.hb .fl{height:100%;border-radius:4px}
+.hb .vv{text-align:right;font-variant-numeric:tabular-nums}
+/* sheet */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}
+.sheet{background:var(--panel);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 16px 20px;box-shadow:var(--shadow)}
+@media(min-width:700px){.overlay{align-items:center}.sheet{border-radius:16px}}
+.sheet h3{margin:0 0 10px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.f{margin-bottom:10px}
+.f label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+.f input,.f select,.f textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.f input[readonly]{opacity:.8}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.hdrbox{background:var(--hdr);border:1px solid var(--hdrline);color:var(--hdrink);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+.kv span:nth-child(odd){opacity:.75}
+.timebox{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:9px 11px;margin-bottom:10px;font-size:13px}
+.timebox .big{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.warnbox{border:1px solid var(--bad);color:var(--bad);border-radius:8px;padding:6px 9px;font-size:12px;margin-top:6px}
+.vt{margin-left:6px}
+.vs{position:relative;padding:0 0 14px 24px;border-left:3px solid var(--empty)}
+.vs:last-child{border-left-color:transparent}
+.vs.done{border-left-color:var(--c)}
+.vs .vd{position:absolute;left:-9px;top:0;width:15px;height:15px;border-radius:50%;background:var(--empty);border:3px solid var(--panel)}
+.vs.done .vd{background:var(--c)}
+.vs.cur .vd{background:var(--panel);box-shadow:0 0 0 2px var(--mut);animation:pulse 1.4s infinite}
+.vs .vn{font-weight:600}.vs.todo .vn{color:var(--mut);font-weight:400}
+.vs .vx{font-size:12px;margin-top:2px}
+.gap{display:inline-block;font-size:11px;border-radius:5px;padding:0 6px;background:var(--panel2);border:1px solid var(--line);color:var(--mut);margin-left:6px}
+.gap.slow{border-color:var(--bad);color:var(--bad)}
+.tag{display:inline-block;font-size:11px;border-radius:5px;padding:0 6px;font-weight:600;color:#fff}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;z-index:30;display:none;gap:12px;align-items:center;font-size:13px;box-shadow:var(--shadow)}
+.toast.show{display:flex}.toast button{background:none;border:0;color:var(--pri);font-weight:700;cursor:pointer}
+.note{font-size:12px;color:var(--mut);margin:14px 0 4px;line-height:1.6}
+.login{max-width:380px;margin:30px auto}
+.deptgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.deptbtn{border:2px solid var(--line);background:var(--panel2);border-radius:12px;padding:12px;cursor:pointer;text-align:left}
+.deptbtn.on{border-color:var(--dc)}
+.deptbtn b{display:block}.deptbtn small{color:var(--mut)}
+.mtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="title">Work Follow-Up · ระบบติดตามงานคืนสินค้า <small>mockup แยกตามส่วนงาน · ข้อมูลสมมุติ · บันทึกวันที่+เวลาทุกขั้น</small></div>
+    <div class="tsw" id="tvar" title="วิธีบันทึกเวลา">
+      <button data-v="A">⏱ A อัตโนมัติ</button><button data-v="B">✏️ B แก้เวลาได้</button>
+    </div>
+    <button class="iconbtn" id="resetBtn" title="รีเซ็ตข้อมูลตัวอย่าง">↺</button>
+    <button class="iconbtn" id="themeBtn" title="สลับโหมด">☀️</button>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</header>
+<main id="main"></main>
+<div class="bulk" id="bulk"><span id="bulkTxt"></span><button class="btn ghost sm" id="bulkClr">ล้าง</button><button class="btn pri sm" id="bulkGo">ยืนยันทั้งหมด</button></div>
+<div class="overlay" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"><span id="toastMsg"></span><button id="toastUndo">ยกเลิก</button></div>
+
+<script>
+// ===== Master (T1–T6 สมมุติ รอแอนส่งของจริง) =====
+const CHAIN={ROB:{en:'Robinson',th:'โรบินสัน'},SSP:{en:'Supersports',th:'ซูเปอร์สปอร์ต'},TMA:{en:'The Mall',th:'เดอะมอลล์'},CEN:{en:'Central',th:'เซ็นทรัล'},EVT:{en:'Event',th:'อีเวนต์'}};
+const BRANCH={RS:{en:'Rangsit',th:'รังสิต'},BK:{en:'Bangkae',th:'บางแค'},R2:{en:'Rama 2',th:'พระรามสอง'},OUT:{en:'Off-site',th:'นอกสถานที่'}};
+const TYPE={EN:'EN',N1:'N1',E1:'E1',E2:'E2',E3:'E3',E5:'E5'};
+const STATUS={NM:'ปกติ',CE:'จบรายการ',CC:'ปิดเคาน์เตอร์'};
+const EMP={E001:{n:'ต่อ',p:'PC'},E002:{n:'สมชาย',p:'MG'},E003:{n:'วิภา',p:'SM'},E004:{n:'ฝน',p:'PC'},E005:{n:'กิตติ',p:'MG'},E006:{n:'มานพ',p:'SM'},E007:{n:'แอน',p:'PC'},E008:{n:'ปุ้ย',p:'SM'}};
+const COUNTER={
+ C001:{chain:'ROB',branch:'RS',type:'EN',cat:'เคาน์เตอร์',mg:'E002',sm:['E003','E008'],pc:['E001','E004']},
+ C002:{chain:'SSP',branch:'BK',type:'E1',cat:'จัดรายการ',mg:'E005',sm:['E006'],pc:['E007']},
+ C003:{chain:'TMA',branch:'BK',type:'EN',cat:'เคาน์เตอร์',mg:'E005',sm:['E006'],pc:['E001']},
+ C004:{chain:'CEN',branch:'R2',type:'N1',cat:'เคาน์เตอร์',mg:'E002',sm:['E003'],pc:['E004']},
+ C005:{chain:'EVT',branch:'OUT',type:'E5',cat:'จัดรายการ',mg:'E005',sm:['E008'],pc:['E007']}
+};
+const DEPT={PC:{n:'PC',c:'var(--pc)',ic:'🟣'},TR:{n:'ขนส่ง/คลัง',c:'var(--tr)',ic:'🟠'},AC:{n:'บัญชี',c:'var(--ac)',ic:'🔵'},ADMIN:{n:'แอดมิน',c:'var(--pri)',ic:'👑'}};
+const STEPS=[
+ {k:1,n:'PC จัดทำเอกสาร',s:'จัดทำ',d:'PC',sla:24},
+ {k:2,n:'ขนส่งเข้ารับสินค้า',s:'รับของ',d:'TR',sla:48},
+ {k:3,n:'ตรวจเช็คสินค้าคืน',s:'ตรวจ',d:'TR',in:1,sla:48},
+ {k:4,n:'ส่งเอกสารให้บัญชี',s:'ส่ง บช',d:'TR',sla:24},
+ {k:5,n:'ออกเอกสาร CN',s:'CN',d:'AC',in:1,sla:48},
+ {k:6,n:'ส่งเอกสารเข้าห้าง',s:'เข้าห้าง',d:'PC',sla:48},
+ {k:7,n:'PC รับเอกสาร',s:'PC รับ',d:'PC',in:1,sla:48},
+ {k:8,n:'GR สแตมป์',s:'GR',d:'AC',sla:72},
+ {k:9,n:'เช็คสถานะ GR (สูงสุด 4 ครั้ง)',s:'เช็ค GR',d:'AC',in:1,sla:72},
+ {k:10,n:'ประมาณการรับเงิน',s:'ประมาณ',d:'AC',in:1,sla:48},
+ {k:11,n:'ได้รับเงินแล้ว (สำเร็จ)',s:'สำเร็จ',d:'AC',in:1,sla:720}
+];
+const USERS={TR:['สมศักดิ์ (ขนส่ง)','นิด (คลัง)'],AC:['กี้ (บัญชี)','เมย์ (บัญชี)']};
+// ===== time helpers: ทุกขั้นเก็บ ISO datetime =====
+const H=3600e3,D=24*H;
+const pad=n=>String(n).padStart(2,'0');
+const fdt=t=>{if(!t)return'';const d=new Date(t);return `${d.getDate()}.${d.getMonth()+1}.${pad((d.getFullYear()+543)%100)} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const fd=t=>{if(!t)return'';const d=new Date(t);return `${d.getDate()}.${d.getMonth()+1}.${pad((d.getFullYear()+543)%100)}`};
+const toLocalInput=t=>{const d=new Date(t);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const dur=ms=>{if(ms<0)ms=0;const m=Math.round(ms/60e3);if(m<60)return m+' นาที';const h=Math.floor(m/60);if(h<24)return h+' ชม. '+(m%60?m%60+' น.':'');const d=Math.floor(h/24);return d+' วัน'+(h%24?' '+h%24+' ชม.':'')};
+const money=n=>n==null||n===''?'-':Number(n).toLocaleString('th-TH');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let rnd=7;const rand=()=>(rnd=(rnd*9301+49297)%233280)/233280;
+
+// ===== seed =====
+let docs,log,nextId,logId;
+function seed(){
+ rnd=7;docs=[];log=[];nextId=100;logId=1;
+ const now=Date.now();
+ const gaps=[0,30,22,5,40,26,30,60,40,30,400]; // ชม.โดยเฉลี่ยระหว่างขั้น
+ const rows=[
+  ['12345788','C001','NM',20,{m:0,l:2,k:66},60000,10,['NO','NO','OK']],
+  ['12345789','C001','CE',9,{m:0,l:2,k:66},60000,4],
+  ['5689019','C002','CC',22,{m:0,l:2,k:66},60000,8,['NO']],
+  ['12345790','C003','NM',0.3,{m:0,l:1,k:24},21800,1],
+  ['11107','C005','NM',34,{m:6,l:0,k:36},21240,11,['OK']],
+  ['12345791','C004','NM',15,{m:1,l:1,k:40},35500,6,null,{m:1,l:1,k:38}],
+  ['12345792','C001','NM',4,{m:0,l:3,k:90},81000,2],
+  ['12345786','C003','NM',12,{m:0,l:1,k:30},27000,5],
+  ['5689020','C002','CE',30,{m:0,l:2,k:50},42000,8,['NO','NO','NO','NO']],
+  ['12345793','C004','NM',2,{m:0,l:1,k:12},9800,1],
+  ['12345794','C001','NM',6,{m:0,l:2,k:44},38500,3],
+  ['5689021','C002','NM',13,{m:0,l:1,k:20},16400,7]
+ ];
+ rows.forEach(([docNo,counter,status,daysAgo,qty,value,upto,checks,qty3])=>{
+  const c=COUNTER[counter];
+  let t=now-daysAgo*D;t-=t%(60e3);
+  const doc={id:nextId++,docNo,counter,status,docDate:t,qty,value,shipOut:t+D,remark:'',s:{},checks:[]};
+  const by=k=>STEPS[k-1].d==='PC'?EMP[c.pc[0]].n:USERS[STEPS[k-1].d][Math.floor(rand()*2)];
+  for(let k=1;k<=Math.min(upto,8);k++){
+   if(k>1)t+=gaps[k-1]*H*(0.5+rand());
+   if(t>now-20*60e3){break}
+   const st={t,rec:t,by:by(k)};
+   if(k===3)st.qty=qty3||{...qty};
+   if(k===5)st.cn='CN'+(680000+doc.id);
+   if(k===7)st.rcv='คุณจันทร์ (ห้าง)';
+   doc.s[k]=st;addLog(doc,k,'DO',st,null,true);
+  }
+  (checks||[]).forEach(r=>{t+=gaps[8]*H*(0.5+rand());if(t>now)t=now-3600e3;const ch={t,rec:t,r,note:r==='NO'?'ห้างยังไม่บันทึกรับ':'',by:by(9)};doc.checks.push(ch);addLog(doc,9,'DO',ch,null,true)});
+  if(upto>=10){t+=gaps[9]*H;const st={t,rec:t,est:t+18*D,amt:value,by:by(10)};doc.s[10]=st;addLog(doc,10,'DO',st,null,true)}
+  if(upto>=11){t=Math.min(doc.s[10].est,now-D);const st={t,rec:t,amt:value,by:by(11)};doc.s[11]=st;addLog(doc,11,'DO',st,null,true)}
+  docs.push(doc);
+ });
+ log.sort((a,b)=>b.rec-a.rec);
+}
+function valText(k,v){
+ if(!v)return'';
+ if(k===1)return `${qtyTxt(v.qty)} · ${money(v.value)} บ.`;
+ if(k===3)return qtyTxt(v.qty);
+ if(k===5)return v.cn;
+ if(k===7)return 'ผู้รับ: '+v.rcv;
+ if(k===9)return v.r+(v.note?' · '+v.note:'');
+ if(k===10)return `คาดได้ ${fd(v.est)} · ${money(v.amt)} บ.`;
+ if(k===11)return `ได้จริง ${money(v.amt)} บ.`;
+ return'';
+}
+function addLog(doc,k,act,v,reason,silent){
+ const e={id:logId++,rec:v?.rec??Date.now(),ev:v?.t??Date.now(),user:v?.by||cur_user(),dept:k?STEPS[k-1].d:'PC',docId:doc.id,docNo:doc.docNo,k,act,val:act==='DO'?valText(k,k===1?{qty:doc.qty,value:doc.value}:v):'',reason:reason||''};
+ if(silent)log.push(e);else log.unshift(e);
+}
+const qtyTxt=q=>q?`${q.m} มัด ${q.l} ลัง ${q.k} คู่`:'';
+
+// ===== logic =====
+const isDone=(doc,k)=>k===9?doc.checks.some(c=>c.r==='OK'):!!doc.s[k];
+const curK=doc=>{for(const st of STEPS)if(!isDone(doc,st.k))return st.k;return 12};
+const stepOf=k=>STEPS[k-1];
+const stepTime=(doc,k)=>k===9?(doc.checks.find(c=>c.r==='OK')?.t):doc.s[k]?.t;
+function lastTime(doc){let t=doc.docDate;STEPS.forEach(st=>{const x=stepTime(doc,st.k);if(x)t=Math.max(t,x)});doc.checks.forEach(c=>t=Math.max(t,c.t));return t}
+const idleMs=doc=>curK(doc)>11?0:Date.now()-lastTime(doc);
+function warns(doc){
+ const w=[];
+ if(doc.s[3]&&doc.s[3].qty){const a=doc.qty,b=doc.s[3].qty;if(a.m!==b.m||a.l!==b.l||a.k!==b.k)w.push('จำนวนตรวจนับไม่ตรงกับ PC')}
+ if(doc.s[11]&&+doc.s[11].amt!==+doc.value)w.push('เงินที่ได้ไม่ตรงมูลค่า');
+ if(doc.checks.length>=4&&!isDone(doc,9))w.push('เช็ค GR NO ครบ 4 ครั้ง');
+ const c=curK(doc);if(c<=11&&idleMs(doc)>stepOf(c).sla*H)w.push('เกินเวลาเป้าหมายขั้น "'+stepOf(c).s+'" ('+dur(idleMs(doc))+')');
+ return w;
+}
+const ctr=doc=>{const c=COUNTER[doc.counter];return `${doc.counter} · ${CHAIN[c.chain].th} ${BRANCH[c.branch].th}`};
+
+// ===== state =====
+let state={view:'login',pcUser:'E001',trUser:USERS.TR[0],acUser:USERS.AC[0],tvar:'A',filter:'all',q:'',logDept:'all',mtab:'T1',sel:new Set(),pcTab:'todo',loginDept:'PC'};
+function cur_user(){const v=state.view;if(v==='PC')return EMP[state.pcUser].n;if(v==='TR')return state.trUser;if(v==='AC')return state.acUser;return 'พี่ประเสริฐ'}
+const canDo=(doc,k)=>{const st=stepOf(k);if(!st||state.view!==st.d)return false;if(st.d==='PC')return COUNTER[doc.counter].pc.includes(state.pcUser);return true};
+
+// ===== nav =====
+const VIEWS=[
+ {id:'login',n:'🔐 Login'},
+ {id:'ADMIN',n:'👑 พี่ประเสริฐ',c:'var(--pri)'},
+ {id:'PC',n:'🟣 PC',c:'var(--pc)'},
+ {id:'TR',n:'🟠 ขนส่ง/คลัง',c:'var(--tr)'},
+ {id:'AC',n:'🔵 บัญชี',c:'var(--ac)'},
+ {id:'log',n:'📜 ประวัติเวลา'},
+ {id:'master',n:'⚙️ Master'}
+];
+function pendingCount(dept){return docs.filter(d=>{const k=curK(d);if(k>11||stepOf(k).d!==dept)return false;if(dept==='PC')return COUNTER[d.counter].pc.includes(state.pcUser);return true}).length}
+function renderNav(){
+ document.getElementById('nav').innerHTML=VIEWS.map(v=>{const n=['PC','TR','AC'].includes(v.id)?pendingCount(v.id):0;
+  return `<button data-v="${v.id}" class="${state.view===v.id?'on':''}" style="--nc:${v.c||'var(--pri)'}">${v.n}${n?`<span class="badge">${n}</span>`:''}</button>`}).join('');
+ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{state.view=b.dataset.v;state.sel.clear();render()});
+ document.querySelectorAll('#tvar button').forEach(b=>b.classList.toggle('on',b.dataset.v===state.tvar));
+}
+function render(){renderNav();const m=document.getElementById('main');
+ ({login:vLogin,ADMIN:vAdmin,PC:vPC,TR:vDept,AC:vDept,log:vLog,master:vMaster})[state.view](m);renderBulk()}
+
+// ===== bars =====
+function segbar(doc,cls='segbar'){
+ const c=curK(doc),w=warns(doc).length;
+ return `<div class="${cls}">${STEPS.map(st=>{const done=isDone(doc,st.k);
+  const red=done&&((st.k===3&&warns(doc).some(x=>x.startsWith('จำนวน')))||(st.k===11&&warns(doc).some(x=>x.startsWith('เงิน'))));
+  return `<div class="seg ${!done&&st.k===c?'cur'+(w?' warn':''):''}" title="${st.n}${done?' · '+fdt(stepTime(doc,st.k)):''}" style="${done?'background:'+(red?'var(--bad)':DEPT[st.d].c):''}"></div>`}).join('')}</div>`;
+}
+function stagePill(doc){const k=curK(doc);if(k>11)return `<span class="pill" style="background:var(--ok)">สำเร็จ</span>`;const st=stepOf(k);return `<span class="pill" style="background:${DEPT[st.d].c}">ค้าง ${DEPT[st.d].n} · ${st.s}</span>`}
+
+// ===== LOGIN =====
+function vLogin(m){
+ const d=state.loginDept;
+ m.innerHTML=`<div class="login">
+  <div class="card" style="padding:18px">
+   <h2 style="margin:0 0 4px;font-size:18px">เข้าสู่ระบบ</h2>
+   <div class="sub" style="margin-bottom:14px">เลือกส่วนงาน แล้วใส่รหัส · รอบแรกใช้รหัสรายฝ่าย PC ใช้รหัสพนักงาน</div>
+   <div class="deptgrid">${['PC','TR','AC','ADMIN'].map(k=>`<button class="deptbtn ${d===k?'on':''}" data-d="${k}" style="--dc:${DEPT[k].c}"><b>${DEPT[k].ic} ${k==='ADMIN'?'พี่ประเสริฐ':DEPT[k].n}</b><small>${{PC:'เปิดจ็อบ · ส่งเข้าห้าง · รับเอกสาร',TR:'รับของ · ตรวจนับ · ส่งบัญชี',AC:'CN · GR · เช็ค · รับเงิน',ADMIN:'ดูทุกบิล · ย้อนขั้นได้'}[k]}</small></button>`).join('')}</div>
+   <div class="f"><label>${d==='PC'?'รหัสพนักงาน':'รหัสฝ่าย'}</label>
+    ${d==='PC'?`<select id="lgUser">${Object.entries(EMP).filter(([,e])=>e.p==='PC').map(([id,e])=>`<option value="${id}" ${id===state.pcUser?'selected':''}>${id} · ${e.n}</option>`).join('')}</select>`:
+     d==='ADMIN'?`<input value="admin" readonly>`:`<select id="lgUser">${USERS[d].map(u=>`<option ${u===state[d==='TR'?'trUser':'acUser']?'selected':''}>${u}</option>`).join('')}</select>`}</div>
+   <div class="f"><label>รหัสผ่าน / PIN</label><input type="password" value="1234"></div>
+   <button class="btn pri" style="width:100%" id="lgGo">เข้าสู่ระบบ</button>
+   <div class="note">• ทุกปุ่มที่กดหลังล็อกอิน ระบบจะบันทึก <b>วันที่ + เวลา + ชื่อผู้กด</b> ให้เอง<br>• ${d==='TR'||d==='AC'?'ฝ่ายนี้ใช้รหัสฝ่ายเดียว แต่ให้เลือกชื่อตอนเข้า เพื่อให้ประวัติรู้ว่าใครกด':'PC เห็นเฉพาะเคาน์เตอร์ที่ผูกกับตัวเองใน Master T1'}</div>
+  </div></div>`;
+ m.querySelectorAll('.deptbtn').forEach(b=>b.onclick=()=>{state.loginDept=b.dataset.d;render()});
+ m.querySelector('#lgGo').onclick=()=>{const u=m.querySelector('#lgUser')?.value;
+  if(d==='PC')state.pcUser=u;else if(d==='TR')state.trUser=u;else if(d==='AC')state.acUser=u;
+  state.view=d;render();toast('เข้าสู่ระบบ: '+cur_user()+' · '+fdt(Date.now()))};
+}
+
+// ===== DOC CARD (dept pages) =====
+function docCard(doc,opts={}){
+ const k=curK(doc),st=stepOf(k),can=k<=11&&canDo(doc,k),w=warns(doc);
+ const bulkable=can&&!st.in&&opts.bulk;
+ return `<div class="card">
+  <div class="crow"><div style="display:flex;gap:8px;align-items:center">${bulkable?`<input type="checkbox" class="ck" data-sel="${doc.id}" ${state.sel.has(doc.id)?'checked':''}>`:''}<span class="docno">#${esc(doc.docNo)}</span></div>${stagePill(doc)}</div>
+  <div class="sub">${ctr(doc)} · ${qtyTxt(doc.qty)} · ${money(doc.value)} บ.</div>
+  ${segbar(doc)}
+  <div class="stamp" style="margin-top:6px">ขั้นก่อนหน้าเสร็จ <b>${fdt(lastTime(doc))}</b> · รอมาแล้ว <b class="${k<=11&&idleMs(doc)>st.sla*H?'red':''}">${dur(idleMs(doc))}</b>${k<=11?` · เป้า ${st.sla} ชม.`:''}</div>
+  ${w.length?`<div class="warnbox">⚠ ${w.join(' · ')}</div>`:''}
+  <div class="act">
+   <button class="btn ghost sm" data-open="${doc.id}">ดูไทม์ไลน์</button>
+   ${can?`<button class="btn pri sm" style="flex:1" data-do="${doc.id}">${st.in?'📝':'✓'} ${st.n}</button>`:''}
+  </div></div>`;
+}
+function wire(m){
+ m.querySelectorAll('[data-open]').forEach(b=>b.onclick=e=>{e.stopPropagation();openDetail(+b.dataset.open)});
+ m.querySelectorAll('[data-do]').forEach(b=>b.onclick=e=>{e.stopPropagation();openStep(+b.dataset.do)});
+ m.querySelectorAll('[data-sel]').forEach(b=>b.onchange=()=>{const id=+b.dataset.sel;b.checked?state.sel.add(id):state.sel.delete(id);renderBulk()});
+ m.querySelectorAll('[data-row]').forEach(r=>r.onclick=()=>openDetail(+r.dataset.row));
+}
+
+// ===== PC =====
+function vPC(m){
+ const mine=docs.filter(d=>COUNTER[d.counter].pc.includes(state.pcUser));
+ const todo=mine.filter(d=>{const k=curK(d);return k<=11&&stepOf(k).d==='PC'});
+ const rest=mine.filter(d=>!todo.includes(d));
+ const myCtr=Object.keys(COUNTER).filter(c=>COUNTER[c].pc.includes(state.pcUser));
+ m.innerHTML=`<div class="narrow">
+  <div class="pagehead"><h2>🟣 PC · ${EMP[state.pcUser].n}</h2>
+   <select class="who" id="pcU">${Object.entries(EMP).filter(([,e])=>e.p==='PC').map(([id,e])=>`<option value="${id}" ${id===state.pcUser?'selected':''}>${id} ${e.n}</option>`).join('')}</select></div>
+  <div class="sub" style="margin:-6px 0 10px">เคาน์เตอร์ของฉัน: ${myCtr.map(c=>c+' '+CHAIN[COUNTER[c].chain].th).join(', ')}</div>
+  <button class="btn pri" style="width:100%;padding:12px" id="newJob">+ เปิดจ็อบใหม่ (ขั้นที่ 1)</button>
+  <div class="chips" style="margin-top:12px">
+   <button class="chip ${state.pcTab==='todo'?'on':''}" data-t="todo">รอฉันทำ<span class="n">${todo.length}</span></button>
+   <button class="chip ${state.pcTab==='all'?'on':''}" data-t="all">บิลของฉันทั้งหมด<span class="n">${mine.length}</span></button>
+  </div>
+  ${state.pcTab==='todo'?
+   (todo.length?groupBy(todo):`<div class="empty">ไม่มีงานค้างที่ PC 🎉</div>`):
+   mine.sort((a,b)=>lastTime(b)-lastTime(a)).map(d=>docCard(d)).join('')}
+  ${state.pcTab==='todo'&&rest.length?`<div class="note">บิลของฉันที่อยู่ฝ่ายอื่น ${rest.length} ใบ — ดูได้ในแท็บ "บิลของฉันทั้งหมด"</div>`:''}
+ </div>`;
+ m.querySelector('#pcU').onchange=e=>{state.pcUser=e.target.value;render()};
+ m.querySelector('#newJob').onclick=openNew;
+ m.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{state.pcTab=b.dataset.t;render()});
+ wire(m);
+}
+function groupBy(list,bulk){
+ const ks=[...new Set(list.map(curK))].sort((a,b)=>a-b);
+ return ks.map(k=>{const st=stepOf(k);const L=list.filter(d=>curK(d)===k).sort((a,b)=>idleMs(b)-idleMs(a));
+  return `<div class="grp"><i style="background:${DEPT[st.d].c}"></i>ขั้น ${k} · ${st.n} <span class="cnt">${L.length} ใบ ${!st.in&&bulk?'· เลือกหลายใบกดทีเดียวได้':''}</span></div>${L.map(d=>docCard(d,{bulk})).join('')}`}).join('');
+}
+
+// ===== TR / AC =====
+function vDept(m){
+ const dept=state.view,key=dept==='TR'?'trUser':'acUser';
+ const todo=docs.filter(d=>{const k=curK(d);return k<=11&&stepOf(k).d===dept});
+ const today=new Date();today.setHours(0,0,0,0);
+ const doneToday=log.filter(e=>e.dept===dept&&e.act==='DO'&&e.rec>=+today);
+ const mySteps=STEPS.filter(s=>s.d===dept);
+ m.innerHTML=`<div class="narrow">
+  <div class="pagehead"><h2>${DEPT[dept].ic} ${DEPT[dept].n}</h2>
+   <select class="who" id="du">${USERS[dept].map(u=>`<option ${u===state[key]?'selected':''}>${u}</option>`).join('')}</select></div>
+  <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+   <div class="kpi" style="--kc:${DEPT[dept].c}"><div class="v">${todo.length}</div><div class="l">รอฉันทำ</div></div>
+   <div class="kpi" style="--kc:var(--bad)"><div class="v">${todo.filter(d=>idleMs(d)>stepOf(curK(d)).sla*H).length}</div><div class="l">เกินเวลาเป้าหมาย</div></div>
+   <div class="kpi" style="--kc:var(--ok)"><div class="v">${doneToday.length}</div><div class="l">ทำแล้ววันนี้</div></div>
+  </div>
+  <div class="sub" style="margin-bottom:4px">ขั้นของฝ่ายนี้: ${mySteps.map(s=>`${s.k}.${s.s}${s.in?' 📝':''}`).join(' → ')} <span style="opacity:.7">(📝 = ต้องกรอกข้อมูล)</span></div>
+  ${todo.length?groupBy(todo,true):`<div class="empty">ไม่มีงานค้างที่${DEPT[dept].n} 🎉</div>`}
+  <div class="grp">🕘 ฉันทำล่าสุด</div>
+  ${log.filter(e=>e.dept===dept).slice(0,6).map(e=>`<div class="card click" data-row="${e.docId}" style="padding:8px 12px"><div class="crow"><span><b>#${esc(e.docNo)}</b> · ${e.act==='UNDO'?'↩ ย้อน ':''}${stepOf(e.k).s}</span><span class="stamp"><b>${fdt(e.rec)}</b></span></div><div class="sub">${esc(e.user)}${e.val?' · '+esc(e.val):''}</div></div>`).join('')||'<div class="empty">ยังไม่มี</div>'}
+ </div>`;
+ m.querySelector('#du').onchange=e=>{state[key]=e.target.value;render()};
+ wire(m);
+}
+
+// ===== ADMIN =====
+function vAdmin(m){
+ const pend=dp=>docs.filter(d=>{const k=curK(d);return k<=11&&stepOf(k).d===dp});
+ const follow=docs.filter(d=>warns(d).length),done=docs.filter(d=>curK(d)>11);
+ const waitMoney=docs.filter(d=>curK(d)<=11).reduce((a,d)=>a+d.value,0);
+ const F={all:docs,PC:pend('PC'),TR:pend('TR'),AC:pend('AC'),warn:follow,done};
+ const q=state.q.trim().toLowerCase();
+ let list=F[state.filter].filter(d=>!q||[d.docNo,d.counter,ctr(d),d.s[5]?.cn||''].join(' ').toLowerCase().includes(q));
+ list=list.sort((a,b)=>idleMs(b)-idleMs(a));
+ // avg duration per step
+ const avg=STEPS.slice(1).map(st=>{const xs=[];docs.forEach(d=>{const a=st.k===9?d.s[8]?.t:stepTime(d,st.k-1),b=stepTime(d,st.k);if(a&&b)xs.push(b-a)});return{st,v:xs.length?xs.reduce((x,y)=>x+y,0)/xs.length:0,n:xs.length}});
+ const mx=Math.max(...avg.map(a=>a.v),1);
+ const kp=(id,v,l,c)=>`<div class="kpi ${state.filter===id?'on':''}" data-f="${id}" style="--kc:${c}"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+ m.innerHTML=`
+  <div class="pagehead"><h2>👑 พี่ประเสริฐ · ภาพรวมทุกบิล</h2><span class="stamp">อัปเดต <b id="clock">${fdt(Date.now())}</b></span><button class="btn ghost sm" id="csv">⬇ CSV (มีเวลาทุกขั้น)</button></div>
+  <div class="kpis">
+   ${kp('all',docs.length,'ทั้งหมด','var(--line)')}${kp('PC',F.PC.length,'ค้าง PC','var(--pc)')}${kp('TR',F.TR.length,'ค้างขนส่ง/คลัง','var(--tr)')}${kp('AC',F.AC.length,'ค้างบัญชี','var(--ac)')}${kp('warn',follow.length,'ต้องตาม','var(--bad)')}${kp('done',done.length,'สำเร็จ','var(--ok)')}
+   <div class="kpi" style="--kc:var(--ac);cursor:default"><div class="v" style="font-size:17px">${money(waitMoney)}</div><div class="l">มูลค่ารอรับเงิน (บ.)</div></div>
+  </div>
+  <div class="cols"><div>
+   <input class="search" id="q" placeholder="ค้นหา เลขที่เอกสาร / เคาน์เตอร์ / ห้าง / CN" value="${esc(state.q)}">
+   <div class="tw"><table><thead><tr><th>เลขที่</th><th>เคาน์เตอร์</th><th class="num">มูลค่า</th><th>ไทม์ไลน์ 11 ขั้น</th><th>ค้างที่</th><th>เคลื่อนไหวล่าสุด</th><th class="num">นิ่งมา</th></tr></thead><tbody>
+   ${list.map(d=>{const k=curK(d),w=warns(d);return `<tr data-row="${d.id}"><td><b>${esc(d.docNo)}</b>${w.length?' <span class="red" title="'+esc(w.join(' · '))+'">⚠</span>':''}</td><td>${ctr(d)}</td><td class="num">${money(d.value)}</td><td>${segbar(d,'minibar')}</td><td>${k>11?'<span style="color:var(--ok)">สำเร็จ</span>':`<span style="color:${DEPT[stepOf(k).d].c}">●</span> ${stepOf(k).s}`}</td><td class="stamp">${fdt(lastTime(d))}</td><td class="num ${k<=11&&idleMs(d)>stepOf(k).sla*H?'red':''}">${k>11?'-':dur(idleMs(d))}</td></tr>`}).join('')||'<tr><td colspan="7" class="sub">ไม่พบ</td></tr>'}
+   </tbody></table></div>
+   <div class="note">คลิกแถวเพื่อดูไทม์ไลน์พร้อมเวลา · ⚠ = ต้องตาม · ตัวแดงในช่อง "นิ่งมา" = เกินเวลาเป้าหมายของขั้นนั้น</div>
+  </div><div>
+   <div class="panel"><h3>⏱ เวลาเฉลี่ยแต่ละขั้น</h3><div class="sub">นับจากขั้นก่อนหน้าเสร็จ → ขั้นนี้เสร็จ · เส้นยาวสุด = คอขวด</div>
+    ${avg.map(a=>`<div class="hb"><span>${a.st.k}. ${a.st.s}</span><div class="tr"><div class="fl" style="width:${a.v/mx*100}%;background:${a.v>a.st.sla*H?'var(--bad)':DEPT[a.st.d].c}"></div></div><span class="vv">${a.n?dur(a.v).replace(/ \d+ น\.$/,''):'-'}</span></div>`).join('')}
+   </div>
+   <div class="panel"><h3>📜 ความเคลื่อนไหวล่าสุด</h3>
+    ${log.slice(0,8).map(e=>`<div style="padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;cursor:pointer" data-row="${e.docId}"><span class="stamp"><b>${fdt(e.rec)}</b></span> <span style="color:${DEPT[e.dept].c}">●</span> ${esc(e.user)}<br>${e.act==='UNDO'?'↩ ย้อน ':''}#${esc(e.docNo)} · ${stepOf(e.k).s}${e.val?' · '+esc(e.val):''}</div>`).join('')}
+    <button class="btn ghost sm" style="margin-top:8px;width:100%" id="goLog">ดูประวัติทั้งหมด</button>
+   </div>
+  </div></div>`;
+ m.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{state.filter=b.dataset.f;render()});
+ const qi=m.querySelector('#q');qi.oninput=()=>{state.q=qi.value;render();const n=document.getElementById('q');n.focus();n.setSelectionRange(n.value.length,n.value.length)};
+ m.querySelector('#csv').onclick=exportCSV;
+ m.querySelector('#goLog').onclick=()=>{state.view='log';render()};
+ wire(m);
+}
+function exportCSV(){
+ const head=['No','เลขที่เอกสาร','COUNTER','CHAIN','BRANCH','TYPE','STATUS','มัด','ลัง','คู่','มูลค่า',...STEPS.flatMap(s=>s.k===9?['STATUS-1','STATUS-2','STATUS-3','STATUS-4']:[`${s.k}.${s.s} (วันเวลา)`,`${s.k}.ผู้กด`]),'CN','ได้รับเงิน'];
+ const rows=docs.map((d,i)=>{const c=COUNTER[d.counter];return [i+1,d.docNo,d.counter,CHAIN[c.chain].en,BRANCH[c.branch].en,c.type,STATUS[d.status],d.qty.m,d.qty.l,d.qty.k,d.value,
+  ...STEPS.flatMap(s=>s.k===9?[0,1,2,3].map(j=>d.checks[j]?d.checks[j].r+' '+fdt(d.checks[j].t):''):[fdt(d.s[s.k]?.t),d.s[s.k]?.by||'']),d.s[5]?.cn||'',d.s[11]?.amt||'']});
+ const csv='﻿'+[head,...rows].map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='return-followup.csv';a.click();
+}
+
+// ===== LOG =====
+function vLog(m){
+ const q=state.q.trim().toLowerCase();
+ const L=log.filter(e=>(state.logDept==='all'||e.dept===state.logDept||(state.logDept==='UNDO'&&e.act==='UNDO'))&&(!q||[e.docNo,e.user,e.val].join(' ').toLowerCase().includes(q)));
+ m.innerHTML=`<div class="pagehead"><h2>📜 ประวัติเวลา (Audit log)</h2><span class="sub">ทุกการกด · ย้อน · แก้เวลา ถูกเก็บถาวร ลบไม่ได้</span></div>
+  <div class="chips">${[['all','ทั้งหมด'],['PC','🟣 PC'],['TR','🟠 ขนส่ง/คลัง'],['AC','🔵 บัญชี'],['UNDO','↩ เฉพาะการย้อน']].map(([k,n])=>`<button class="chip ${state.logDept===k?'on':''}" data-d="${k}">${n}</button>`).join('')}</div>
+  <input class="search" id="q" placeholder="ค้นหา เลขที่ / ชื่อผู้กด / ค่า" value="${esc(state.q)}">
+  <div class="tw"><table><thead><tr><th>เวลาที่บันทึก</th><th>เวลาที่เกิดจริง</th><th>ผู้กด</th><th>ฝ่าย</th><th>เลขที่</th><th>ขั้น</th><th>การกระทำ</th><th>ข้อมูล / เหตุผล</th></tr></thead><tbody>
+  ${L.slice(0,200).map(e=>{const back=Math.abs(e.rec-e.ev)>10*60e3;return `<tr data-row="${e.docId}"><td class="stamp"><b>${fdt(e.rec)}</b></td><td class="stamp ${back?'red':''}">${back?fdt(e.ev)+' ✏️':'= เดียวกัน'}</td><td>${esc(e.user)}</td><td><span style="color:${DEPT[e.dept].c}">●</span> ${DEPT[e.dept].n}</td><td><b>${esc(e.docNo)}</b></td><td>${e.k}. ${stepOf(e.k).s}</td><td>${e.act==='DO'?'<span style="color:var(--ok)">✓ ทำ</span>':e.act==='UNDO'?'<span class="red">↩ ย้อน</span>':'＋ สร้าง'}</td><td style="white-space:normal;min-width:180px">${esc(e.val)}${e.reason?`<div class="sub">เหตุผล: ${esc(e.reason)}</div>`:''}</td></tr>`}).join('')||'<tr><td colspan="8" class="sub">ไม่พบ</td></tr>'}
+  </tbody></table></div>
+  <div class="note">"เวลาที่บันทึก" = เวลาที่กดปุ่มจริงในระบบ (แก้ไม่ได้) · "เวลาที่เกิดจริง" ต่างกันเฉพาะแบบ B ที่ผู้ใช้แก้เวลาย้อนหลัง จะขึ้นตัวแดง ✏️ พร้อมเหตุผล</div>`;
+ m.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{state.logDept=b.dataset.d;render()});
+ const qi=m.querySelector('#q');qi.oninput=()=>{state.q=qi.value;render();const n=document.getElementById('q');n.focus();n.setSelectionRange(n.value.length,n.value.length)};
+ wire(m);
+}
+
+// ===== MASTER =====
+function vMaster(m){
+ const T={
+  T1:{n:'T1 เคาน์เตอร์',h:['COUNTER','CHAIN','BRANCH','TYPE','ประเภท','MG','SM','PC'],r:Object.entries(COUNTER).map(([k,c])=>[k,c.chain,c.branch,c.type,c.cat,EMP[c.mg].n,c.sm.map(x=>EMP[x].n).join(', '),c.pc.map(x=>EMP[x].n).join(', ')])},
+  T2:{n:'T2 Chain',h:['รหัส','EN','TH'],r:Object.entries(CHAIN).map(([k,v])=>[k,v.en,v.th])},
+  T3:{n:'T3 Branch',h:['รหัส','EN','TH'],r:Object.entries(BRANCH).map(([k,v])=>[k,v.en,v.th])},
+  T4:{n:'T4 Type',h:['รหัส'],r:Object.keys(TYPE).map(k=>[k])},
+  T5:{n:'T5 พนักงาน',h:['รหัส','ชื่อ','ตำแหน่ง'],r:Object.entries(EMP).map(([k,v])=>[k,v.n,v.p])},
+  T6:{n:'T6 Status',h:['รหัส','ความหมาย'],r:Object.entries(STATUS).map(([k,v])=>[k,v])},
+  T7:{n:'⏱ เวลาเป้าหมาย (SLA)',h:['ขั้น','ฝ่าย','เป้าหมาย (ชม.)'],r:STEPS.map(s=>[s.k+'. '+s.n,DEPT[s.d].n,s.sla])}
+ };
+ const t=T[state.mtab];
+ m.innerHTML=`<div class="pagehead"><h2>⚙️ ตาราง Master</h2><button class="btn ghost sm" id="imp">⬆ นำเข้าจาก Excel</button><button class="btn pri sm" id="add">+ เพิ่มแถว</button></div>
+  <div class="mtabs">${Object.entries(T).map(([k,v])=>`<button class="chip ${state.mtab===k?'on':''}" data-m="${k}">${v.n}</button>`).join('')}</div>
+  <div class="tw"><table><thead><tr>${t.h.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody style="cursor:default">${t.r.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="note">ข้อมูลสมมุติ รอแอนส่งตาราง Master จริง · ${state.mtab==='T7'?'เวลาเป้าหมายใช้คำนวณตัวแดง "เกินเวลา" ในทุกหน้า ปรับได้ทีละขั้น':'แก้ T1 (ย้าย PC ไปเคาน์เตอร์อื่น) มีผลกับสิทธิ์การเห็นบิลของ PC ทันที'}</div>`;
+ m.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{state.mtab=b.dataset.m;render()});
+ m.querySelector('#imp').onclick=()=>toast('mockup: ของจริงเลือกไฟล์ .xlsx แล้วระบบเทียบก่อนนำเข้า',true);
+ m.querySelector('#add').onclick=()=>toast('mockup: ของจริงเปิดฟอร์มเพิ่มแถว',true);
+}
+
+// ===== SHEETS =====
+const ov=document.getElementById('ov'),sheet=document.getElementById('sheet');
+ov.onclick=e=>{if(e.target===ov)closeSheet()};
+function closeSheet(){ov.classList.remove('show')}
+function hdrBox(doc){const c=COUNTER[doc.counter];return `<div class="hdrbox"><div class="kv">
+ <span>เคาน์เตอร์</span><b>${doc.counter} · ${c.cat}</b><span>ห้าง/สาขา</span><b>${CHAIN[c.chain].th} ${BRANCH[c.branch].th} · ${c.type}</b>
+ <span>MG / SM</span><b>${EMP[c.mg].n} / ${c.sm.map(x=>EMP[x].n).join(', ')}</b><span>PC</span><b>${c.pc.map(x=>EMP[x].n).join(', ')}</b>
+ <span>สถานะ</span><b>${STATUS[doc.status]}</b><span>จำนวน · มูลค่า</span><b>${qtyTxt(doc.qty)} · ${money(doc.value)} บ.</b>
+ <span>ส่งของออกสาขา</span><b>${fd(doc.shipOut)}</b>${doc.remark?`<span>Remark</span><b>${esc(doc.remark)}</b>`:''}</div></div>`}
+function openDetail(id){
+ const doc=docs.find(d=>d.id===id),c=curK(doc);let prev=null;
+ const rows=STEPS.map(st=>{
+  const done=isDone(doc,st.k),t=stepTime(doc,st.k),s=doc.s[st.k];
+  let gap='';if(done&&prev&&st.k>1){const g=t-prev;gap=`<span class="gap ${g>st.sla*H?'slow':''}">+${dur(g)}</span>`}
+  if(done)prev=t;
+  let extra='';
+  if(st.k===9&&doc.checks.length)extra=doc.checks.map((ch,i)=>`<div class="vx">ครั้งที่ ${i+1}: <span class="tag" style="background:${ch.r==='OK'?'var(--ok)':'var(--bad)'}">${ch.r}</span> <span class="stamp">${fdt(ch.t)} · ${esc(ch.by)}</span>${ch.note?' · '+esc(ch.note):''}</div>`).join('');
+  else if(s){const v=valText(st.k,st.k===1?{qty:doc.qty,value:doc.value}:s);extra=v?`<div class="vx">${esc(v)}</div>`:''}
+  const back=s&&Math.abs(s.rec-s.t)>10*60e3?`<div class="vx red">✏️ แก้เวลา · กดจริง ${fdt(s.rec)}${s.reason?' · '+esc(s.reason):''}</div>`:'';
+  return `<div class="vs ${done?'done':st.k===c?'cur':'todo'}" style="--c:${DEPT[st.d].c}"><div class="vd"></div>
+   <div class="vn">${st.k}. ${st.n} <span class="sub">· ${DEPT[st.d].n}</span></div>
+   ${done&&st.k!==9?`<div class="stamp"><b>${fdt(t)}</b> · ${esc(s.by)}${gap}</div>`:done?`<div class="stamp"><b>${fdt(t)}</b>${gap}</div>`:st.k===c?`<div class="stamp">รอมา ${dur(idleMs(doc))} · เป้า ${st.sla} ชม.</div>`:''}
+   ${extra}${back}</div>`}).join('');
+ const total=c>11?doc.s[11].t-doc.s[1].t:Date.now()-doc.s[1].t;
+ const canUndo=lastDoneK(doc)&&(state.view==='ADMIN'||canDo(doc,lastDoneK(doc))||(state.view===stepOf(lastDoneK(doc)).d&&stepOf(lastDoneK(doc)).d!=='PC'));
+ sheet.innerHTML=`<h3><span>#${esc(doc.docNo)} ${stagePill(doc)}</span><button class="iconbtn" id="x">✕</button></h3>
+  ${hdrBox(doc)}
+  <div class="timebox">⏱ ใช้เวลารวม <b>${dur(total)}</b> ${c>11?'(เปิดจ็อบ → ได้เงิน)':'นับจากเปิดจ็อบ ยังไม่จบ'}</div>
+  ${warns(doc).length?`<div class="warnbox" style="margin-bottom:10px">⚠ ${warns(doc).join(' · ')}</div>`:''}
+  <div class="vt">${rows}</div>
+  <div class="act">${c<=11&&canDo(doc,c)?`<button class="btn pri" style="flex:1" id="go">${stepOf(c).in?'📝':'✓'} ${stepOf(c).n}</button>`:''}
+   ${canUndo?`<button class="btn danger" id="undo">↩ ย้อนขั้น ${lastDoneK(doc)}</button>`:''}</div>
+  ${state.view==='ADMIN'?'<div class="note">พี่ประเสริฐดูได้ทุกบิล และย้อนขั้นได้ แต่กดทำแทนฝ่ายอื่นไม่ได้</div>':''}`;
+ ov.classList.add('show');
+ sheet.querySelector('#x').onclick=closeSheet;
+ sheet.querySelector('#go')?.addEventListener('click',()=>openStep(id));
+ sheet.querySelector('#undo')?.addEventListener('click',()=>askUndo(doc));
+}
+function lastDoneK(doc){if(doc.s[10]||doc.s[11]){return doc.s[11]?11:10}if(doc.checks.length)return 9;let m=0;for(let k=1;k<=8;k++)if(doc.s[k])m=k;return m}
+function timeField(){
+ const now=toLocalInput(Date.now());
+ if(state.tvar==='A')return `<div class="timebox">เวลาที่จะบันทึก <span class="sub">(ระบบลงให้ แก้ไม่ได้)</span><div class="big" id="tick">${fdt(Date.now())}</div><div class="sub">ผู้กด: ${esc(cur_user())}</div></div>`;
+ return `<div class="timebox"><div class="grid2"><div class="f" style="margin:0"><label>วันเวลาที่ทำจริง (แก้ได้)</label><input type="datetime-local" id="evt" value="${now}" max="${now}"></div>
+  <div class="f" style="margin:0"><label>ผู้กด</label><input value="${esc(cur_user())}" readonly></div></div>
+  <div class="f" id="rsnBox" style="margin:8px 0 0;display:none"><label>เหตุผลที่แก้เวลา (บังคับ)</label><input id="rsn" placeholder="เช่น ไปรับของจริงตั้งแต่เมื่อวาน ลืมกด"></div>
+  <div class="sub" style="margin-top:4px">ระบบเก็บเวลากดจริงไว้ด้วยเสมอ ถ้าแก้เวลาจะขึ้น ✏️ ในประวัติ</div></div>`;
+}
+function readTime(){
+ if(state.tvar==='A')return{t:Date.now(),reason:''};
+ const v=sheet.querySelector('#evt').value,t=new Date(v).getTime(),diff=Math.abs(Date.now()-t)>10*60e3;
+ const reason=sheet.querySelector('#rsn')?.value.trim()||'';
+ if(t>Date.now()+60e3){toast('ห้ามลงเวลาในอนาคต',true);return null}
+ if(diff&&!reason){toast('ใส่เหตุผลที่แก้เวลาก่อน',true);sheet.querySelector('#rsnBox').style.display='block';return null}
+ return{t,reason:diff?reason:''};
+}
+function wireTime(){const e=sheet.querySelector('#evt');if(e)e.oninput=()=>{sheet.querySelector('#rsnBox').style.display=Math.abs(Date.now()-new Date(e.value))>10*60e3?'block':'none'}}
+function openStep(id){
+ const doc=docs.find(d=>d.id===id),k=curK(doc),st=stepOf(k);
+ let f='';
+ if(k===3)f=`<div class="f"><label>จำนวนที่ตรวจนับได้ (PC แจ้ง: ${qtyTxt(doc.qty)})</label><div class="grid3"><input id="qm" type="number" value="${doc.qty.m}" placeholder="มัด"><input id="ql" type="number" value="${doc.qty.l}" placeholder="ลัง"><input id="qk" type="number" value="${doc.qty.k}" placeholder="คู่"></div></div>`;
+ if(k===5)f=`<div class="f"><label>เลขที่ CN</label><input id="cn" placeholder="CN6800xx"></div>`;
+ if(k===7)f=`<div class="f"><label>ชื่อผู้รับเอกสารที่ห้าง</label><input id="rcv"></div>`;
+ if(k===9)f=`<div class="sub" style="margin-bottom:8px">ครั้งที่ ${doc.checks.length+1} จาก 4 ${doc.checks.map(c=>`<span class="tag" style="background:${c.r==='OK'?'var(--ok)':'var(--bad)'}">${c.r}</span>`).join(' ')}</div><div class="f"><label>หมายเหตุ</label><input id="note"></div>`;
+ if(k===10)f=`<div class="grid2"><div class="f"><label>คาดว่าได้เงินวันที่</label><input id="est" type="date" value="${toLocalInput(Date.now()+18*D).slice(0,10)}"></div><div class="f"><label>ยอดประมาณการ (บ.)</label><input id="amt" type="number" value="${doc.value}"></div></div>`;
+ if(k===11)f=`<div class="f"><label>จำนวนเงินที่ได้รับจริง (มูลค่าของ ${money(doc.value)} บ.)</label><input id="amt" type="number" value="${doc.s[10]?.amt||doc.value}"></div>`;
+ sheet.innerHTML=`<h3><span>${st.in?'📝':'✓'} ${st.n}</span><button class="iconbtn" id="x">✕</button></h3>
+  <div class="sub" style="margin-bottom:10px">#${esc(doc.docNo)} · ${ctr(doc)}</div>
+  ${timeField()}${f}
+  <div class="act">${k===9?`<button class="btn no" data-r="NO">NO</button><button class="btn ok" data-r="OK">OK</button>`:`<button class="btn pri" style="flex:1" id="save">ยืนยัน</button>`}</div>`;
+ ov.classList.add('show');wireTime();
+ sheet.querySelector('#x').onclick=closeSheet;
+ const save=r=>{
+  const tm=readTime();if(!tm)return;const v={t:tm.t,rec:Date.now(),by:cur_user(),reason:tm.reason};
+  const g=s=>sheet.querySelector(s)?.value;
+  if(k===3)v.qty={m:+g('#qm'),l:+g('#ql'),k:+g('#qk')};
+  if(k===5){v.cn=g('#cn').trim();if(!v.cn)return toast('ใส่เลขที่ CN',true)}
+  if(k===7){v.rcv=g('#rcv').trim();if(!v.rcv)return toast('ใส่ชื่อผู้รับ',true)}
+  if(k===10){v.est=new Date(g('#est')).getTime();v.amt=+g('#amt')}
+  if(k===11)v.amt=+g('#amt');
+  if(k===9){v.r=r;v.note=g('#note');doc.checks.push(v)}else doc.s[k]=v;
+  addLog(doc,k,'DO',v,tm.reason);closeSheet();render();
+  toast(`${st.s} #${doc.docNo} · ${fdt(v.t)}`,false,()=>undoStep(doc,true));
+ };
+ sheet.querySelector('#save')?.addEventListener('click',()=>save());
+ sheet.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>save(b.dataset.r));
+}
+function undoStep(doc,quiet,reason){
+ const k=lastDoneK(doc);if(!k)return;
+ if(k===9)doc.checks.pop();else delete doc.s[k];
+ if(k===1){docs=docs.filter(d=>d!==doc)}
+ addLog(doc,k,'UNDO',null,reason||(quiet?'กดยกเลิกทันที':''));render();
+}
+function askUndo(doc){
+ const k=lastDoneK(doc);
+ sheet.innerHTML=`<h3><span>↩ ย้อนขั้น ${k}. ${stepOf(k).n}</span><button class="iconbtn" id="x">✕</button></h3>
+  <div class="sub" style="margin-bottom:10px">#${esc(doc.docNo)} · ขั้นนี้จะกลับเป็นสีขาว แต่ประวัติการกดและการย้อนยังอยู่ครบ</div>
+  <div class="f"><label>เหตุผล</label><input id="rs" placeholder="เช่น กดผิดบิล"></div>
+  <div class="act"><button class="btn ghost" id="c">ไม่ย้อน</button><button class="btn danger" style="flex:1" id="ok">ย้อนขั้น</button></div>`;
+ sheet.querySelector('#x').onclick=sheet.querySelector('#c').onclick=closeSheet;
+ sheet.querySelector('#ok').onclick=()=>{const r=sheet.querySelector('#rs').value.trim();if(!r)return toast('ใส่เหตุผลก่อน',true);undoStep(doc,false,r);closeSheet();toast('ย้อนขั้นแล้ว · บันทึกในประวัติ',true)};
+}
+function openNew(){
+ const my=Object.keys(COUNTER).filter(c=>COUNTER[c].pc.includes(state.pcUser));
+ sheet.innerHTML=`<h3><span>+ เปิดจ็อบใหม่ · ขั้นที่ 1</span><button class="iconbtn" id="x">✕</button></h3>
+  <div class="f"><label>COUNTER</label><select id="ctr">${my.map(c=>`<option>${c}</option>`).join('')}</select></div>
+  <div id="hb"></div>
+  <div class="grid2"><div class="f"><label>เลขที่เอกสาร</label><input id="no"></div><div class="f"><label>STATUS</label><select id="stt">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div></div>
+  <div class="f"><label>จำนวนคืน</label><div class="grid3"><input id="m" type="number" placeholder="มัด" value="0"><input id="l" type="number" placeholder="ลัง" value="1"><input id="k" type="number" placeholder="คู่" value="20"></div></div>
+  <div class="grid2"><div class="f"><label>มูลค่า (บ.)</label><input id="val" type="number" value="15000"></div><div class="f"><label>วันที่ส่งของออกจากสาขา</label><input id="ship" type="date" value="${toLocalInput(Date.now()+D).slice(0,10)}"></div></div>
+  <div class="f"><label>Remark</label><input id="rm"></div>
+  ${timeField()}
+  <button class="btn pri" style="width:100%" id="save">บันทึก · เริ่มไทม์ไลน์</button>`;
+ ov.classList.add('show');wireTime();
+ const hb=()=>{const c=COUNTER[sheet.querySelector('#ctr').value];sheet.querySelector('#hb').innerHTML=`<div class="hdrbox"><div class="kv"><span>ดึงจาก Master</span><b>${CHAIN[c.chain].th} ${BRANCH[c.branch].th} · ${c.type} · ${c.cat}</b><span>MG/SM</span><b>${EMP[c.mg].n} / ${c.sm.map(x=>EMP[x].n).join(', ')}</b></div></div>`};
+ hb();sheet.querySelector('#ctr').onchange=hb;
+ sheet.querySelector('#x').onclick=closeSheet;
+ sheet.querySelector('#save').onclick=()=>{
+  const g=s=>sheet.querySelector(s).value,no=g('#no').trim();
+  if(!no)return toast('ใส่เลขที่เอกสาร',true);
+  if(docs.some(d=>d.docNo===no))return toast('เลขที่เอกสารนี้มีแล้ว',true);
+  const tm=readTime();if(!tm)return;
+  const doc={id:nextId++,docNo:no,counter:g('#ctr'),status:g('#stt'),docDate:tm.t,qty:{m:+g('#m'),l:+g('#l'),k:+g('#k')},value:+g('#val'),shipOut:new Date(g('#ship')).getTime(),remark:g('#rm'),s:{},checks:[]};
+  doc.s[1]={t:tm.t,rec:Date.now(),by:cur_user(),reason:tm.reason};docs.push(doc);addLog(doc,1,'DO',doc.s[1],tm.reason);
+  closeSheet();state.pcTab='all';render();toast('เปิดจ็อบ #'+no+' · '+fdt(tm.t),false,()=>undoStep(doc,true));
+ };
+}
+
+// ===== bulk =====
+function renderBulk(){
+ const b=document.getElementById('bulk');const ids=[...state.sel].filter(id=>docs.find(d=>d.id===id));
+ b.classList.toggle('show',ids.length>0&&(state.view==='TR'||state.view==='AC'||state.view==='PC'));
+ document.getElementById('bulkTxt').textContent=`เลือก ${ids.length} ใบ · ลงเวลาเดียวกัน ${fdt(Date.now())}`;
+}
+document.getElementById('bulkClr').onclick=()=>{state.sel.clear();render()};
+document.getElementById('bulkGo').onclick=()=>{
+ const t=Date.now();let n=0;
+ [...state.sel].forEach(id=>{const doc=docs.find(d=>d.id===id);if(!doc)return;const k=curK(doc);if(k>11||!canDo(doc,k)||stepOf(k).in)return;
+  const v={t,rec:t,by:cur_user()};doc.s[k]=v;addLog(doc,k,'DO',v);n++});
+ state.sel.clear();render();toast(`ยืนยัน ${n} ใบ · ${fdt(t)}`,true);
+};
+
+// ===== toast / theme / misc =====
+let tt;function toast(msg,noUndo,undo){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;
+ const u=document.getElementById('toastUndo');u.style.display=noUndo?'none':'';u.onclick=()=>{undo&&undo();t.classList.remove('show');toast('ยกเลิกแล้ว',true)};
+ t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),5000)}
+document.getElementById('themeBtn').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';document.getElementById('themeBtn').textContent=r.dataset.theme==='dark'?'☀️':'🌙'};
+document.getElementById('resetBtn').onclick=()=>{seed();state.sel.clear();render();toast('รีเซ็ตข้อมูลตัวอย่างแล้ว',true)};
+document.querySelectorAll('#tvar button').forEach(b=>b.onclick=()=>{state.tvar=b.dataset.v;renderNav();toast(state.tvar==='A'?'แบบ A: ระบบลงเวลาตอนกดเท่านั้น':'แบบ B: แก้เวลาย้อนหลังได้ ต้องใส่เหตุผล',true)});
+setInterval(()=>{const c=document.getElementById('tick');if(c)c.textContent=fdt(Date.now());const k=document.getElementById('clock');if(k)k.textContent=fdt(Date.now())},10e3);
+seed();render();
+</script>
+</body>
+</html>
