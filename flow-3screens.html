@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Return Follow-Up · Flow 3 หน้าจอ</title>
+<style>
+:root[data-theme="dark"]{--bg:#11141a;--panel:#171a21;--panel2:#1d212b;--line:#262b36;--ink:#e5e7eb;--mut:#8b93a1;--pri:#06c755;--empty:#2a2f3b;--frame:#05070a;--shadow:0 10px 40px rgba(0,0,0,.55)}
+:root[data-theme="light"]{--bg:#f4f5f7;--panel:#ffffff;--panel2:#f1f3f6;--line:#e2e5ea;--ink:#1f2937;--mut:#6b7280;--pri:#059b45;--empty:#e6e8ec;--frame:#2b2f38;--shadow:0 10px 40px rgba(0,0,0,.18)}
+:root{--pc:#8b5cf6;--tr:#f59e0b;--ac:#3b82f6;--ok:#16a34a;--bad:#ef4444}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:8px;padding:10px 16px;max-width:1240px;margin:0 auto}
+.title{flex:1;font-weight:700;font-size:15px}
+.title small{display:block;font-weight:400;color:var(--mut);font-size:11px}
+.iconbtn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 9px;cursor:pointer;min-height:36px}
+.btn{border:0;border-radius:9px;padding:9px 12px;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--pri);color:#fff}
+.btn.ghost{background:var(--panel2);border:1px solid var(--line)}
+.btn.ok{background:var(--ok);color:#fff;flex:1}.btn.no{background:var(--bad);color:#fff;flex:1}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn.demo{background:var(--pri);color:#fff}
+.btn.demo.on{background:var(--bad)}
+.wrap{max-width:1240px;margin:0 auto;padding:12px 16px 40px}
+/* flow strip */
+.flow{display:flex;gap:4px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:thin}
+.fs{flex:1 0 auto;min-width:78px;border:1px solid var(--line);border-top:4px solid var(--c);background:var(--panel);border-radius:9px;padding:5px 7px;font-size:11px;line-height:1.3;cursor:pointer;text-align:left}
+.fs b{display:block;font-size:12px}
+.fs .n{float:right;background:var(--c);color:#fff;border-radius:8px;padding:0 6px;font-weight:700}
+.fs .n.z{background:var(--empty);color:var(--mut)}
+.fs.now{outline:2px solid var(--c);animation:pulse 1s 2}
+.fs.done{--c:var(--ok)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:2px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+/* narration */
+.narr{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--nc,var(--pri));border-radius:10px;padding:9px 12px;margin-bottom:14px;min-height:42px;font-size:13px}
+.narr .to{color:var(--mut)}
+.narr.flash{animation:flash .6s}
+@keyframes flash{0%{background:var(--panel2)}100%{background:var(--panel)}}
+/* stage */
+.stage{display:flex;align-items:stretch;justify-content:center;gap:0}
+.phone{flex:0 0 340px;height:680px;background:var(--frame);border-radius:38px;padding:10px;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative}
+.phone::before{content:'';position:absolute;top:16px;left:50%;width:90px;height:22px;margin-left:-45px;background:var(--frame);border-radius:12px;z-index:3}
+.screen{flex:1;background:var(--bg);border-radius:30px;overflow:hidden;display:flex;flex-direction:column}
+.ph-head{padding:40px 14px 10px;background:var(--panel);border-bottom:3px solid var(--dc)}
+.ph-head .t{display:flex;align-items:center;gap:6px;font-weight:700;font-size:16px}
+.ph-head .t .cnt{margin-left:auto;background:var(--dc);color:#fff;border-radius:10px;padding:0 8px;font-size:12px}
+.ph-head .s{font-size:11px;color:var(--mut);margin-top:2px}
+.scr{flex:1;overflow-y:auto;padding:10px 10px 16px;position:relative;scrollbar-width:thin}
+.grp{font-size:12px;font-weight:700;margin:10px 2px 6px;display:flex;gap:6px;align-items:center}
+.grp:first-child{margin-top:2px}
+.grp i{width:9px;height:9px;border-radius:3px;background:var(--dc)}
+.grp span{color:var(--mut);font-weight:400}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin-bottom:8px;transition:transform .3s,opacity .3s}
+.card.arrive{animation:arrive 1.6s}
+@keyframes arrive{0%{transform:scale(.92);opacity:.2;box-shadow:0 0 0 3px var(--dc)}25%{transform:scale(1);opacity:1;box-shadow:0 0 0 3px var(--dc)}100%{box-shadow:0 0 0 0 transparent}}
+.crow{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.sub{color:var(--mut);font-size:12px}
+.pill{font-size:11px;padding:1px 7px;border-radius:999px;color:#fff;font-weight:600;white-space:nowrap;background:var(--dc)}
+.segbar{display:flex;gap:2px;margin:7px 0 5px}
+.seg{flex:1;height:8px;border-radius:2px;background:var(--empty)}
+.seg.cur{background:transparent;outline:2px dashed var(--mut);outline-offset:-2px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.act{display:flex;gap:6px;margin-top:7px}
+.act .btn{min-height:38px}
+.btn.press{animation:press .9s}
+@keyframes press{0%,100%{box-shadow:0 0 0 0 transparent}40%{box-shadow:0 0 0 6px rgba(6,199,85,.45);transform:scale(.97)}}
+.form{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:8px}
+.form label{display:block;font-size:11px;color:var(--mut);margin:4px 0 2px}
+.form input,.form select{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 8px;min-height:36px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.tag{display:inline-block;font-size:10px;border-radius:5px;padding:0 5px;font-weight:700;color:#fff}
+.empty{color:var(--mut);text-align:center;padding:22px 8px;border:1px dashed var(--line);border-radius:12px;font-size:13px}
+.newjob{width:100%;padding:11px;margin-bottom:4px}
+.done-list{font-size:12px;color:var(--mut)}
+/* arrows */
+.arrow{flex:0 0 74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mut);font-size:11px;text-align:center}
+.arrow .a{font-size:30px;line-height:1;color:var(--line);transition:color .3s}
+.arrow .lb{border:1px solid var(--line);border-radius:7px;padding:2px 5px;background:var(--panel)}
+.arrow.hot .a{color:var(--pri);animation:slide .7s 3}
+.arrow.hot .lb{border-color:var(--pri);color:var(--ink)}
+@keyframes slide{50%{transform:translateX(8px)}}
+.back{max-width:1180px;margin:12px auto 0;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.back span{border:1px dashed var(--line);border-radius:999px;padding:4px 11px;background:var(--panel);transition:all .3s}
+.back span.hot{border-style:solid;border-color:var(--pri);color:var(--ink);animation:pulse .7s 3}
+/* log */
+.logbox{max-width:1180px;margin:16px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.logbox h3{margin:0 0 6px;font-size:14px}
+.lg{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:12px;align-items:baseline}
+.lg:last-child{border-bottom:0}
+.lg .tm{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.lg .d{width:8px;height:8px;border-radius:50%;flex:0 0 8px;align-self:center}
+.lg.new{animation:flash 1.2s}
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:none;align-items:center;justify-content:center;padding:12px}
+.ov.show{display:flex}
+.sheet{background:var(--panel);width:100%;max-width:420px;max-height:88vh;overflow:auto;border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.sheet h3{margin:0 0 10px;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.vs{position:relative;padding:0 0 12px 22px;border-left:3px solid var(--empty);margin-left:6px}
+.vs:last-child{border-left-color:transparent}
+.vs.done{border-left-color:var(--c)}
+.vs .vd{position:absolute;left:-9px;top:1px;width:15px;height:15px;border-radius:50%;background:var(--empty);border:3px solid var(--panel)}
+.vs.done .vd{background:var(--c)}
+.vs.cur .vd{background:var(--panel);box-shadow:0 0 0 2px var(--mut);animation:pulse 1.4s infinite}
+.vs .vn{font-weight:600;font-size:13px}.vs.todo .vn{color:var(--mut);font-weight:400}
+.vs .vx{font-size:12px;color:var(--mut)}
+.mtabs{display:none}
+/* demo control bar */
+.dbar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:15;display:none;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 10px;box-shadow:var(--shadow);font-size:13px;white-space:nowrap}
+.dbar.show{display:flex}
+.dbar #dTxt{padding:0 4px;font-variant-numeric:tabular-nums}
+.dbar .btn{background:var(--panel2);border:1px solid var(--line);min-height:38px}
+.dbar .btn.stop{background:var(--bad);border-color:var(--bad);color:#fff}
+.dbar.paused #dTxt{color:var(--tr);font-weight:700}
+#clearBtn{color:var(--bad)}
+/* ===== มือถือ: ปัดซ้าย-ขวาทีละหน้าจอ ===== */
+@media(max-width:1180px){
+ .stage{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 10px}
+ .phone{scroll-snap-align:center}
+}
+@media(max-width:760px){
+ .hrow{padding:8px 12px}
+ .title small{display:none}
+ .wrap{padding:10px 12px 30px}
+ .lgd{display:none}
+ .mtabs{display:flex;gap:6px;position:sticky;top:53px;z-index:5;background:var(--bg);padding:6px 0}
+ .mtabs button{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 4px;cursor:pointer;font-size:13px;border-bottom:3px solid var(--line)}
+ .mtabs button.on{border-bottom-color:var(--dc);font-weight:700}
+ .mtabs .c{display:inline-block;min-width:18px;border-radius:9px;background:var(--dc);color:#fff;font-size:11px;margin-left:3px}
+ .stage{gap:10px;margin:0 -12px;padding:0 12px 6px;scrollbar-width:none}
+ .stage::-webkit-scrollbar{display:none}
+ .arrow{display:none}
+ .phone{flex:0 0 calc(100vw - 24px);height:calc(100dvh - 190px);min-height:460px;background:none;box-shadow:none;padding:0;border-radius:0}
+ .phone::before{display:none}
+ .screen{border-radius:14px;border:1px solid var(--line)}
+ .ph-head{padding:10px 12px}
+ .btn,.form input,.form select{min-height:42px}
+ .form input,.form select{font-size:16px}
+ .flow .fs{min-width:0;flex:0 0 auto;white-space:nowrap}
+ .title{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .narr{font-size:12px;padding:7px 10px}
+ .hide-m{display:none}
+ .dbar{width:calc(100vw - 24px);justify-content:space-between}
+}
+</style>
+</head>
+<body>
+<header><div class="hrow">
+ <div class="title">Flow การทำงาน · 3 หน้าจอ <small>PC → ขนส่ง/คลัง → บัญชี · กดปุ่มในจอไหน บิลจะย้ายไปจอถัดไปให้เห็น · ข้อมูลสมมุติ</small></div>
+ <button class="btn demo sm" id="demoBtn">▶ สาธิต 1 บิล</button>
+ <button class="iconbtn" id="clearBtn" title="ลบทุกรายการ">🗑<span class="hide-m"> ลบทั้งหมด</span></button>
+ <button class="iconbtn" id="resetBtn" title="รีเซ็ตเป็นข้อมูลตัวอย่าง">↺</button>
+ <button class="iconbtn" id="themeBtn" title="สลับโหมด">☀️</button>
+</div></header>
+<div class="wrap">
+ <div class="flow" id="flow"></div>
+ <div class="legend lgd"><span><i style="background:var(--pc)"></i>PC</span><span><i style="background:var(--tr)"></i>ขนส่ง/คลัง</span><span><i style="background:var(--ac)"></i>บัญชี</span><span>📝 = ต้องกรอกข้อมูล</span><span>ตัวเลข = บิลที่ค้างในขั้นนั้น · แตะเพื่อไปดูบิล</span></div>
+ <div class="narr" id="narr">กดปุ่ม <b>✓</b> บนการ์ดในจอไหนก็ได้ หรือกด <b>▶ สาธิต 1 บิล</b> เพื่อดูบิลใหม่วิ่งครบ 11 ขั้น ระบบบันทึก <b>วันที่ + เวลา + ชื่อผู้กด</b> ทุกขั้นให้เอง</div>
+ <div class="mtabs" id="mtabs"></div>
+ <div class="stage" id="stage"></div>
+ <div class="back" id="back"><span id="bk-56">↩ บัญชีออก CN แล้ว → PC ส่งเอกสารเข้าห้าง (ขั้น 6–7)</span><span id="bk-78">↪ PC รับเอกสารจากห้าง → บัญชีทำ GR / รับเงิน (ขั้น 8–11)</span></div>
+ <div class="logbox"><h3>📜 ประวัติเวลา (ทุกการกด)</h3><div id="log"></div></div>
+</div>
+<div class="dbar" id="dbar"><span id="dTxt">สาธิต</span><button class="btn sm" id="dPause">⏸ พัก</button><button class="btn sm stop" id="dStop">⏹ หยุดสาธิต</button></div>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<script>
+const STEPS=[
+ {k:1,n:'PC จัดทำเอกสาร',s:'จัดทำ',d:'PC'},
+ {k:2,n:'ขนส่งเข้ารับสินค้า',s:'รับของ',d:'TR'},
+ {k:3,n:'ตรวจเช็คสินค้าคืน',s:'ตรวจ',d:'TR',in:1},
+ {k:4,n:'ส่งเอกสารให้บัญชี',s:'ส่ง บช',d:'TR'},
+ {k:5,n:'ออกเอกสาร CN',s:'CN',d:'AC',in:1},
+ {k:6,n:'ส่งเอกสารเข้าห้าง',s:'เข้าห้าง',d:'PC'},
+ {k:7,n:'PC รับเอกสาร',s:'PC รับ',d:'PC',in:1},
+ {k:8,n:'GR สแตมป์',s:'GR',d:'AC'},
+ {k:9,n:'เช็คสถานะ GR (สูงสุด 4 ครั้ง)',s:'เช็ค GR',d:'AC',in:1},
+ {k:10,n:'ประมาณการรับเงิน',s:'ประมาณ',d:'AC',in:1},
+ {k:11,n:'ได้รับเงินแล้ว',s:'รับเงิน',d:'AC',in:1}
+];
+const DEPT={PC:{n:'PC',full:'PC (พนักงานขายหน้าร้าน)',ic:'🟣',c:'var(--pc)',u:'ต่อ',job:'เปิดจ็อบ · ส่งเอกสารเข้าห้าง · รับเอกสาร'},
+ TR:{n:'ขนส่ง/คลัง',full:'ขนส่ง / คลัง',ic:'🟠',c:'var(--tr)',u:'สมศักดิ์',job:'รับของ · ตรวจนับ · ส่งเอกสารให้บัญชี'},
+ AC:{n:'บัญชี',full:'บัญชี',ic:'🔵',c:'var(--ac)',u:'กี้',job:'ออก CN · GR · เช็ค GR · รับเงิน'}};
+const ORDER=['PC','TR','AC'];
+const CTRS=['C001 โรบินสัน รังสิต','C002 ซูเปอร์สปอร์ต บางแค','C003 เดอะมอลล์ บางแค','C004 เซ็นทรัล พระรามสอง','C005 อีเวนต์ นอกสถานที่'];
+const H=36e5,D=24*H,pad=n=>String(n).padStart(2,'0');
+const fdt=t=>{const d=new Date(t);return `${d.getDate()}.${d.getMonth()+1}.${pad((d.getFullYear()+543)%100)} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const fd=t=>{const d=new Date(t);return `${d.getDate()}.${d.getMonth()+1}.${pad((d.getFullYear()+543)%100)}`};
+const dur=ms=>{const m=Math.max(0,Math.round(ms/6e4));if(m<60)return m+' นาที';const h=Math.floor(m/60);if(h<24)return h+' ชม.';const d=Math.floor(h/24);return d+' วัน'+(h%24?' '+h%24+' ชม.':'')};
+const money=n=>Number(n).toLocaleString('th-TH');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const qtyTxt=q=>`${q.m} มัด ${q.l} ลัง ${q.k} คู่`;
+const stepOf=k=>STEPS[k-1];
+const who=k=>{const d=stepOf(k).d;return d==='PC'?'ต่อ':d==='TR'?(k%2?'นิด':'สมศักดิ์'):(k%2?'กี้':'เมย์')};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+let bills,logs,nid,nextNo,hi=null,open=null,newOpen=false,lastMove=null,demoOn=false;
+function defVal(b,k){return({1:`${qtyTxt(b.qty)} · ${money(b.val)} บ.`,3:'นับได้ตรงตาม PC',5:'CN'+(680000+b.id*7),7:'ผู้รับ: คุณจันทร์ (ห้าง)',9:'OK',10:`คาดได้ ${fd(Date.now()+18*D)} · ${money(b.val)} บ.`,11:`ได้จริง ${money(b.val)} บ.`})[k]||''}
+function seed(){
+ bills=[];logs=[];nid=1;nextNo=12345800;hi=null;open=null;newOpen=false;lastMove=null;
+ const S=[['12345790',2,21800,.3],['12345793',2,9800,2],['12345792',3,81000,4],['12345794',4,38500,6],['12345789',5,60000,9],['12345786',6,27000,12],['12345791',7,35500,15],['5689021',8,16400,13],['5689019',9,60000,22],['5689020',10,42000,30],['11107',11,21240,34]];
+ S.forEach(([no,k,val,days],i)=>{
+  const b={id:nid++,no,ctr:CTRS[i%5],val,qty:{m:0,l:1+i%3,k:20+i*6},k,hist:[],checks:[]};
+  const start=Date.now()-days*D,span=(days*D-2*H)/Math.max(k-1,1);
+  for(let s=1;s<k;s++){const t=start+span*(s-1);
+   if(s===9){const c={r:'NO',t:t-span/2,by:'เมย์',v:'ห้างยังไม่บันทึกรับ'};b.checks.push(c);logs.push({t:c.t,by:c.by,d:'AC',k:9,no:b.no,v:'NO · '+c.v,id:b.id})}
+   const h={k:s,t,by:who(s),v:defVal(b,s)};b.hist.push(h);logs.push({t,by:h.by,d:stepOf(s).d,k:s,no:b.no,v:h.v,id:b.id})}
+  if(k===9)b.checks.push({r:'NO',t:Date.now()-3*D,by:'เมย์',v:'ห้างยังไม่บันทึกรับ'});
+  bills.push(b)});
+ logs.sort((a,b)=>b.t-a.t);
+}
+const lastT=b=>Math.max(...b.hist.map(h=>h.t),...b.checks.map(c=>c.t));
+const deptOf=b=>b.k<=11?stepOf(b.k).d:null;
+
+// ===== render =====
+function segbar(b){return `<div class="segbar">${STEPS.map(s=>`<div class="seg ${s.k===b.k?'cur':''}" title="${s.k}. ${s.n}" style="${s.k<b.k?'background:'+DEPT[s.d].c:''}"></div>`).join('')}</div>`}
+function form(b){const k=b.k;let f='';
+ if(k===3)f=`<label>ตรวจนับได้ (PC แจ้ง ${qtyTxt(b.qty)})</label><div class="g3"><input id="qm${b.id}" type="number" value="${b.qty.m}"><input id="ql${b.id}" type="number" value="${b.qty.l}"><input id="qk${b.id}" type="number" value="${b.qty.k}"></div>`;
+ if(k===5)f=`<label>เลขที่ CN</label><input id="cn${b.id}" value="CN${680000+b.id*7}">`;
+ if(k===7)f=`<label>ชื่อผู้รับเอกสารที่ห้าง</label><input id="rc${b.id}" value="คุณจันทร์">`;
+ if(k===9)f=`<label>ครั้งที่ ${b.checks.length+1} จาก 4 ${b.checks.map(c=>`<span class="tag" style="background:${c.r==='OK'?'var(--ok)':'var(--bad)'}">${c.r}</span>`).join(' ')}</label><input id="nt${b.id}" placeholder="หมายเหตุ เช่น ห้างยังไม่บันทึกรับ">`;
+ if(k===10)f=`<div class="g2"><div><label>คาดได้เงินวันที่</label><input id="es${b.id}" type="date" value="${new Date(Date.now()+18*D).toISOString().slice(0,10)}"></div><div><label>ยอด (บ.)</label><input id="am${b.id}" type="number" value="${b.val}"></div></div>`;
+ if(k===11)f=`<label>ได้รับเงินจริง (มูลค่า ${money(b.val)} บ.)</label><input id="am${b.id}" type="number" value="${b.val}">`;
+ return `<div class="form">${f}<div class="sub" style="margin-top:5px">เวลาที่จะบันทึก <b>${fdt(Date.now())}</b> · ${DEPT[stepOf(k).d].u}</div>
+  <div class="act">${k===9?`<button class="btn no" data-r="NO" data-id="${b.id}">NO</button><button class="btn ok" data-r="OK" data-id="${b.id}">OK</button>`:`<button class="btn ghost sm" data-cancel>ยกเลิก</button><button class="btn pri" style="flex:1" data-save="${b.id}">ยืนยัน</button>`}</div></div>`}
+function card(b){const st=stepOf(b.k),dc=DEPT[st.d].c;
+ return `<div class="card ${hi===b.id?'arrive':''}" id="c${b.id}" style="--dc:${dc}">
+  <div class="crow"><b>#${esc(b.no)}</b><span class="pill">ขั้น ${b.k} · ${st.s}</span></div>
+  <div class="sub">${esc(b.ctr)} · ${money(b.val)} บ.</div>
+  ${segbar(b)}
+  <div class="sub">ขั้นก่อนหน้าเสร็จ ${fdt(lastT(b))} · รอมา <b style="color:var(--ink)">${dur(Date.now()-lastT(b))}</b></div>
+  ${open===b.id?form(b):`<div class="act"><button class="btn ghost sm" data-tl="${b.id}">ไทม์ไลน์</button><button class="btn pri sm" style="flex:1" data-go="${b.id}">${st.in?'📝':'✓'} ${st.n}</button></div>`}
+ </div>`}
+function phone(dp){const D_=DEPT[dp],list=bills.filter(b=>deptOf(b)===dp);
+ const ks=STEPS.filter(s=>s.d===dp).map(s=>s.k);
+ const groups=ks.map(k=>{const L=list.filter(b=>b.k===k).sort((a,b)=>lastT(a)-lastT(b));return L.length?`<div class="grp" id="g${k}"><i></i>ขั้น ${k} · ${stepOf(k).n}<span>${L.length} ใบ</span></div>${L.map(card).join('')}`:''}).join('');
+ const done=dp==='AC'?bills.filter(b=>b.k>11):[];
+ return `<div class="phone" id="ph-${dp}" style="--dc:${D_.c}"><div class="screen">
+  <div class="ph-head"><div class="t">${D_.ic} ${D_.full}<span class="cnt">${list.length}</span></div><div class="s">ผู้ใช้: ${D_.u} · ${D_.job}</div></div>
+  <div class="scr">
+   ${dp==='PC'?(newOpen?newForm():`<button class="btn pri newjob" id="newJob">+ เปิดจ็อบใหม่ (ขั้นที่ 1)</button>`):''}
+   ${groups||`<div class="empty">ไม่มีงานค้างที่${D_.n} 🎉</div>`}
+   ${done.length?`<div class="grp" style="--dc:var(--ok)"><i></i>สำเร็จแล้ว<span>${done.length} ใบ</span></div><div class="done-list">${done.map(b=>`<div class="card" style="padding:7px 10px;--dc:var(--ok)" data-tl="${b.id}"><div class="crow"><b>#${esc(b.no)}</b><span class="pill">✓ ได้เงินแล้ว</span></div><div class="sub">ใช้เวลารวม ${dur(lastT(b)-b.hist[0].t)}</div></div>`).join('')}</div>`:''}
+  </div></div></div>`}
+function newForm(){return `<div class="card" style="--dc:var(--pc);border-color:var(--pc)"><b>+ เปิดจ็อบใหม่ · ขั้นที่ 1</b><div class="form">
+ <div class="g2"><div><label>เลขที่เอกสาร</label><input id="nNo" value="${nextNo}"></div><div><label>มูลค่า (บ.)</label><input id="nVal" type="number" value="15000"></div></div>
+ <label>เคาน์เตอร์</label><select id="nCtr">${CTRS.map(c=>`<option>${c}</option>`).join('')}</select>
+ <label>จำนวนคืน (มัด / ลัง / คู่)</label><div class="g3"><input id="nm" type="number" value="0"><input id="nl" type="number" value="1"><input id="nk" type="number" value="20"></div>
+ <div class="sub" style="margin-top:5px">เวลาที่จะบันทึก <b>${fdt(Date.now())}</b> · ต่อ</div>
+ <div class="act"><button class="btn ghost sm" id="nCancel">ยกเลิก</button><button class="btn pri" style="flex:1" id="nSave">บันทึก · ส่งให้ขนส่ง</button></div></div></div>`}
+function render(){
+ const keep={};ORDER.forEach(d=>{const s=document.querySelector('#ph-'+d+' .scr');if(s)keep[d]=s.scrollTop});
+ const st=document.getElementById('stage'),sl=st.scrollLeft;
+ const arr=(id,lb)=>`<div class="arrow ${lastMove===id?'hot':''}"><div class="a">➜</div><div class="lb">${lb}</div></div>`;
+ st.innerHTML=phone('PC')+arr('PC-TR','ขั้น 1 → 2<br>PC → ขนส่ง')+phone('TR')+arr('TR-AC','ขั้น 4 → 5<br>ขนส่ง → บัญชี')+phone('AC');
+ st.scrollLeft=sl;
+ ORDER.forEach(d=>{const s=document.querySelector('#ph-'+d+' .scr');if(s&&keep[d]!=null)s.scrollTop=keep[d]});
+ document.getElementById('bk-56').classList.toggle('hot',lastMove==='AC-PC');
+ document.getElementById('bk-78').classList.toggle('hot',lastMove==='PC-AC');
+ // flow strip
+ const cur=hi?bills.find(b=>b.id===hi)?.k:null;
+ document.getElementById('flow').innerHTML=STEPS.map(s=>{const n=bills.filter(b=>b.k===s.k).length;return `<button class="fs ${cur===s.k?'now':''}" data-fs="${s.k}" style="--c:${DEPT[s.d].c}"><span class="n ${n?'':'z'}">${n}</span><b>${s.k}. ${s.s}${s.in?' 📝':''}</b>${DEPT[s.d].n}</button>`}).join('')+`<button class="fs done ${cur===12?'now':''}" data-fs="12"><span class="n">${bills.filter(b=>b.k>11).length}</span><b>✓ สำเร็จ</b>ได้เงินแล้ว</button>`;
+ // mobile tabs
+ document.getElementById('mtabs').innerHTML=ORDER.map(d=>`<button data-mt="${d}" style="--dc:${DEPT[d].c}" class="${mView===d?'on':''}">${DEPT[d].ic} ${DEPT[d].n}<span class="c">${bills.filter(b=>deptOf(b)===d).length}</span></button>`).join('');
+ // log
+ document.getElementById('log').innerHTML=logs.slice(0,10).map((e,i)=>`<div class="lg ${i===0&&e.fresh?'new':''}"><span class="d" style="background:${DEPT[e.d].c}"></span><span class="tm">${fdt(e.t)}</span><span>${esc(e.by)} · <b>#${esc(e.no)}</b> · ${e.k}. ${stepOf(e.k).s}${e.v?' · <span class="sub">'+esc(e.v)+'</span>':''}</span></div>`).join('')||'<div class="sub">ยังไม่มีการกด</div>';
+ logs.forEach(e=>e.fresh=false);
+ wire();
+}
+function wire(){
+ const q=s=>document.querySelectorAll(s);
+ q('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+ q('[data-tl]').forEach(b=>b.onclick=()=>timeline(+b.dataset.tl));
+ q('[data-save]').forEach(b=>b.onclick=()=>save(+b.dataset.save));
+ q('[data-r]').forEach(b=>b.onclick=()=>save(+b.dataset.id,b.dataset.r));
+ q('[data-cancel]').forEach(b=>b.onclick=()=>{open=null;render()});
+ q('[data-fs]').forEach(b=>b.onclick=()=>jumpStep(+b.dataset.fs));
+ q('[data-mt]').forEach(b=>b.onclick=()=>showPhone(b.dataset.mt));
+ const nj=document.getElementById('newJob');if(nj)nj.onclick=()=>{newOpen=true;render()};
+ const nc=document.getElementById('nCancel');if(nc)nc.onclick=()=>{newOpen=false;render()};
+ const ns=document.getElementById('nSave');if(ns)ns.onclick=()=>createBill();
+}
+// ===== mobile: ปัดดูทีละจอ =====
+let mView='PC';
+const isMob=()=>innerWidth<=1180;
+function showPhone(d,smooth=true){mView=d;const st=document.getElementById('stage'),ph=document.getElementById('ph-'+d);if(!ph)return;
+ if(isMob())st.scrollTo({left:ph.offsetLeft-st.offsetLeft-(st.clientWidth-ph.offsetWidth)/2,behavior:smooth?'smooth':'auto'});
+ document.querySelectorAll('[data-mt]').forEach(b=>b.classList.toggle('on',b.dataset.mt===d))}
+document.getElementById('stage').addEventListener('scroll',e=>{if(!isMob())return;clearTimeout(window._st);window._st=setTimeout(()=>{const st=e.target,c=st.scrollLeft+st.clientWidth/2;let best='PC',bd=1e9;ORDER.forEach(d=>{const p=document.getElementById('ph-'+d);const m=p.offsetLeft-st.offsetLeft+p.offsetWidth/2;if(Math.abs(m-c)<bd){bd=Math.abs(m-c);best=d}});mView=best;document.querySelectorAll('[data-mt]').forEach(b=>b.classList.toggle('on',b.dataset.mt===best))},80)});
+function scrollToCard(id){const el=document.getElementById('c'+id);if(!el)return;const scr=el.closest('.scr');
+ scr.scrollTo({top:el.offsetTop-scr.clientHeight/2+el.offsetHeight/2,behavior:'smooth'});
+ const dp=el.closest('.phone').id.slice(3);if(isMob()&&mView!==dp)showPhone(dp)}
+function jumpStep(k){if(k===12){showPhone('AC');return}const dp=stepOf(k).d;showPhone(dp);const g=document.getElementById('g'+k);
+ if(g){const scr=g.closest('.scr');scr.scrollTo({top:g.offsetTop-6,behavior:'smooth'})}}
+
+// ===== actions =====
+function go(id){const b=bills.find(x=>x.id===id);if(stepOf(b.k).in){open=id;render();setTimeout(()=>scrollToCard(id),30);return}save(id)}
+function save(id,r){
+ const b=bills.find(x=>x.id===id),k=b.k,st=stepOf(k),by=DEPT[st.d].u,t=Date.now(),g=s=>document.getElementById(s+id)?.value;
+ let v=defVal(b,k);
+ if(k===3){const q={m:+g('qm'),l:+g('ql'),k:+g('qk')};v=q.m===b.qty.m&&q.l===b.qty.l&&q.k===b.qty.k?'นับได้ตรงตาม PC':'⚠ นับได้ '+qtyTxt(q)+' (ไม่ตรง PC)'}
+ if(k===5)v=g('cn')||v;
+ if(k===7)v='ผู้รับ: '+(g('rc')||'-');
+ if(k===10&&g('es'))v=`คาดได้ ${fd(new Date(g('es')))} · ${money(g('am'))} บ.`;
+ if(k===11&&g('am'))v=`ได้จริง ${money(g('am'))} บ.`;
+ if(k===9){const note=g('nt')||(r==='NO'?'ห้างยังไม่บันทึกรับ':'');b.checks.push({r,t,by,v:note});
+  logs.unshift({t,by,d:'AC',k:9,no:b.no,v:r+(note?' · '+note:''),id,fresh:1});
+  if(r==='NO'){open=null;hi=id;lastMove=null;
+   narr(`<b>✗ ขั้น 9 · เช็ค GR ครั้งที่ ${b.checks.length}: NO</b> · ${fdt(t)} · ${by} <span class="to">→ บิลยังอยู่ที่บัญชี รอเช็คใหม่ (สูงสุด 4 ครั้ง)</span>`,'var(--bad)');render();setTimeout(()=>scrollToCard(id),30);return}
+  v='OK (ครั้งที่ '+b.checks.length+')'}
+ b.hist.push({k,t,by,v});if(k!==9)logs.unshift({t,by,d:st.d,k,no:b.no,v,id,fresh:1});
+ b.k++;open=null;hi=id;
+ const to=b.k<=11?stepOf(b.k).d:null;
+ lastMove=to&&to!==st.d?st.d+'-'+to:null;
+ narr(`<b>✓ ขั้น ${k} · ${st.n}</b> · ${fdt(t)} · ${by} ${to?`<span class="to">→ ต่อไป: ขั้น ${b.k} ${stepOf(b.k).n} ${to!==st.d?`· <b style="color:${DEPT[to].c}">ส่งต่อให้ ${DEPT[to].ic} ${DEPT[to].n}</b>`:'(ฝ่ายเดิม)'}</span>`:`<span class="to">→ <b style="color:var(--ok)">ปิดบิลสำเร็จ</b> ใช้เวลารวม ${dur(t-b.hist[0].t)}</span>`}`,to?DEPT[to].c:'var(--ok)');
+ render();setTimeout(()=>{if(to)scrollToCard(id);else{showPhone('AC');const s=document.querySelector('#ph-AC .scr');s.scrollTo({top:s.scrollHeight,behavior:'smooth'})}},40);
+}
+function createBill(){const g=s=>document.getElementById(s).value,no=g('nNo').trim();
+ if(!no||bills.some(b=>b.no===no)){narr('<b>⚠ เลขที่เอกสารว่างหรือซ้ำ</b>','var(--bad)');return}
+ const b={id:nid++,no,ctr:g('nCtr'),val:+g('nVal'),qty:{m:+g('nm'),l:+g('nl'),k:+g('nk')},k:1,hist:[],checks:[]};
+ bills.push(b);nextNo++;newOpen=false;save(b.id);return b}
+function narr(h,c){const n=document.getElementById('narr');n.innerHTML=h;n.style.setProperty('--nc',c||'var(--pri)');n.classList.remove('flash');void n.offsetWidth;n.classList.add('flash')}
+function timeline(id){const b=bills.find(x=>x.id===id);
+ const rows=STEPS.map(s=>{const h=b.hist.find(x=>x.k===s.k),done=s.k<b.k;
+  const extra=s.k===9&&b.checks.length?b.checks.map((c,i)=>`<div class="vx">ครั้งที่ ${i+1}: <span class="tag" style="background:${c.r==='OK'?'var(--ok)':'var(--bad)'}">${c.r}</span> ${fdt(c.t)} · ${esc(c.by)}${c.v?' · '+esc(c.v):''}</div>`).join(''):'';
+  return `<div class="vs ${done?'done':s.k===b.k?'cur':'todo'}" style="--c:${DEPT[s.d].c}"><div class="vd"></div><div class="vn">${s.k}. ${s.n} <span class="sub">· ${DEPT[s.d].n}</span></div>
+   ${h?`<div class="vx"><b style="color:var(--ink)">${fdt(h.t)}</b> · ${esc(h.by)}${h.v&&s.k!==9?' · '+esc(h.v):''}</div>`:s.k===b.k?`<div class="vx">รอมา ${dur(Date.now()-lastT(b))}</div>`:''}${extra}</div>`}).join('');
+ document.getElementById('sheet').innerHTML=`<h3><span>#${esc(b.no)} · ไทม์ไลน์</span><button class="iconbtn" id="x">✕</button></h3><div class="sub" style="margin-bottom:10px">${esc(b.ctr)} · ${qtyTxt(b.qty)} · ${money(b.val)} บ.</div>${rows}`;
+ const ov=document.getElementById('ov');ov.classList.add('show');document.getElementById('x').onclick=()=>ov.classList.remove('show')}
+document.getElementById('ov').onclick=e=>{if(e.target.id==='ov')e.target.classList.remove('show')};
+
+// ===== demo: บิลใหม่วิ่งครบ 11 ขั้น =====
+// หยุด = ออกจากสาธิต (บิลค้างอยู่ขั้นที่ถึง กดต่อเองได้) · พัก = ค้างไว้ กดเล่นต่อได้
+let paused=false,demoBill=null;
+const STOP=Symbol('stop');
+async function wait(ms){let left=ms;while(left>0){if(!demoOn)throw STOP;await sleep(100);if(!paused)left-=100}if(!demoOn)throw STOP}
+function demoUI(){const bar=document.getElementById('dbar'),btn=document.getElementById('demoBtn');
+ bar.classList.toggle('show',demoOn);bar.classList.toggle('paused',paused);
+ document.getElementById('dPause').textContent=paused?'▶ เล่นต่อ':'⏸ พัก';
+ const k=demoBill?Math.min(demoBill.k,12):0;
+ document.getElementById('dTxt').textContent=paused?`พักอยู่ · ขั้น ${k>11?'✓':k}/11`:`กำลังสาธิต · ขั้น ${k>11?'✓':k}/11`;
+ btn.classList.toggle('on',demoOn);btn.textContent=demoOn?'⏹ หยุดสาธิต':'▶ สาธิต 1 บิล'}
+function stopDemo(msg){if(!demoOn)return;demoOn=false;paused=false;open=null;newOpen=false;render();demoUI();
+ narr(msg||(demoBill&&demoBill.k<=11?`<b>⏹ หยุดสาธิตแล้ว</b> · บิล #${esc(demoBill.no)} ค้างอยู่ขั้น ${demoBill.k} ${stepOf(demoBill.k).n} <span class="to">— กดต่อเองได้ หรือกด ▶ สาธิตใหม่</span>`:'<b>⏹ หยุดสาธิตแล้ว</b>'),'var(--bad)')}
+async function demo(){
+ if(demoOn)return stopDemo();
+ demoOn=true;paused=false;demoBill=null;demoUI();
+ try{
+  showPhone('PC');document.querySelector('#ph-PC .scr').scrollTo({top:0,behavior:'smooth'});
+  narr('<b>เริ่มสาธิต:</b> PC เปิดจ็อบคืนสินค้าใบใหม่ <span class="to">(ขั้นที่ 1)</span>','var(--pc)');
+  await wait(1200);
+  newOpen=true;render();await wait(1500);
+  document.getElementById('nSave')?.classList.add('press');await wait(800);
+  const b=createBill();demoBill=b;demoUI();let nos=0;
+  while(b.k<=11){
+   await wait(1700);
+   const gb=document.querySelector(`[data-go="${b.id}"]`);if(!gb)break;
+   scrollToCard(b.id);await wait(500);gb.classList.add('press');await wait(800);
+   if(stepOf(b.k).in){go(b.id);await wait(1300);
+    if(b.k===9){const r=nos<1?'NO':'OK';nos++;document.querySelector(`[data-r="${r}"][data-id="${b.id}"]`)?.classList.add('press');await wait(700);save(b.id,r)}
+    else{document.querySelector(`[data-save="${b.id}"]`)?.classList.add('press');await wait(700);save(b.id)}}
+   else save(b.id);
+   demoUI();
+  }
+  await wait(1500);timeline(b.id);
+  demoOn=false;demoUI();
+ }catch(e){if(e!==STOP)throw e}
+}
+document.getElementById('demoBtn').onclick=demo;
+document.getElementById('dStop').onclick=()=>stopDemo();
+document.getElementById('dPause').onclick=()=>{paused=!paused;demoUI()};
+addEventListener('keydown',e=>{if(!demoOn)return;if(e.key===' '){e.preventDefault();paused=!paused;demoUI()}if(e.key==='Escape')stopDemo()});
+document.getElementById('resetBtn').onclick=()=>{stopDemo(' ');seed();render();narr('รีเซ็ตเป็นข้อมูลตัวอย่างแล้ว')};
+document.getElementById('clearBtn').onclick=()=>{
+ if(!confirm('ลบทุกรายการ (บิล + ประวัติเวลา) ?\nกด ↺ เพื่อเอาข้อมูลตัวอย่างกลับมาได้'))return;
+ stopDemo(' ');bills=[];logs=[];hi=null;open=null;newOpen=false;lastMove=null;render();
+ narr('<b>🗑 ลบทุกรายการแล้ว</b> <span class="to">— เริ่มจากศูนย์: กด + เปิดจ็อบใหม่ ในจอ PC หรือกด ▶ สาธิต 1 บิล · ↺ = เอาข้อมูลตัวอย่างกลับมา</span>','var(--bad)')};
+document.getElementById('themeBtn').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';document.getElementById('themeBtn').textContent=r.dataset.theme==='dark'?'☀️':'🌙'};
+addEventListener('resize',()=>showPhone(mView,false));
+seed();render();
+</script>
+</body>
+</html>
