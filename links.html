@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f5f7">
+<title>RTV Return Follow-Up · รวม Mockup</title>
+<style>
+:root[data-theme="light"]{--bg:#f4f5f7;--panel:#fff;--panel2:#f1f3f6;--line:#dfe3e8;--ink:#1f2937;--mut:#6b7280;--pri:#059b45}
+:root[data-theme="dark"]{--bg:#11141a;--panel:#171a21;--panel2:#1d212b;--line:#262b36;--ink:#e5e7eb;--mut:#8b93a1;--pri:#06c755}
+:root{--pc:#8b5cf6;--tr:#f59e0b;--ac:#3b82f6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",Tahoma,sans-serif}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+.in{max-width:880px;margin:0 auto;padding:18px 16px}
+header .in{display:flex;gap:12px;align-items:center}
+h1{margin:0;font-size:24px;line-height:1.2;flex:1}
+h1 small{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-top:4px}
+#theme{background:var(--panel2);border:1px solid var(--line);border-radius:10px;min-width:44px;min-height:44px;font-size:18px;cursor:pointer;color:inherit}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 18px;font-size:13px}
+.flow span{padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c)}
+.list{display:grid;gap:12px}
+a.card{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+a.card:hover,a.card:focus-visible{border-color:var(--pri);outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--pri) 35%,transparent)}
+.ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:var(--panel2)}
+.card b{display:block;font-size:17px}
+.card p{margin:2px 0 6px;color:var(--mut);font-size:14px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags i{font-style:normal;font-size:12px;padding:1px 8px;border-radius:6px;background:var(--panel2);border:1px solid var(--line)}
+.go{color:var(--pri);font-size:22px}
+.new{color:#fff;background:var(--pri);border-color:var(--pri)!important}
+.foot{color:var(--mut);font-size:13px;margin-top:18px}
+@media(max-width:520px){a.card{grid-template-columns:auto 1fr}.go{display:none}h1{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>RTV Return Follow-Up<small>รวม mockup ระบบติดตามงานคืนสินค้า · ข้อมูลทั้งหมดเป็นตัวอย่างสมมุติ</small></h1>
+ <button id="theme" title="สลับมืด/สว่าง">🌓</button>
+</div></header>
+<main class="in">
+ <div class="flow"><span style="--c:var(--pc)">PC · เปิดจ็อบ</span><span style="--c:var(--tr)">ขนส่ง/คลัง · รับของ · ตรวจ · ส่ง บช</span><span style="--c:var(--ac)">บัญชี · CN · GR · รับเงิน</span></div>
+ <div class="list" id="list"></div>
+ <div class="foot">ใช้ได้ทั้งมือถือและคอม · ข้อมูลที่กรอกเก็บในเบราว์เซอร์ของแต่ละคน ไม่ส่งไปที่ไหน</div>
+</main>
+<script>
+{
+const P=[
+ {u:'./',ic:'📱',t:'แอป v4.2 · เปิดจ็อบ → รับของ → ตรวจ → ส่ง บช',d:'หน้าจอมือถือ 4 ขั้น แยกมุมมอง PC / ขนส่ง-คลัง · ฟอร์ม 3 แบบ แก้ช่องเองได้ · ถ่ายรูปตอนรับของ · ส่งบัญชีเป็น Excel',g:['ล่าสุด','มือถือ','PC','ขนส่ง/คลัง'],n:1},
+ {u:'flow-3screens.html',ic:'🔀',t:'Flow การทำงาน · 3 หน้าจอ',d:'เห็น 3 ฝ่ายพร้อมกัน กดปุ่มแล้วบิลย้ายไปจอถัดไป · มีปุ่มสาธิต 1 บิลวิ่งครบ 11 ขั้น',g:['ภาพรวม flow','สาธิต']},
+ {u:'depts-good.html',ic:'🏢',t:'ระบบแยกตามส่วนงาน',d:'Login ตามฝ่าย · หน้า PC / ขนส่ง-คลัง / บัญชี / ผู้บริหาร · ประวัติเวลาทุกการกด · ตาราง Master',g:['ทุกฝ่าย','Audit log','CSV']},
+ {u:'admin-table.html',ic:'📊',t:'ตารางผู้บริหาร · แบบ Excel',d:'ดูทุกบิลในตารางเดียว 2 แบบ (เต็มตาม Excel / ย่อ + ไทม์ไลน์) · ค้นหา · กรองค้างที่ฝ่ายไหน · ดาวน์โหลด CSV',g:['ผู้บริหาร','ตาราง','CSV']}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('list').innerHTML=P.map(p=>`<a class="card" href="${p.u}"><span class="ic">${p.ic}</span><span><b>${esc(p.t)}</b><p>${esc(p.d)}</p><span class="tags">${p.g.map((x,i)=>`<i class="${p.n&&!i?'new':''}">${esc(x)}</i>`).join('')}</span></span><span class="go">›</span></a>`).join('');
+document.getElementById('theme').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark'};
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Return Follow-Up Table</title>
+<style>
+:root[data-theme="dark"]{--bg:#11141a;--panel:#171a21;--panel2:#1d212b;--line:#262b36;--ink:#e5e7eb;--mut:#8b93a1;--pri:#06c755;--empty:#20242e;--hdr:#2f2a12;--hdrline:#5c4f17;--hdrink:#fde68a;--rowhover:#1f2430;--shadow:0 8px 30px rgba(0,0,0,.5);--tint:22%}
+:root[data-theme="light"]{--bg:#f4f5f7;--panel:#ffffff;--panel2:#f1f3f6;--line:#dfe3e8;--ink:#1f2937;--mut:#6b7280;--pri:#059b45;--empty:#f7f8fa;--hdr:#fef7d6;--hdrline:#f3dc7a;--hdrink:#7a4b0c;--rowhover:#f3f6fb;--shadow:0 8px 30px rgba(0,0,0,.15);--tint:16%}
+:root{--pc:#8b5cf6;--tr:#f59e0b;--ac:#3b82f6;--ok:#16a34a;--bad:#ef4444}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.title{font-weight:700;font-size:16px}
+.title small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.sp{flex:1}
+.seg{display:flex;gap:3px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:3px}
+.seg button{border:0;background:none;border-radius:6px;padding:6px 12px;cursor:pointer;color:var(--mut);white-space:nowrap}
+.seg button.on{background:var(--pri);color:#fff;font-weight:600}
+.iconbtn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+main{padding:14px 16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;border-left:4px solid var(--c,var(--line))}
+.kpi.on{outline:2px solid var(--pri)}
+.kpi .v{font-size:22px;font-weight:700}
+.kpi .l{font-size:12px;color:var(--mut)}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.search{flex:1;min-width:200px;max-width:360px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.legend .cur{border:2px dashed var(--mut);background:none}
+.wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);max-height:calc(100vh - 250px)}
+table{border-collapse:separate;border-spacing:0;font-size:13px;white-space:nowrap}
+th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 8px;text-align:center}
+thead th{position:sticky;background:var(--panel2);z-index:3;font-weight:600;font-size:12px}
+thead tr:nth-child(1) th{top:0}
+thead tr:nth-child(2) th{top:var(--h1,28px)}
+thead tr:nth-child(3) th{top:calc(var(--h1,28px) + var(--h2,28px))}
+th.g{color:#fff}
+.stick{position:sticky;left:0;z-index:2;background:var(--panel)}
+.stick2{position:sticky;left:var(--sl2,44px);z-index:2;background:var(--panel)}
+thead .stick,thead .stick2{z-index:5;background:var(--panel2)}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--rowhover)}
+tbody tr:hover td.done{filter:brightness(1.1)}
+td.l{text-align:left}
+td.r{text-align:right;font-variant-numeric:tabular-nums}
+td.done{background:color-mix(in srgb,var(--c) var(--tint),var(--panel))!important}
+td.cur{outline:2px dashed var(--mut);outline-offset:-3px;animation:pulse 1.4s infinite}
+td.cur.warn{outline-color:var(--bad)}
+td.blank{color:var(--line)}
+td.bad,.bad{color:var(--bad);font-weight:700}
+@keyframes pulse{50%{opacity:.5}}
+.pill{display:inline-block;font-size:11px;border-radius:5px;padding:0 6px;font-weight:700;color:#fff;margin:0 1px}
+.pill.OK{background:var(--ok)}.pill.NO{background:var(--bad)}
+.stage{font-size:12px;padding:2px 8px;border-radius:999px;font-weight:600}
+/* variant 2 timeline cells */
+td.tl{min-width:62px;font-size:12px;padding:6px 4px}
+td.tl.done{background:var(--c)!important;color:#fff;font-weight:600}
+td.tl.done .pill{background:rgba(255,255,255,.25)}
+td.tl.done .pill.NO{background:rgba(0,0,0,.25)}
+tr.det td{background:var(--panel2)!important;cursor:default;text-align:left;white-space:normal}
+.detgrid{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:16px;padding:6px 4px}
+.hdrbox{background:var(--hdr);border:1px solid var(--hdrline);color:var(--hdrink);border-radius:10px;padding:10px 12px;font-size:13px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.kv span:nth-child(odd){opacity:.75}
+.hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.hcell{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:6px 9px;background:var(--panel);font-size:12px}
+.hcell.todo{opacity:.45}
+.hcell b{display:block;font-size:13px}
+.note{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.7}
+.empty{padding:30px;color:var(--mut);text-align:center}
+@media (max-width:700px){.detgrid{grid-template-columns:1fr}.wrap{max-height:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="title">Work Follow-Up (Return – Payment)<small>มุมมองพี่ประเสริฐ · แบบตาราง Excel · ข้อมูลสมมุติ วันนี้ 19.11.69</small></div>
+  <div class="sp"></div>
+  <div class="seg" id="varSeg">
+    <button data-v="1" class="on">แบบ 1 · ตารางเต็มตาม Excel</button>
+    <button data-v="2">แบบ 2 · ตารางย่อ + แถบไทม์ไลน์</button>
+  </div>
+  <button class="iconbtn" id="csvBtn" title="ดาวน์โหลด CSV">⬇ CSV</button>
+  <button class="iconbtn" id="themeBtn" title="สลับโหมด">☀️</button>
+</header>
+<main>
+  <div class="kpis" id="kpis"></div>
+  <div class="toolbar">
+    <input class="search" id="q" placeholder="ค้นเลขที่เอกสาร / เคาน์เตอร์ / ห้าง / สาขา / CN">
+    <div class="legend"><span><i style="background:var(--pc)"></i>PC</span><span><i style="background:var(--tr)"></i>ขนส่ง/คลัง</span><span><i style="background:var(--ac)"></i>บัญชี</span><span><i class="cur"></i>ค้างอยู่ขั้นนี้</span><span class="bad">ตัวแดง = ไม่ตรง/ต้องตาม</span></div>
+  </div>
+  <div class="wrap" id="wrap"></div>
+  <div class="note" id="note"></div>
+</main>
+<script>
+// ---------- masters (สมมุติ รอตารางจริงจากแอน) ----------
+const CHAIN={ROB:{en:'Robinson',th:'โรบินสัน'},SSP:{en:'Supersports',th:'ซูเปอร์สปอร์ต'},TMA:{en:'The Mall',th:'เดอะมอลล์'},CEN:{en:'Central',th:'เซ็นทรัล'},EVT:{en:'Event',th:'อีเวนต์'}};
+const BRANCH={RS:{th:'รังสิต'},BK:{th:'บางแค'},R2:{th:'พระรามสอง'},OUT:{th:'นอกสถานที่'}};
+const STATUS={NM:'ปกติ',CE:'จบรายการ',CC:'ปิดเคาน์เตอร์'};
+const EMP={E001:'ต่อ',E002:'สมชาย',E003:'วิภา',E004:'ฝน',E005:'กิตติ',E006:'มานพ',E007:'แอน',E008:'ปุ้ย'};
+const COUNTER={
+ C001:{chain:'ROB',branch:'RS',type:'EN',cat:'เคาน์เตอร์',mg:'E002',sm:['E003','E008'],pc:['E001','E004']},
+ C002:{chain:'SSP',branch:'BK',type:'E1',cat:'จัดรายการ',mg:'E005',sm:['E006'],pc:['E007']},
+ C003:{chain:'TMA',branch:'BK',type:'EN',cat:'เคาน์เตอร์',mg:'E005',sm:['E006'],pc:['E001']},
+ C004:{chain:'CEN',branch:'R2',type:'N1',cat:'เคาน์เตอร์',mg:'E002',sm:['E003'],pc:['E004']},
+ C005:{chain:'EVT',branch:'OUT',type:'E5',cat:'จัดรายการ',mg:'E005',sm:['E008'],pc:['E007']}
+};
+const DEPT={PC:{n:'PC',c:'var(--pc)'},TR:{n:'ขนส่ง/คลัง',c:'var(--tr)'},AC:{n:'บัญชี',c:'var(--ac)'}};
+const STEPS=[
+ {k:1,n:'PC จัดทำเอกสาร',s:'จัดทำ',d:'PC'},{k:2,n:'ขนส่งเข้ารับสินค้า',s:'รับของ',d:'TR'},
+ {k:3,n:'ตรวจเช็คสินค้าคืน',s:'ตรวจเช็ค',d:'TR'},{k:4,n:'ส่งเอกสารให้ บ/ช',s:'ส่ง บ/ช',d:'TR'},
+ {k:5,n:'ออกเอกสาร CN',s:'ออก CN',d:'AC'},{k:6,n:'ส่งเอกสารเข้าห้าง',s:'เข้าห้าง',d:'PC'},
+ {k:7,n:'PC รับเอกสาร',s:'PC รับ',d:'PC'},{k:8,n:'GR สแตมป์',s:'GR STAMP',d:'AC'},
+ {k:9,n:'เช็คสถานะ GR (OK/NO สูงสุด 4)',s:'STATUS',d:'AC'},{k:10,n:'ประมาณการรับเงิน',s:'ประมาณการ',d:'AC'},
+ {k:11,n:'ได้รับเงิน (สำเร็จ)',s:'สำเร็จ',d:'AC'}
+];
+const TODAY='2026-11-19';
+const be=iso=>{if(!iso)return'';const[y,m,d]=iso.slice(0,10).split('-');return `${+d}.${+m}.${String((+y+543)%100).padStart(2,'0')}`};
+const beShort=iso=>{if(!iso)return'';const[,m,d]=iso.split('-');return `${+d}.${+m}`};
+const money=n=>n==null||n===''?'':Number(n).toLocaleString('th-TH');
+const addDays=(iso,n)=>{const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const daysBetween=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// ---------- seed ----------
+function mk(id,docNo,counter,status,docDate,qty,value,upto,extra={}){
+ const c=COUNTER[counter];const doc={id,docNo,counter,cat:c.cat,type:c.type,status,docDate,qty,value,shipOut:addDays(docDate,1),remark:extra.remark||'',s:{},checks:[]};
+ const days=[0,3,5,5,9,11,12,15];
+ for(let k=1;k<=Math.min(upto,8);k++)doc.s[k]={d:addDays(docDate,days[k-1])};
+ if(upto>=3)doc.s[3].qty=extra.qty3||{...qty};
+ if(upto>=5)doc.s[5].cn='CN'+(680000+id);
+ if(upto>=7)doc.s[7].rcv=EMP[c.pc[0]];
+ (extra.checks||[]).forEach((r,i)=>doc.checks.push({d:addDays(docDate,16+i),r,note:r==='NO'?'ห้างยังไม่บันทึกรับ':''}));
+ if(upto>=10)doc.s[10]={d:addDays(docDate,20),est:addDays(docDate,38),amt:value};
+ if(upto>=11)doc.s[11]={d:addDays(docDate,38),amt:extra.paid??value};
+ return doc;
+}
+const docs=[
+ mk(1,'12345788','C001','NM','2026-11-03',{m:0,l:2,k:66},60000,10,{checks:['NO','NO','OK']}),
+ mk(2,'12345789','C001','CE','2026-11-10',{m:0,l:2,k:66},60000,4),
+ mk(3,'5689019','C002','CC','2026-11-01',{m:0,l:2,k:66},60000,8,{checks:['NO']}),
+ mk(4,'12345790','C003','NM','2026-11-18',{m:0,l:1,k:24},21800,1),
+ mk(5,'11107','C005','NM','2026-10-20',{m:6,l:0,k:36},21240,11,{checks:['OK']}),
+ mk(6,'12345791','C004','NM','2026-11-08',{m:1,l:1,k:40},35500,6,{qty3:{m:1,l:1,k:38},remark:'คู่ขาด 2'}),
+ mk(7,'12345792','C001','NM','2026-11-15',{m:0,l:3,k:90},81000,2),
+ mk(9,'12345786','C003','NM','2026-11-05',{m:0,l:1,k:30},27000,5),
+ mk(8,'5689020','C002','CE','2026-10-25',{m:0,l:2,k:50},42000,8,{checks:['NO','NO','NO','NO']}),
+ mk(10,'12345780','C004','NM','2026-10-15',{m:0,l:2,k:60},54000,11,{checks:['NO','OK'],paid:52800}),
+ mk(11,'5689021','C002','NM','2026-11-12',{m:2,l:0,k:24},18600,3)
+];
+// ---------- logic ----------
+const isDone=(d,k)=>k===9?d.checks.some(c=>c.r==='OK'):!!d.s[k];
+const cur=d=>{for(const st of STEPS)if(!isDone(d,st.k))return st.k;return 12};
+const stepDate=(d,k)=>k===9?(d.checks.length?d.checks.at(-1).d:''):(d.s[k]?.d||'');
+const lastDate=d=>{let x='';STEPS.forEach(st=>{const v=stepDate(d,st.k);if(v)x=v});return x};
+const qtyDiff=d=>{const q=d.s[3]?.qty,p=d.qty;return q&&(q.m!==p.m||q.l!==p.l||q.k!==p.k)};
+const payDiff=d=>d.s[11]&&d.s[11].amt!==d.value;
+const warn=d=>cur(d)===9&&d.checks.filter(c=>c.r==='NO').length>=4;
+const flagged=d=>warn(d)||qtyDiff(d)||payDiff(d)||(cur(d)<12&&daysBetween(lastDate(d),TODAY)>7);
+function stage(d){
+ const k=cur(d);if(k===12)return{t:'สำเร็จ',c:'var(--ok)',g:'done'};
+ const st=STEPS[k-1];
+ if(warn(d))return{t:'NO ครบ 4 ครั้ง',c:'var(--bad)',g:st.d};
+ return{t:'ค้าง '+DEPT[st.d].n+' · '+st.s+(k===9&&d.checks.length?` #${d.checks.length+1}`:''),c:DEPT[st.d].c,g:st.d};
+}
+// ---------- state ----------
+let state={v:'1',f:'all',q:'',open:null};
+function filtered(){
+ const q=state.q.trim().toLowerCase();
+ return docs.filter(d=>{
+  const g=stage(d).g;
+  if(state.f==='flag'&&!flagged(d))return false;
+  if(!['all','flag'].includes(state.f)&&g!==state.f)return false;
+  if(!q)return true;
+  const c=COUNTER[d.counter];
+  return [d.docNo,d.counter,CHAIN[c.chain].th,CHAIN[c.chain].en,BRANCH[c.branch].th,d.s[5]?.cn].join(' ').toLowerCase().includes(q);
+ }).sort((a,b)=>b.docDate.localeCompare(a.docDate));
+}
+function renderKpis(){
+ const pending=docs.filter(d=>cur(d)<12).reduce((s,d)=>s+d.value,0);
+ const k=[
+  {f:'all',l:'ทั้งหมด',v:docs.length,c:'var(--mut)'},
+  {f:'PC',l:'ค้าง PC',v:docs.filter(d=>stage(d).g==='PC').length,c:'var(--pc)'},
+  {f:'TR',l:'ค้างขนส่ง/คลัง',v:docs.filter(d=>stage(d).g==='TR').length,c:'var(--tr)'},
+  {f:'AC',l:'ค้างบัญชี',v:docs.filter(d=>stage(d).g==='AC').length,c:'var(--ac)'},
+  {f:'flag',l:'ต้องตาม (แดง / นิ่งเกิน 7 วัน)',v:docs.filter(flagged).length,c:'var(--bad)'},
+  {f:'done',l:'สำเร็จ',v:docs.filter(d=>cur(d)===12).length,c:'var(--ok)'},
+  {f:null,l:'มูลค่ารอรับเงิน (บาท)',v:money(pending),c:'var(--pri)'}
+ ];
+ document.getElementById('kpis').innerHTML=k.map(x=>`<div class="kpi ${x.f&&state.f===x.f?'on':''}" ${x.f?`data-f="${x.f}"`:''} style="--c:${x.c}"><div class="v">${x.v}</div><div class="l">${x.l}</div></div>`).join('');
+ document.querySelectorAll('.kpi[data-f]').forEach(e=>e.onclick=()=>{state.f=e.dataset.f;state.open=null;render()});
+}
+// cell helper: date cell for a step
+function sc(d,k,content,extraCls=''){
+ const done=isDone(d,k),isCur=cur(d)===k;const st=STEPS[k-1];
+ const cls=[done?'done':'',isCur?'cur':'',isCur&&warn(d)?'warn':'',extraCls].join(' ');
+ return `<td class="${cls}" style="--c:${DEPT[st.d].c}" title="${esc(st.n)}">${content}</td>`;
+}
+// ---------- Variant 1: full Excel ----------
+function renderV1(list){
+ const G=(n,span,c)=>`<th class="g" colspan="${span}" style="background:${c}">${n}</th>`;
+ const statusCells=d=>[0,1,2,3].map(i=>{const ch=d.checks[i];const isCur=cur(d)===9&&i===d.checks.length;
+  return `<td class="${ch?'done':''} ${isCur?'cur':''} ${isCur&&warn(d)?'warn':''}" style="--c:var(--ac)">${ch?`${be(ch.d)} <span class="pill ${ch.r}">${ch.r}</span>`:''}</td>`}).join('');
+ let h=`<table><thead>
+ <tr>${G('แผนกฝ่ายขาย (PC) · บันทึก-1',15,'var(--pc)')}${G('ขนส่ง',1,'var(--tr)')}${G('รับคืน / คลัง',3,'var(--tr)')}${G('บัญชี',2,'var(--ac)')}${G('PC',2,'var(--pc)')}${G('บัญชี',9,'var(--ac)')}<th rowspan="3">ค้างที่</th></tr>
+ <tr><th rowspan="2" class="stick">No</th><th rowspan="2" class="stick2">เลขที่</th><th rowspan="2">วันที่<br>บันทึก-1</th><th rowspan="2">COUNTER</th><th rowspan="2">CHAIN</th><th rowspan="2">BRANCH</th><th rowspan="2">TYPE</th><th rowspan="2">STATUS</th><th rowspan="2">วันที่<br>ทำเอกสาร</th>
+  <th colspan="3">จำนวนสินค้า</th><th rowspan="2">มูลค่า (บาท)</th><th rowspan="2">ส่งออก<br>จากสาขา</th><th rowspan="2">REMARK</th>
+  <th rowspan="2">บันทึก-2<br>เข้ารับสินค้า</th>
+  <th rowspan="2">บันทึก-3<br>ตรวจเช็ค</th><th rowspan="2">สรุปคืน<br>มัด/ลัง/คู่</th><th rowspan="2">บันทึก-4<br>ส่งเอกสาร บ/ช</th>
+  <th rowspan="2">วันที่<br>ออก CN</th><th rowspan="2">เลขที่ CN</th>
+  <th rowspan="2">ส่งเอกสาร<br>เข้าห้าง</th><th rowspan="2">บันทึก-5<br>PC รับ (ชื่อ)</th>
+  <th rowspan="2">GR STAMP</th><th colspan="4">รีเช็คสถานะ GR (OK/NO)</th><th colspan="2">ประมาณการรับเงิน</th><th colspan="2">ได้รับเงินจริง</th></tr>
+ <tr><th>มัด</th><th>ลัง</th><th>คู่</th><th>STATUS-1</th><th>STATUS-2</th><th>STATUS-3</th><th>STATUS-4</th><th>วันที่</th><th>ยอด</th><th>วันที่</th><th>จำนวนเงิน</th></tr>
+ </thead><tbody>`;
+ list.forEach((d,i)=>{
+  const c=COUNTER[d.counter],sg=stage(d),q3=d.s[3]?.qty,df=qtyDiff(d);
+  h+=`<tr data-id="${d.id}">
+   <td class="stick">${i+1}</td><td class="stick2"><b>${esc(d.docNo)}</b></td>
+   ${sc(d,1,be(d.s[1].d))}<td>${d.counter}<br><span style="color:var(--mut);font-size:11px">${d.cat}</span></td><td>${CHAIN[c.chain].th}</td><td>${BRANCH[c.branch].th}</td><td>${d.type}</td><td>${STATUS[d.status]}</td>
+   <td>${be(d.docDate)}</td><td>${d.qty.m||''}</td><td>${d.qty.l||''}</td><td>${d.qty.k}</td><td class="r">${money(d.value)}</td><td>${be(d.shipOut)}</td><td class="l">${esc(d.remark)}</td>
+   ${sc(d,2,be(stepDate(d,2)))}
+   ${sc(d,3,be(stepDate(d,3)))}
+   <td class="${df?'bad':''}">${q3?`${q3.m}/${q3.l}/${q3.k}`:''}</td>
+   ${sc(d,4,be(stepDate(d,4)))}
+   ${sc(d,5,be(stepDate(d,5)))}<td>${esc(d.s[5]?.cn||'')}</td>
+   ${sc(d,6,be(stepDate(d,6)))}${sc(d,7,d.s[7]?`${be(d.s[7].d)}<br><span style="font-size:11px">${esc(d.s[7].rcv)}</span>`:'')}
+   ${sc(d,8,be(stepDate(d,8)))}${statusCells(d)}
+   ${sc(d,10,be(d.s[10]?.est))}<td class="r">${money(d.s[10]?.amt)}</td>
+   ${sc(d,11,be(d.s[11]?.d))}<td class="r ${payDiff(d)?'bad':''}">${money(d.s[11]?.amt)}</td>
+   <td><span class="stage" style="background:color-mix(in srgb,${sg.c} 20%,transparent);color:${sg.c}">${sg.t}</span></td>
+  </tr>`;
+  if(state.open===d.id)h+=detailRow(d,33);
+ });
+ return h+'</tbody></table>';
+}
+// ---------- Variant 2: compact + timeline ----------
+function renderV2(list){
+ let h=`<table><thead><tr>
+  <th class="stick">No</th><th class="stick2">เลขที่</th><th>COUNTER · ห้าง สาขา</th><th>TYPE</th><th>มูลค่า</th>
+  ${STEPS.map(st=>`<th style="border-bottom:3px solid ${DEPT[st.d].c}">${st.k}<br>${st.s}</th>`).join('')}
+  <th>ค้างที่</th><th>นิ่งมา</th></tr></thead><tbody>`;
+ list.forEach((d,i)=>{
+  const c=COUNTER[d.counter],sg=stage(d),idle=cur(d)<12?daysBetween(lastDate(d),TODAY):null;
+  h+=`<tr data-id="${d.id}"><td class="stick">${i+1}</td><td class="stick2"><b>${esc(d.docNo)}</b></td>
+   <td class="l">${d.counter} · ${CHAIN[c.chain].th} ${BRANCH[c.branch].th}</td><td>${d.type}</td><td class="r">${money(d.value)}</td>`;
+  STEPS.forEach(st=>{
+   let t=beShort(stepDate(d,st.k));
+   if(st.k===9)t=d.checks.map(ch=>`<span class="pill ${ch.r}">${ch.r[0]}</span>`).join('')||'';
+   if(st.k===3&&qtyDiff(d))t+=' ⚠';
+   if(st.k===11&&payDiff(d))t+=' ⚠';
+   h+=sc(d,st.k,t,'tl');
+  });
+  h+=`<td><span class="stage" style="background:color-mix(in srgb,${sg.c} 20%,transparent);color:${sg.c}">${sg.t}</span></td>
+   <td class="${idle>7?'bad':''}">${idle==null?'—':idle+' วัน'}</td></tr>`;
+  if(state.open===d.id)h+=detailRow(d,18);
+ });
+ return h+'</tbody></table>';
+}
+function detailRow(d,span){
+ const c=COUNTER[d.counter];const nm=e=>`${EMP[e]} (${e})`;
+ const hist=STEPS.map(st=>{
+  const done=isDone(d,st.k);let x='';
+  if(st.k===9)x=d.checks.map((ch,i)=>`ครั้งที่ ${i+1} · ${be(ch.d)} <span class="pill ${ch.r}">${ch.r}</span> ${esc(ch.note)}`).join('<br>')||'—';
+  else if(d.s[st.k]){const s=d.s[st.k];x=be(s.d);
+   if(s.qty)x+=` · ${s.qty.m}/${s.qty.l}/${s.qty.k}`+(qtyDiff(d)?` <span class="bad">(PC แจ้ง ${d.qty.m}/${d.qty.l}/${d.qty.k})</span>`:'');
+   if(s.cn)x+=` · ${esc(s.cn)}`;if(s.rcv)x+=` · ผู้รับ ${esc(s.rcv)}`;
+   if(st.k===10)x=`คาดได้ ${be(s.est)} · ฿${money(s.amt)}`;
+   if(st.k===11)x=`${be(s.d)} · ฿${money(s.amt)}`+(payDiff(d)?` <span class="bad">(มูลค่าของ ฿${money(d.value)})</span>`:'');
+  } else x=cur(d)===st.k?'<b>รอดำเนินการ</b>':'—';
+  return `<div class="hcell ${done||cur(d)===st.k||st.k===9&&d.checks.length?'':'todo'}" style="--c:${DEPT[st.d].c}"><b>${st.k}. ${st.n}</b>${DEPT[st.d].n} · ${x}</div>`}).join('');
+ return `<tr class="det"><td colspan="${span}"><div class="detgrid">
+  <div class="hdrbox"><div class="kv">
+   <span>เลขที่</span><b>#${esc(d.docNo)} · ${be(d.docDate)}</b>
+   <span>COUNTER</span><span>${d.counter} · ${d.cat}</span>
+   <span>CHAIN</span><span>${c.chain} · ${CHAIN[c.chain].th} / ${CHAIN[c.chain].en}</span>
+   <span>BRANCH</span><span>${c.branch} · ${BRANCH[c.branch].th}</span>
+   <span>TYPE · STATUS</span><span>${d.type} · ${STATUS[d.status]}</span>
+   <span>MG</span><span>${nm(c.mg)}</span><span>SM</span><span>${c.sm.map(nm).join(', ')}</span><span>PC</span><span>${c.pc.map(nm).join(', ')}</span>
+   <span>จำนวน</span><span>${d.qty.m} มัด · ${d.qty.l} ลัง · ${d.qty.k} คู่</span><span>มูลค่า</span><span>฿${money(d.value)}</span>
+   ${d.remark?`<span>REMARK</span><span>${esc(d.remark)}</span>`:''}
+  </div></div>
+  <div class="hist">${hist}</div></div></td></tr>`;
+}
+// ---------- render ----------
+function render(){
+ renderKpis();
+ const list=filtered();
+ const w=document.getElementById('wrap');
+ w.innerHTML=list.length?(state.v==='1'?renderV1(list):renderV2(list)):'<div class="empty">ไม่มีรายการ</div>';
+ // sticky header offsets
+ const rows=w.querySelectorAll('thead tr');
+ if(rows[0])w.style.setProperty('--h1',rows[0].getBoundingClientRect().height+'px');
+ if(rows[1])w.style.setProperty('--h2',rows[1].getBoundingClientRect().height+'px');
+ const s1=w.querySelector('tbody td.stick');if(s1)w.style.setProperty('--sl2',s1.getBoundingClientRect().width+'px');
+ w.querySelectorAll('tbody tr[data-id]').forEach(tr=>tr.onclick=()=>{const id=+tr.dataset.id;state.open=state.open===id?null:id;render()});
+ document.getElementById('note').innerHTML=state.v==='1'
+  ? '<b>แบบ 1:</b> คอลัมน์เรียงตาม Excel เดิมทุกช่อง ช่องวันที่ของขั้นที่ทำแล้วจะมีพื้นสีตามฝ่าย ช่องเส้นประคือขั้นที่ค้างอยู่ · เลื่อนตารางซ้าย-ขวาได้ คอลัมน์ No/เลขที่ค้างไว้ · คลิกแถวเพื่อดูรายละเอียด'
+  : '<b>แบบ 2:</b> เหลือแค่คอลัมน์หลัก + 11 ช่องไทม์ไลน์ (โชว์วันที่ วัน.เดือน) ช่อง STATUS แสดง O/N ทีละครั้ง · คอลัมน์ "นิ่งมา" = กี่วันแล้วที่ไม่มีใครกดต่อ (เกิน 7 วันตัวแดง) · คลิกแถวเพื่อดูรายละเอียดเต็ม';
+}
+document.querySelectorAll('#varSeg button').forEach(b=>b.onclick=()=>{state.v=b.dataset.v;state.open=null;document.querySelectorAll('#varSeg button').forEach(x=>x.classList.toggle('on',x===b));render()});
+document.getElementById('q').oninput=e=>{state.q=e.target.value;render()};
+document.getElementById('themeBtn').onclick=()=>{const h=document.documentElement;const dk=h.dataset.theme==='dark';h.dataset.theme=dk?'light':'dark';document.getElementById('themeBtn').textContent=dk?'🌙':'☀️'};
+document.getElementById('csvBtn').onclick=()=>{
+ const head=['No','เลขที่','วันที่บันทึก-1','COUNTER','ประเภท','CHAIN','BRANCH','TYPE','STATUS','วันที่ทำเอกสาร','มัด','ลัง','คู่','มูลค่า','ส่งออกจากสาขา','REMARK','บันทึก-2 เข้ารับ','บันทึก-3 ตรวจเช็ค','สรุปคืน มัด','ลัง','คู่','บันทึก-4 ส่ง บ/ช','วันที่ออก CN','เลขที่ CN','ส่งเอกสารเข้าห้าง','บันทึก-5 PC รับ','ผู้รับ','GR STAMP','STATUS-1','STATUS-2','STATUS-3','STATUS-4','ประมาณการ วันที่','ประมาณการ ยอด','ได้รับเงิน วันที่','จำนวนเงิน','ค้างที่'];
+ const rows=filtered().map((d,i)=>{const c=COUNTER[d.counter],q=d.s[3]?.qty||{};return [i+1,d.docNo,be(d.s[1].d),d.counter,d.cat,CHAIN[c.chain].th,BRANCH[c.branch].th,d.type,STATUS[d.status],be(d.docDate),d.qty.m,d.qty.l,d.qty.k,d.value,be(d.shipOut),d.remark,be(stepDate(d,2)),be(stepDate(d,3)),q.m??'',q.l??'',q.k??'',be(stepDate(d,4)),be(stepDate(d,5)),d.s[5]?.cn||'',be(stepDate(d,6)),be(stepDate(d,7)),d.s[7]?.rcv||'',be(stepDate(d,8)),...[0,1,2,3].map(i=>d.checks[i]?`${be(d.checks[i].d)} ${d.checks[i].r}`:''),be(d.s[10]?.est),d.s[10]?.amt??'',be(d.s[11]?.d),d.s[11]?.amt??'',stage(d).t]});
+ const csv='﻿'+[head,...rows].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='return-followup.csv';a.click();
+};
+render();
+</script>
+</body>
+</html>
