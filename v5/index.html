@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f5f7">
+<title>Mockup v5 · PC รายการจ็อบ + เปิดจ็อบ · RTV FORM (Consignment)</title>
+<meta name="claude:search" content="Mockup แอปมือถือติดตามการคืนสินค้า RTV แบ่ง 4 ขั้น: PC เปิดจ็อบ, ขนส่ง/คลังรับของ ถ่ายรูป, ตรวจเอกสาร และส่งบัญชี. กรอกฟอร์ม แก้ช่องฟอร์มเองได้ เลือกจ็อบรวมเป็นใบนำส่ง. ปรับขนาดตัวอักษรได้ มีแถบเมนูล่าง. ข้อมูลในหน้าเป็นตัวอย่างสมมติ.">
+<style>
+:root[data-theme="dark"]{--bg:#11141a;--panel:#171a21;--panel2:#1d212b;--line:#262b36;--ink:#e5e7eb;--mut:#8b93a1;--pri:#06c755;--warnbg:#3a1d1d;--infobg:#172238;--okbg:#0f2a1a;--ambbg:#3a2a10;--paper:#2a2712;--pline:#5c5426;--shadow:0 8px 30px rgba(0,0,0,.5)}
+:root[data-theme="light"]{--bg:#f4f5f7;--panel:#fff;--panel2:#f1f3f6;--line:#dfe3e8;--ink:#1f2937;--mut:#6b7280;--pri:#059b45;--warnbg:#fde8e8;--infobg:#e8f0fe;--okbg:#e3f8ec;--ambbg:#fff4dc;--paper:#fff6b0;--pline:#c9b84a;--shadow:0 8px 30px rgba(0,0,0,.13)}
+:root{--ac:#3b82f6;--tr:#f59e0b;--bad:#ef4444;--warn:#f59e0b;--blue:#3b82f6;--ok:#16a34a;--pc:#8b5cf6;--yel:#e9c400}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",Tahoma,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.phone{position:fixed;inset:0;max-width:560px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.top{padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:8px;color:#fff;background:var(--pc)}
+.top .t{font-weight:800;font-size:16px;flex:1;line-height:1.2}
+.top .t small{display:block;font-weight:500;font-size:11.5px;opacity:.85}
+.top button{background:rgba(0,0,0,.18);border:0;border-radius:8px;width:34px;height:30px;cursor:pointer;color:inherit}
+.vsw{display:flex;gap:4px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+.vsw button{flex:1;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:6px 4px;cursor:pointer;font-size:12px;line-height:1.25;color:var(--mut)}
+.vsw button b{display:block;font-size:14px;color:var(--ink)}
+.vsw button.on{background:var(--pc);border-color:var(--pc);color:#fff}.vsw button.on b{color:#fff}
+.vdesc{font-size:12px;color:var(--mut);padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.vdesc span{flex:1;min-width:150px}
+.mode{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.mode button{border:0;background:var(--panel2);padding:4px 10px;cursor:pointer;font-size:12.5px;color:var(--mut)}
+.mode button.on{background:var(--pc);color:#fff;font-weight:700}
+.scr{flex:1;overflow:auto;padding:12px 12px 16px}
+.act:empty{display:none}
+.act{border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--panel)}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.btn.pc{background:var(--pc);border-color:var(--pc);color:#fff;font-weight:700}
+.btn.sm{padding:3px 9px;font-size:12.5px}
+.btn.big{padding:12px;font-size:15px;width:100%}
+.btn.dash{border-style:dashed;color:var(--mut);width:100%;margin-top:8px}
+.row2{display:flex;gap:8px}.row2>*{flex:1}
+.mut{color:var(--mut);font-size:12px}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.hint{font-size:12.5px;border-radius:9px;padding:7px 10px;background:var(--infobg);margin:6px 0}
+.hint.warn{background:var(--warnbg)}.hint.ok{background:var(--okbg)}
+.inp{width:100%;font-size:15px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 9px;outline:none;min-width:0}
+.inp:focus{border-color:var(--pc)}
+.inp.err{border-color:var(--bad)}
+.inp.auto{background:transparent;border-style:dashed;color:var(--mut)}
+textarea.inp{min-height:60px;resize:vertical}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13px}
+.chips button.on{background:var(--pc);border-color:var(--pc);color:#fff;font-weight:700}
+.chk{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.chk input{accent-color:var(--pc);width:17px;height:17px}
+/* A: sections */
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.sec.pp{border-top:4px solid var(--yel)}
+.sec h4{margin:0 0 6px;font-size:13px;display:flex;gap:6px;align-items:center}
+.sec h4 .sp{flex:1}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+.g2 .full{grid-column:1/-1}
+.fl{position:relative;min-width:0}
+label.f{display:block;font-size:12px;color:var(--mut);margin:6px 0 3px}
+label.f b{color:var(--bad)}
+label.f .m{color:var(--blue);font-size:10.5px}
+.rs{display:flex;flex-direction:column;gap:4px}
+.rs label{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);cursor:pointer;font-size:13px}
+.rs label.on{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 15%,var(--panel2))}
+.rs input{accent-color:var(--pc);margin-top:3px}
+.rs.err,.prs.err{outline:2px solid var(--bad);outline-offset:3px;border-radius:8px}
+.rs .sub{margin:0 0 2px 26px}
+.tw{overflow:auto}
+table.it{border-collapse:collapse;width:100%;min-width:760px;font-size:12.5px}
+table.it th{background:var(--panel2);color:var(--mut);font-weight:600;padding:5px 4px;border:1px solid var(--line);text-align:left;white-space:nowrap}
+table.it th.cu{color:var(--pc)}
+table.it td{border:1px solid var(--line);padding:2px}
+table.it td .inp{border:0;border-radius:4px;padding:5px;font-size:13px;background:transparent}
+table.it td .inp:focus{background:var(--panel2);outline:2px solid var(--pc)}
+table.it td.n{width:26px;text-align:center;color:var(--mut)}
+table.it tfoot td{padding:5px;font-weight:700;background:var(--panel2)}
+/* design mode */
+.dnote{font-size:12.5px;border:1px dashed var(--pc);border-radius:10px;padding:8px 10px;margin-bottom:10px;background:color-mix(in srgb,var(--pc) 10%,var(--panel))}
+.design .fl{border:1px dashed var(--line);border-radius:9px;padding:2px 6px 6px;background:var(--panel2)}
+.design .fl.cu{border-color:var(--pc);border-left:4px solid var(--pc)}
+.design .fl.gone{opacity:.45}
+.design .fl.gone label.f{text-decoration:line-through}
+.design .fl .inp,.design .fl .chips,.design .fl .rs,.design .fl table{pointer-events:none}
+.ft{display:flex;gap:3px;justify-content:flex-end;align-items:center;margin-top:3px}
+.ft button{border:1px solid var(--line);background:var(--panel);border-radius:6px;min-width:26px;height:24px;cursor:pointer;font-size:12px;padding:0 5px}
+.ft button:hover{border-color:var(--pc)}
+.ft button.del{color:var(--bad)}
+.ft .lock{font-size:11px;opacity:.7;margin-right:auto}
+.ft .key{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:var(--mut);margin-right:auto}
+.cols{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.colc{display:flex;gap:2px;align-items:center;border:1px dashed var(--line);border-radius:8px;padding:2px 4px 2px 8px;font-size:12px;background:var(--panel)}
+.colc.cu{border-color:var(--pc);color:var(--pc)}
+.colc.gone{opacity:.45;text-decoration:line-through}
+.colc button{border:0;background:none;cursor:pointer;font-size:12px;padding:1px 3px;color:var(--mut)}
+.colc button:hover{color:var(--ink)}
+.colc button.del{color:var(--bad)}
+.ft button.cs{font-weight:800;font-size:11px;color:var(--mut)}
+.ft button.cs.on{background:var(--tr,#f59e0b);border-color:#f59e0b;color:#000}
+.design .fl.sh{box-shadow:inset 0 -3px 0 #f59e0b}
+.steps{display:flex;gap:6px;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+.steps button{flex:1;border:1px solid var(--line);border-top:4px solid var(--warn);background:var(--panel2);border-radius:9px;padding:6px 7px 5px;cursor:pointer;text-align:left;color:var(--ink);min-width:0}
+.steps button.pcs{border-top-color:var(--pc)}
+.steps button b{display:flex;gap:5px;align-items:center;font-size:13px;white-space:nowrap}
+.steps button small{display:block;font-size:11px;color:var(--mut)}
+.steps button.on{background:var(--panel);box-shadow:0 0 0 2px var(--pc)}
+.steps button.on.wh2{box-shadow:0 0 0 2px var(--warn)}
+.steps .bd{background:var(--warn);color:#000;border-radius:999px;font-size:11px;padding:0 7px;font-weight:800}
+.steps .bd.z{background:var(--line);color:var(--mut)}
+.steps button.pcs .bd{background:var(--pc);color:#fff}
+.pdj{display:flex;gap:8px;align-items:flex-start;border-bottom:1px dashed var(--line);padding:6px 0}.pdj:last-child{border-bottom:0}.pdj>div{flex:1;min-width:0}
+.cki{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13.5px}.cki:last-child{border-bottom:0}
+.cki .ic{width:22px;text-align:center;flex:0 0 22px}.cki.w{color:var(--warn)}.cki small{color:var(--mut);margin-left:auto;font-size:12px}
+.jc.sel{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--panel))}
+.jc .ckb{accent-color:var(--ok);width:18px;height:18px;vertical-align:middle;margin-right:6px}
+.top.wh{background:#b45309}
+.bxg.s{grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}.bxg.s .bx{height:36px;font-size:12.5px}.bxg.s .bx small{display:none}
+.bxg.l{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}.bxg.l .bx{height:68px;font-size:20px}.bxg.l .bx small{font-size:11px}
+.cr2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--line)}
+.cr2>span:first-child{flex:1;min-width:120px}
+.cbw{position:relative;flex:1;min-width:0}
+.cbl{display:none;position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--panel);border:1px solid var(--pc);border-radius:9px;margin-top:3px;box-shadow:var(--shadow);max-height:240px;overflow:auto;min-width:220px}
+.cbi{padding:7px 10px;cursor:pointer;font-size:13.5px;border-bottom:1px solid var(--line)}
+.cbi:last-child{border-bottom:0}
+.cbi span{color:var(--mut)}
+.cbi.on,.cbi:hover{background:color-mix(in srgb,var(--pc) 18%,var(--panel))}
+.cbi.none{color:var(--mut);cursor:default}
+.cbi mark{background:var(--yel);color:#000;border-radius:3px;padding:0 1px}
+.cbok{display:block;font-size:11.5px;color:var(--ok);margin-top:2px}
+.dhid{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.dpk{position:relative}
+.dpk .chips button{padding:5px 10px;font-size:12.5px}
+.phs{display:flex;gap:6px;flex-wrap:wrap}
+.pth{width:70px;height:70px;border-radius:9px;overflow:hidden;position:relative;border:1px solid var(--line);cursor:pointer}
+.pth img{width:100%;height:100%;object-fit:cover}
+.pth .x{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:12px;line-height:20px;padding:0;cursor:pointer}
+.pbtn{width:70px;height:70px;border:1.5px dashed var(--mut);border-radius:9px;background:var(--panel2);cursor:pointer;font-size:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.pbtn span{font-size:11px;color:var(--mut)}
+.mini{width:38px;height:38px;object-fit:cover;border-radius:6px;border:1px solid var(--line);margin:3px 4px 0 0;cursor:pointer;vertical-align:top}
+.cnt3{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px;text-align:center;align-items:center}.cnt3>div{background:var(--panel2);border-radius:10px;padding:6px}.cnt3 small{display:block;color:var(--mut);font-size:11.5px}.cnt3 b{font-size:21px}
+.stp{display:flex;align-items:center;justify-content:center;gap:4px}.stp button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:18px;font-weight:800}.stp input{width:56px;text-align:center;font-size:21px;font-weight:800;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:2px;outline:none}.stp input:focus{border-color:var(--pc)}
+.bnav{display:flex;background:var(--panel);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.bnav button{flex:1;min-width:0;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;font-size:11px;color:var(--mut);cursor:pointer;position:relative;border-radius:10px;min-height:52px;white-space:nowrap}
+.bnav .ic{font-size:19px;line-height:1.15}
+.bnav button.on{color:var(--ink);font-weight:700;background:var(--panel2)}
+.bnav button.on::before{content:'';position:absolute;top:-4px;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--nc)}
+#top,#role,#vsw,#vbar,#scr,#act,#donecard{zoom:var(--fz,1)}
+.bnav .fz{flex:1.3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--mut);min-height:52px}
+.bnav .fz div{display:flex;gap:4px}
+.bnav .fz button{flex:0 0 auto;min-height:0;width:34px;height:30px;padding:0;font-size:18px;font-weight:800;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px}
+.bnav .fz button:disabled{opacity:.35}
+.bnav .badge{position:absolute;top:2px;left:calc(50% + 5px);min-width:17px;padding:0 4px;border-radius:9px;background:var(--bad);color:#fff;font-size:10px;font-weight:700;line-height:16px}
+.mst{display:flex;gap:3px;margin-top:6px}.mst span{flex:1;text-align:center;font-size:10.5px;padding:2px 0;border-radius:5px;background:var(--panel2);color:var(--mut)}
+.mst span.d{background:var(--okbg);color:var(--ok);font-weight:700}.mst span.c{background:color-mix(in srgb,var(--tr) 22%,var(--panel2));color:var(--ink);font-weight:700}.mst span.r{background:var(--warnbg);color:var(--bad)}
+.tl{border-left:2px solid var(--line);margin:8px 0 0 6px;padding-left:12px}.tl>div{position:relative;padding:4px 0;font-size:13px}.tl>div::before{content:'';position:absolute;left:-18px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--line)}
+.tl>div.d::before{background:var(--ok)}.tl b{display:block;font-size:12.5px}.tl span{color:var(--ink)}
+.btn.sm.pc{padding:3px 10px}
+/* D: receive */
+.flt{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.jc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 8px}
+.jc:hover{border-color:var(--pc)}
+.jc .t{font-weight:700}
+.jc .bar{grid-column:1/-1;height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px;display:flex}
+.jc .bar i{display:block;height:100%}
+.st{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.st.wait{background:var(--panel2);color:var(--mut);border:1px solid var(--line)}.st.part{background:var(--infobg);color:var(--blue)}
+.st.ok{background:var(--ok);color:#fff}.st.bad{background:var(--bad);color:#fff}
+.bxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.bx{border:1.5px solid var(--line);background:var(--panel2);border-radius:10px;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-weight:800;font-size:15px;position:relative}
+.bx small{font-size:9.5px;font-weight:600;color:var(--mut)}
+.bx.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.bx.bad{background:var(--warnbg);border-color:var(--bad);color:var(--bad)}
+.bx.ok small,.bx.bad small{color:inherit}
+.sum3{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.sum3 div{background:var(--panel2);border-radius:10px;padding:6px;text-align:center;font-size:11.5px;color:var(--mut)}
+.sum3 b{display:block;font-size:19px;color:var(--ink)}
+/* B: paper replica */
+.paper{background:var(--paper);border:1px solid var(--pline);border-radius:6px;padding:14px 12px;box-shadow:var(--shadow);font-size:13px;min-width:500px}
+.ptw{overflow:auto;margin:0 -4px;padding:0 4px 8px}
+.paper .ttl{text-align:center;font-weight:800;font-size:17px;letter-spacing:.5px}
+.pl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.pl>span.k{white-space:nowrap;font-size:12.5px}
+.pl>span.k b{color:var(--bad)}
+.u{border:0;border-bottom:1.5px dotted var(--pline);background:transparent;padding:2px 4px;outline:none;font-size:14px;min-width:40px;flex:1}
+.u:focus{border-bottom:2px solid var(--pc);background:color-mix(in srgb,var(--pc) 10%,transparent)}
+.u.err{border-bottom-color:var(--bad)}
+.u.auto{color:var(--mut);font-style:italic}
+.ck{display:inline-flex;gap:4px;align-items:center;cursor:pointer;white-space:nowrap;font-size:13px}
+.ck input{accent-color:var(--pc);width:16px;height:16px}
+.prs{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;margin:4px 0 8px}
+.prs .ck{white-space:normal;align-items:flex-start}
+.pextra{border-top:1px dashed var(--pline);margin-top:8px;padding-top:4px}
+.pextra .tg{font-size:11px;color:var(--pc);font-weight:700}
+.paper table.it{min-width:0;font-size:12px}
+.paper table.it th,.paper table.it td{border-color:var(--pline)}
+.paper table.it th{background:transparent;color:var(--ink);white-space:normal;text-align:center;font-size:11px}
+.ptot{display:grid;grid-template-columns:1fr auto 120px;gap:4px 8px;align-items:center;margin-top:6px}
+.ptot .k{text-align:right;font-weight:700}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:9px 16px;border-radius:10px;box-shadow:var(--shadow);z-index:12;display:none;font-size:13px;max-width:92%}
+.done{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:11;padding:20px}
+.done .card{background:var(--panel);border-radius:16px;padding:16px;max-width:480px;width:100%;max-height:90vh;overflow:auto}
+.done .card h3{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:6px}
+.done .card h3 span{flex:1}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:3px 10px;font-size:13px;margin:8px 0}
+.kv .k{color:var(--mut)}
+pre.js{background:var(--panel2);border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:55vh;margin:8px 0}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;background:var(--panel2);border:1px solid var(--line)}
+.ov4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}.ov4 div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:11.5px;color:var(--mut)}.ov4 b{display:block;font-size:19px;color:var(--ink)}
+.own{display:grid;grid-template-columns:92px 1fr auto;gap:8px;align-items:center;width:100%;border:1px solid transparent;border-radius:9px;background:transparent;padding:6px;cursor:pointer;text-align:left;font-size:13px}.own.on{border-color:var(--c);background:var(--panel2)}.own i{display:block;height:14px;border-radius:4px;background:var(--c);min-width:3px}
+.dst{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px}.dst span{border-radius:7px;background:var(--panel2);text-align:center;font-size:11px;padding:3px 1px;color:var(--mut)}.dst b{display:block;font-size:12.5px}.dst .d{background:var(--okbg)}.dst .d b{color:var(--ink)}.dst .c{background:var(--ambbg);color:var(--ink)}.dst .l{background:var(--warnbg);color:var(--ink)}.dst .l b{color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top" id="top"><div class="t" id="ttl"></div><button id="lo" hidden style="width:auto;padding:0 10px" onclick="location.href='login.html'" title="ออกจากระบบ">ออก</button><button onclick="toggleTheme()" title="สลับมืด/สว่าง">🌓</button></div>
+  <div class="role" id="role"></div>
+  <div class="vsw" id="vsw"></div>
+  <div class="vdesc" id="vbar"></div>
+  <div class="scr" id="scr"></div>
+  <div class="act" id="act"></div>
+  <nav class="bnav" id="bnav"></nav>
+</div>
+<div class="toast" id="toast"></div>
+<input type="file" id="phin" accept="image/*" multiple hidden onchange="onPh(this.files)">
+<div class="done" id="done" onclick="if(event.target===this)closeModal()"><div class="card" id="donecard"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=v=>+String(v||'').replace(/[^\d.]/g,'')||0,fmt=x=>(+x||0).toLocaleString('th-TH');
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2400)}
+function toggleTheme(){const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark'}
+const closeModal=()=>{$('done').style.display='none';PICK_CB=null};
+function modal(h){$('donecard').innerHTML=h;$('done').style.display='flex'}
+
+/* ===== Master (จำลอง) ===== */
+const M_BR={'20140':'มุกดาหาร','20122':'อุดรธานี','20118':'ขอนแก่น','20105':'นครราชสีมา','20131':'อุบลราชธานี','20155':'สกลนคร',
+ '22702':'ราชบุรี','22715':'นครปฐม','22730':'กาญจนบุรี','21010':'ชลบุรี','21022':'ระยอง','21046':'ศรีราชา','23001':'เชียงใหม่','23017':'เชียงราย','24008':'หาดใหญ่','24019':'ภูเก็ต'};
+const M_STORE={'100100':'บ.ตัวอย่าง จำกัด'};
+
+/* ===== นิยามช่อง (แก้ได้ในโหมดแก้ไขช่อง · เก็บใน localStorage) ===== */
+const SECTIONS=[{id:'head',t:'📄 หัวใบ RTV'},{id:'reason',t:'✓ เหตุผลในการส่งคืน'},{id:'items',t:'📦 รายการสินค้า'},{id:'total',t:'Σ ยอดรวม'},{id:'att',t:'📎 แนบรูป'}];
+const TYPES={combo:'พิมพ์แล้วมีตัวเลือก (autocomplete)',photo:'แนบรูป / ถ่ายรูป',text:'ข้อความ',textarea:'ข้อความยาว',number:'ตัวเลข',money:'จำนวนเงิน',date:'วันที่',select:'เลือก 1 (dropdown)',pills:'เลือก 1 (ปุ่ม)',check:'ใช่/ไม่ใช่'};
+const REASONS=[['normal','ส่งคืนปกติ'],['promo','ส่งคืนหลังจากจบรายการ Promotion'],['cond','ส่งคืนเนื่องจากสภาพ…'],
+ ['tr_eo','ส่งคืนเพื่อโอน (Transfer Consignment e-Ordering) ไปยังสาขา'],['tr','ส่งคืนเพื่อโอน (Transfer Consignment) ไปยังสาขา'],['close','ปิดเคาน์เตอร์']];
+const DEF_FIELDS=()=>[
+ {key:'book',label:'เล่มที่',type:'text',sec:'head',mono:1,ph:'2303'},
+ {key:'doc',label:'เลขที่',type:'text',sec:'head',core:1,req:1,mono:1,ph:'100148'},
+ {key:'from',label:'จาก',type:'pills',sec:'head',full:1,opts:['CDS','RBS']},
+ {key:'brcode',label:'รหัสสาขา',type:'combo',src:'branch',sec:'head',core:1,req:1,mono:1,ph:'พิมพ์รหัส หรือ ชื่อสาขา'},
+ {key:'brname',label:'สาขา',type:'text',sec:'head',core:1,auto:1,ph:'อัตโนมัติ (Master)'},
+ {key:'retdate',label:'วันที่ส่งคืน',type:'date',sec:'head',mono:1},
+ {key:'brand',label:'ยี่ห้อ',type:'text',sec:'head',ph:'BRAND-A'},
+ {key:'storecode',label:'รหัสร้านค้า',type:'text',sec:'head',mono:1,ph:'100100'},
+ {key:'dept',label:'รหัสแผนก',type:'text',sec:'head',mono:1,ph:'304'},
+ {key:'store',label:'ถึงร้านค้า',type:'text',sec:'head',full:1,ph:'ชื่อร้านค้า'},
+ {key:'recvat',label:'รับสินค้าคืน',type:'pills',sec:'head',opts:['ที่BDC','ที่สาขา']},
+ {key:'tel',label:'โทรศัพท์',type:'text',sec:'head',mono:1,ph:'02-xxx-xxxx'},
+ {key:'reason',label:'เหตุผลในการส่งคืน',type:'reason',sec:'reason',core:1,req:1,full:1},
+ {key:'remark',label:'หมายเหตุ',type:'text',sec:'reason',ph:'หมายเหตุ'},
+ {key:'remark_boxes',label:'หมายเหตุ · กล่อง',type:'number',sec:'reason',mono:1},
+ {key:'rows',label:'ตารางรายการสินค้า',type:'table',sec:'items',core:1,full:1},
+ {key:'total_amt',label:'จำนวนรวม (บาท)',type:'money',sec:'total',core:1,mono:1,ph:'125,900'},
+ {key:'total_boxes',label:'จำนวนกล่องรวม',type:'number',sec:'total',core:1,mono:1,ph:'31'},
+ {key:'photos',label:'รูปใบ RTV / รูปกล่อง',type:'photo',sec:'att',full:1,short:1}];
+const DEF_COLS=()=>[{key:'box',label:'ลำดับกล่อง',w:70,mono:1,core:1},{key:'kg',label:'น้ำหนัก (kg.)',w:60,mono:1},{key:'barcode',label:'Barcode',w:105,mono:1},{key:'desc',label:'รายละเอียดสินค้า',w:150},
+ {key:'cn',label:'ใบลดหนี้ (CN) (ถ้ามี)',w:110},{key:'rtvnote',label:'เลขที่ RTV Note',w:90,mono:1},{key:'qty',label:'จำนวนชิ้น',w:70,mono:1,core:1},{key:'amt',label:'ราคาขายรวม',w:90,mono:1,core:1}];
+const BUILTIN=new Set(DEF_FIELDS().map(f=>f.key)),BUILTIN_COL=new Set(DEF_COLS().map(c=>c.key));
+const LS='rtv-v5-fields';
+// แบบ C (ย่อ) แสดงเฉพาะช่องที่ติ๊ก "อยู่ในแบบ C" — ค่าเริ่มต้น = ที่ขนส่ง/คลังต้องใช้
+const SHORT_DEF=new Set(['doc','brcode','brname','retdate','recvat','tel','reason','total_boxes','total_amt','photos']);
+const newCfg=()=>({ver:3,fields:DEF_FIELDS().map(f=>({...f,short:SHORT_DEF.has(f.key)?1:undefined})),cols:DEF_COLS()});
+let CFG=(()=>{try{return JSON.parse(localStorage.getItem(LS))}catch(e){return null}})()||newCfg();
+if(CFG.ver!==2&&CFG.ver!==3){CFG.fields.forEach(f=>{if(SHORT_DEF.has(f.key))f.short=1});CFG.ver=2}
+if(CFG.ver===2){const df=Object.fromEntries(DEF_FIELDS().map(f=>[f.key,f]));
+  CFG.fields.forEach(f=>{if(f.key==='brcode'){f.type='combo';f.src='branch';f.ph=df.brcode.ph}if(f.key==='retdate'){f.type='date';delete f.ph}});
+  if(!CFG.fields.some(f=>f.key==='photos'))CFG.fields.push({...df.photos,short:1});CFG.ver=3}
+const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(CFG))}catch(e){}};
+const FD=k=>CFG.fields.find(f=>f.key===k);
+const vis=k=>{const f=FD(k);return !!f&&!f.hidden&&condOK(f)&&(VAR!=='C'||!!f.short)};
+const visCols=()=>CFG.cols.filter(c=>!c.hidden);
+
+/* ===== ข้อมูลที่กรอก ===== */
+const blankRow=()=>Object.fromEntries(CFG.cols.map(c=>[c.key,'']));
+const blank=()=>({rows:[blankRow()],transfer_to:''});
+const SAMPLE={book:'2303',doc:'100148',from:'RBS',brcode:'20140',brname:'มุกดาหาร',retdate:'1/12/69',brand:'BRAND-A',store:'บ.ตัวอย่าง จำกัด',dept:'304',storecode:'100100',recvat:'ที่สาขา',tel:'02-000-0000',
+  reason:'promo',transfer_to:'',remark:'',remark_boxes:'',rows:[{box:'1-31',kg:'',barcode:'28950456',desc:'รองเท้า',cn:'',rtvnote:'',qty:'343',amt:'125,900'}],total_amt:'125,900',total_boxes:'31'};
+
+const V={A:{t:'ฟอร์มแบ่งกล่อง',s:'ครบทุกช่อง',d:'แบ่งเป็นกล่องเรียงตามใบ · ช่องใหญ่ กดง่าย'},
+ B:{t:'หน้าตาเหมือนใบ',s:'ใบเหลืองบนจอ',d:'จัดวางเหมือนใบจริง · ช่องที่ซ่อนจะหายจากใบ · ช่องที่เพิ่มเองอยู่ท้ายใบ'},
+ C:{t:'ฟอร์มย่อ',s:'เหมือน A ช่องน้อย',d:'เหมือน A แต่มีเฉพาะช่องที่ติ๊ก “C” ในโหมดแก้ไขช่อง · ที่เหลือกรอกเพิ่มทีหลังได้'},
+ D:{t:'งานรับของ',s:'คลังรับกล่อง',d:'เลือกจ็อบ → ถ่ายรูป → กดรับเอกสาร'}};
+let VAR='A',MODE='fill',D=blank(),ERR={};
+
+let LASTPC='A',EDIT=null,PCV='list',PFLT='all',PQ='',ROLE='PC';
+/* v5: เข้าจาก login.html → #role=XX เห็นเฉพาะเมนูฝ่ายตัวเอง + ภาพรวม · เปิดไฟล์ตรง ๆ = เห็นทุกฝ่าย (โหมดสาธิต) */
+const SES=(location.hash.match(/^#role=(PC|TR|AC|ADMIN)$/)||[])[1]||'';
+window.addEventListener('hashchange',()=>location.reload());
+const RSTEPS={PC:[1],TR:[2,3,4],AC:[5]},RNAME={PC:'PC',TR:'ขนส่ง/คลัง',AC:'บัญชี'};
+const stepOf=()=>VAR==='D'?2:VAR==='E'?3:VAR==='F'?4:VAR==='G'?5:1;
+const SN={1:{t:'จัดทำ',o:'PC',sg:'draft'},2:{t:'รับของ',o:'ขนส่ง/คลัง',sg:'recv'},3:{t:'ตรวจ 📄',o:'ขนส่ง/คลัง',sg:'check'},4:{t:'ส่ง บช',o:'ขนส่ง/คลัง',sg:'send'},5:{t:'บช รับ',o:'บัญชี',sg:'sent'}};
+const stCount=x=>JOBS.filter(j=>j.stage===SN[x].sg).length;
+function goStep(x){if(x===1){PCV='list';EDIT=null}FED=null;MODE='fill';DMODE='use';RCV=null;CHK=null;VAR=x===1?LASTPC:{2:'D',3:'E',4:'F',5:'G'}[x];render()}
+const STTL={1:'ขั้น 1 · จัดทำ (PC)<small>Mockup v5 · เปิดจ็อบ RTV · ทำได้ 3 แบบ A / B / C</small>',2:'ขั้น 2 · รับของ<small>ขนส่ง/คลัง · ถ่ายรูป + ข้อมูลการรับ + กดรับเอกสาร</small>',
+ 3:'ขั้น 3 · ตรวจ 📄<small>ขนส่ง/คลัง · นับกล่อง · บันทึกปัญหา · ตรวจใบ RTV</small>',4:'ขั้น 4 · ส่ง บช<small>ขนส่ง/คลัง · ส่งจ็อบที่ผ่านการตรวจให้บัญชี</small>',5:'ขั้น 5 · บัญชีรับเอกสาร<small>กดรับเมื่อเอกสารถึงมือ · ไม่ครบตีกลับขั้น 4</small>'};
+const BN=[{v:'ADMIN',ic:'👑',t:'ภาพรวม',c:'var(--pri)'},{v:'PC',ic:'🟣',t:'PC',c:'var(--pc)'},{v:'TR',ic:'🟠',t:'ขนส่ง',c:'var(--tr)'},{v:'AC',ic:'🔵',t:'บัญชี',c:'var(--ac)'},{v:'more',ic:'☰',t:'เพิ่มเติม',c:'var(--mut)'}];
+let FZ=(()=>{try{return +localStorage.getItem('rtv-v5-fz')||1}catch(e){return 1}})();
+function setFz(d){FZ=Math.round(Math.min(1.5,Math.max(.8,FZ+d))*10)/10;try{localStorage.setItem('rtv-v5-fz',FZ)}catch(e){}document.documentElement.style.setProperty('--fz',FZ);drawNav()}
+document.documentElement.style.setProperty('--fz',FZ);
+function drawNav(st){const cn={PC:stCount(1),TR:stCount(2)+stCount(3)+stCount(4),AC:stCount(5),ADMIN:JOBS.filter(j=>flags(j).length).length},on=ROLE;
+  $('lo').hidden=!SES;$('bnav').innerHTML=BN.filter(b=>!SES||[SES,'ADMIN','more'].includes(b.v)).map(b=>b.v==='more'?`<div class="fz" data-v="more"><div><button title="ลดขนาดตัวอักษร" ${FZ<=.8?'disabled':''} onclick="setFz(-.1)">−</button><button title="เพิ่มขนาดตัวอักษร" ${FZ>=1.5?'disabled':''} onclick="setFz(.1)">＋</button></div>ตัวอักษร ${Math.round(FZ*100)}%</div>`:`<button data-v="${b.v}" class="${b.v===on?'on':''}" style="--nc:${b.c}" onclick="navGo('${b.v}')"><span class="ic">${b.ic}</span>${b.t}${cn[b.v]?`<span class="badge">${cn[b.v]}</span>`:''}</button>`).join('')}
+function navGo(v){if(RSTEPS[v]){ROLE=v;return goStep(RSTEPS[v][0])}if(v==='ADMIN'){ROLE=v;FED=null;RCV=null;CHK=null;EDIT=null;return render()}toast('เมนูเพิ่มเติม ยังไม่มีใน mockup นี้')}
+function render(keep){const y=$('scr').scrollTop;if(ROLE==='ADMIN'){drawNav();rO();$('scr').scrollTop=keep?y:0;return}const st=stepOf();
+  if(!RSTEPS[ROLE].includes(st)){const f=RSTEPS[ROLE][0];VAR=f===1?LASTPC:{2:'D',3:'E',4:'F',5:'G'}[f];return render(keep)}
+  if(st===1)LASTPC=VAR;drawNav(st);
+  $('top').className='top'+(st>1?' wh':'');$('top').style.background=st===5?'var(--ac)':'';
+  $('ttl').innerHTML=STTL[st].replace('<small>ขนส่ง/คลัง · ','<small>').replace('<small>',`<small>มุมมอง ${RNAME[ROLE]} · `);
+  $('role').className='steps';
+  $('role').style.display=RSTEPS[ROLE].length>1?'':'none';
+  $('role').innerHTML=RSTEPS[ROLE].map(x=>{const c=stCount(x);return `<button class="${x===1?'pcs':'wh2'} ${st===x?'on':''}" onclick="goStep(${x})"><b>${x}. ${SN[x].t} <span class="bd ${c?'':'z'}">${c}</span></b><small>${SN[x].o}</small></button>`}).join('');
+  $('vsw').style.display=st===1?'':'none';
+  $('vsw').innerHTML=Object.entries(V).filter(([k])=>'ABC'.includes(k)).map(([k,v])=>`<button class="${VAR===k?'on':''}" onclick="VAR='${k}';if(MODE==='design'&&'${k}'!=='A')MODE='fill';render()"><b>${k} · ${v.t}</b>${v.s}</button>`).join('');
+  if(st===2){rD();$('scr').scrollTop=keep?y:0;return}
+  if(st===3){rE();$('scr').scrollTop=keep?y:0;return}
+  if(st===5){rG();$('scr').scrollTop=keep?y:0;return}
+  if(st===4){rF();$('scr').scrollTop=keep?y:0;return}
+  if(PCV==='list'&&MODE!=='design'){$('vsw').style.display='none';rPCList();$('scr').scrollTop=keep?y:0;return}
+  $('vbar').innerHTML=`<button class="btn sm" onclick="PCV='list';EDIT=null;MODE='fill';render()">‹ รายการ</button><div class="mode"><button class="${MODE==='fill'?'on':''}" onclick="MODE='fill';render()">✍️ กรอก (PC)</button><button class="${MODE==='design'?'on':''}" onclick="MODE='design';VAR='A';render()">🛠 แก้ไขช่อง (Admin)</button></div>
+   <span>${MODE==='design'?'แก้โครงฟอร์ม · มีผลกับ A, B, C · ปุ่ม C = อยู่ในแบบย่อ':V[VAR].d}</span>
+   ${MODE==='fill'?`<button class="btn sm" onclick="fillSample()">📋 ตัวอย่าง</button><button class="btn sm" onclick="D=blank();ERR={};EDIT=null;R()">ล้าง</button>`:`<button class="btn sm" onclick="resetCfg()">↺ ค่าเริ่มต้น</button>`}`;
+  $('scr').className='scr'+(MODE==='design'?' design':'');
+  $('scr').innerHTML=MODE==='design'?rA():pend()+(VAR==='B'?rB():rA())+checks();
+  $('act').innerHTML=MODE==='design'?`<div class="row2"><button class="btn" style="flex:0 0 110px" onclick="showCfg()">{ } นิยามช่อง</button><button class="btn pc big" onclick="MODE='fill';render();toast('บันทึกโครงฟอร์มแล้ว')">✓ เสร็จ · กลับไปกรอก</button></div>`
+   :`<div class="row2"><button class="btn" style="flex:0 0 70px" onclick="showJson()">{ } JSON</button><button class="btn" style="flex:0 0 96px" onclick="saveDraft()">📝 บันทึกร่าง</button><button class="btn pc big" onclick="save()">${EDIT?'✅ ส่งต่ออีกครั้ง':'💾 เปิดจ็อบ'}</button></div>`;
+  $('scr').scrollTop=keep?y:0}
+const R=()=>render(true);
+const PST={draft:{t:'ร่าง',c:'wait',i:0},recv:{t:'รอรับของ',c:'part',i:1},check:{t:'รอตรวจ',c:'part',i:2},send:{t:'รอส่ง บช',c:'part',i:3},sent:{t:'รอ บช รับ',c:'part',i:4},acc:{t:'บช รับแล้ว',c:'ok',i:5}};
+const pst=j=>j.stage==='draft'&&j.ret?{t:'ส่งกลับแก้',c:'bad',i:0}:j.stage==='send'&&j.aret?{t:'บช ตีกลับ',c:'bad',i:3}:PST[j.stage]||PST.recv;
+const PFL=[['all','ทั้งหมด',()=>1],['fix','ต้องแก้ / ร่าง',j=>j.stage==='draft'],['run','กำลังดำเนินการ',j=>['recv','check','send','sent'].includes(j.stage)],['done','บช รับแล้ว',j=>j.stage==='acc']];
+function miniStep(j){const i=pst(j).i;return `<div class="mst">${['เปิด','รับ','ตรวจ','ส่ง บช','บช รับ'].map((t,x)=>`<span class="${x<i?'d':x===i&&j.stage!=='acc'?'c':''}${x===0&&j.ret?' r':''}">${t}</span>`).join('')}</div>`}
+function rPCList(){$('scr').className='scr';
+  $('vbar').innerHTML=`<span>จ็อบที่ PC เปิดทั้งหมด · แตะเพื่อดูสถานะ</span><button class="btn sm pc" onclick="newJob()">＋ เปิดจ็อบใหม่</button>`;
+  const q=PQ.trim().toLowerCase(),f=(PFL.find(x=>x[0]===PFLT)||PFL[0])[2];
+  const list=JOBS.filter(j=>f(j)&&(!q||[j.id,j.data.doc,j.data.book,j.data.brcode,j.data.brname].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>(b.stage==='draft')-(a.stage==='draft')||(+b.id.split('-')[1])-(+a.id.split('-')[1]));
+  $('scr').innerHTML=`<input class="inp" placeholder="🔍 ค้นหา เลขจ็อบ / เลขที่ RTV / สาขา" value="${esc(PQ)}" oninput="PQ=this.value;clearTimeout(window._pq);window._pq=setTimeout(()=>{R();const e=document.querySelector('#scr input');e.focus();e.setSelectionRange(99,99)},250)" style="margin-bottom:8px">
+   <div class="chips flt">${PFL.map(([k,l,fn])=>`<button class="${PFLT===k?'on':''}" onclick="PFLT='${k}';R()">${l} ${JOBS.filter(fn).length}</button>`).join('')}</div>
+   ${list.map(j=>{const p=pst(j);return `<div class="jc" onclick="pcView('${j.id}')"><span class="t">${j.id} · RTV <span class="mono">${esc(j.data.book?j.data.book+'/':'')}${esc(j.data.doc||'-')}</span></span><span class="st ${p.c}">${p.t}</span>
+     <span class="mut">${esc(j.data.brcode||'')} ${esc(j.data.brname||'')} · เปิด ${esc(j.created)}</span><span class="mut">${boxN(j)} กล่อง · ${esc(j.data.total_amt||'-')} บาท</span>
+     ${j.ret?`<span class="hint warn" style="grid-column:1/-1;margin:4px 0 0">↩ ${esc(j.ret.why)}${j.ret.note?' · '+esc(j.ret.note):''}</span>`:''}
+     <div style="grid-column:1/-1">${miniStep(j)}</div></div>`}).join('')||'<div class="hint">ไม่พบจ็อบ</div>'}`;
+  $('act').innerHTML=`<button class="btn pc big" onclick="newJob()">＋ เปิดจ็อบใหม่</button>`}
+function newJob(){EDIT=null;D=blank();ERR={};PCV='form';MODE='fill';render()}
+function pcView(id){const j=JOBS.find(x=>x.id===id),p=pst(j),d=j.data,k=cnt(j);
+  const tl=[['📝 เปิดจ็อบ',d.doc?`${j.created}`:'',1],['📦 คลังรับของ',j.rcv.done?`${esc(j.rcv.by)} · ${esc(j.rcv.at)} · รับ ${k.got}/${k.all} กล่อง${k.prob?' · ⚠ '+esc(j.rcv.why||'มีปัญหา'):''}`:'',j.rcv.done],
+   ['📄 ตรวจ',j.chk?`${esc(j.chk.by)} · ${esc(j.chk.at)} · ผ่าน`:j.ret?`↩ ส่งกลับ: ${esc(j.ret.why)} (${esc(j.ret.by)} ${esc(j.ret.at)})`:'',!!j.chk],['💼 ส่ง บช',j.batch?`${j.batch}`:j.aret?`↩ บช ตีกลับ: ${esc(j.aret.why)}`:'',!!j.batch],['🔵 บัญชีรับเอกสาร',j.acc?`${esc(j.acc.by)} · ${esc(j.acc.at)}`:'',!!j.acc]];
+  modal(`<h3><span>${j.id} · RTV <span class="mono">${esc(d.book?d.book+'/':'')}${esc(d.doc||'-')}</span></span><span class="st ${p.c}">${p.t}</span><button class="btn sm" onclick="closeModal()">✕</button></h3>
+   <div class="kv">${[['สาขา',`${d.brcode||''} ${d.brname||''}`],['วันที่ส่งคืน',d.retdate],['เหตุผล',rsName(d.reason)],['จำนวนกล่อง',boxN(j)+' กล่อง'],['ยอดรวม',(d.total_amt||'-')+' บาท']].map(([a,b])=>`<span class="k">${a}</span><span>${esc(b||'-')}</span>`).join('')}</div>
+   <div class="tl">${tl.map(([t,v,ok])=>`<div class="${ok?'d':''}"><b>${t}</b><span>${v||'<span class="mut">ยังไม่ถึง</span>'}</span></div>`).join('')}</div>${retHist(j)}
+   <div class="row2" style="margin-top:10px"><button class="btn" onclick="closeModal()">ปิด</button>${j.stage==='draft'&&ROLE!=='ADMIN'?`<button class="btn pc" onclick="closeModal();editJob('${j.id}')">✎ แก้ไข / ส่งต่อ</button>`:''}</div>`)}
+function pend(){const ds=JOBS.filter(j=>j.stage==='draft');
+  const eb=EDIT?`<div class="hint">✎ กำลังแก้ไข <b>${EDIT}</b> · <a href="javascript:void 0" onclick="EDIT=null;D=blank();R()">ยกเลิก</a></div>`:'';
+  if(!ds.length||1)return eb;
+  return eb+`<div class="sec"><h4>📌 งานค้างของ PC <span class="st bad">${ds.length}</span></h4>${ds.map(j=>`<div class="pdj"><div><b>${j.id}</b> · RTV <span class="mono">${esc(j.data.doc||'-')}</span> ${esc(j.data.brname||j.data.brcode||'')}
+   ${j.ret?`<div class="hint warn" style="margin:3px 0">↩ ส่งกลับจากขั้น 3: <b>${esc(j.ret.why)}</b>${j.ret.note?' · '+esc(j.ret.note):''} <span class="mut">(${esc(j.ret.by)} ${esc(j.ret.at)})</span></div>`:'<div class="mut">ฉบับร่าง · ยังไม่ได้ส่งต่อ</div>'}</div>
+   <button class="btn sm" ${EDIT===j.id?'disabled':''} onclick="editJob('${j.id}')">✎ แก้ไข</button></div>`).join('')}</div>`}
+function loadD(j){const d=JSON.parse(JSON.stringify(j.data));Object.assign(d,d.extra||{});delete d.extra;
+  CFG.fields.forEach(f=>{if(f.type==='photo'&&Array.isArray(d[f.key]))d[f.key]=d[f.key].map(p=>({id:p.id,url:p.url,name:p.file||p.name}))});
+  d.rows=(d.rows||[]).map(r=>({...blankRow(),...r}));if(!d.rows.length)d.rows=[blankRow()];return d}
+function editJob(id){const j=JOBS.find(x=>x.id===id);
+  D=loadD(j);EDIT=id;ERR={};MODE='fill';PCV='form';if(VAR==='D'||VAR==='E'||VAR==='F'||VAR==='G')VAR=LASTPC;toast(`โหลด ${id} มาแก้ · แก้แล้วกด “ส่งต่ออีกครั้ง”`);render()}
+function saveDraft(){if(!String(D.doc||'').trim()&&!String(D.brcode||'').trim())return toast('ใส่เลขที่ RTV หรือรหัสสาขาอย่างน้อย 1 ช่อง');
+  if(EDIT){const j=JOBS.find(x=>x.id===EDIT);j.data=record();j.stage='draft';saveJobs();toast(`อัปเดตร่าง ${j.id} แล้ว`)}
+  else{const j=addJob(record(),'draft');toast(`บันทึกร่าง ${j.id} แล้ว · อยู่ในงานค้างขั้น 1`)}
+  EDIT=null;D=blank();ERR={};PCV='list';render()}
+function fillSample(){const ph=D.photos;D=JSON.parse(JSON.stringify(SAMPLE));if(ph)D.photos=ph;D.rows=D.rows.map(r=>({...blankRow(),...r}));ERR={};toast('เติมค่าตัวอย่างจากใบจริงแล้ว');R()}
+function resetCfg(){if(!confirm('คืนช่องทั้งหมดเป็นค่าเริ่มต้น? (ช่องที่เพิ่มเองจะหาย)'))return;CFG=newCfg();persist();D.rows=D.rows.map(r=>({...blankRow(),...r}));R()}
+
+/* ---- ค่า / ตรวจ ---- */
+const isTr=k=>String(k||'').startsWith('tr');
+/* v5: ช่องบังคับที่ยังว่าง (รวมเหตุผลส่งคืน + สาขาปลายทางเมื่อโอน) */
+function missing(){const m=CFG.fields.filter(f=>f.req&&f.type!=='table'&&vis(f.key)&&!String(D[f.key]??'').trim()).map(f=>({key:f.key,label:f.label}));
+  if(vis('reason')&&isTr(D.reason)&&!String(D.transfer_to||'').trim())m.push({key:'transfer_to',label:'สาขาปลายทาง'});return m}
+function setV(k,v){D[k]=v;ERR[k]=0;if(k==='doc')dupUpd();
+  if(k==='brcode'){D.brname=M_BR[String(v).trim()]||'';upd('brname')}
+  if(k==='brcode'&&!M_BR[String(v).trim()]){const hit=Object.entries(M_BR).find(([,nm])=>nm===String(v).trim());if(hit){D.brcode=hit[0];D.brname=hit[1]}}
+  if(k==='storecode'&&M_STORE[String(v).trim()]){D.store=M_STORE[String(v).trim()];upd('store')}}
+function upd(k){document.querySelectorAll(`[data-k="${k}"]`).forEach(e=>e.value=D[k]??'')}
+function condOK(f){if(!f.showIf)return true;const v=D[f.showIf.key];return String(v??'')===f.showIf.eq||(v===true&&f.showIf.eq==='ใช่')}
+const colOn=k=>CFG.cols.some(c=>c.key===k&&!c.hidden);
+const sumAmt=()=>D.rows.reduce((a,r)=>a+n(r.amt),0),sumQty=()=>D.rows.reduce((a,r)=>a+n(r.qty),0);
+const boxCnt=()=>D.rows.reduce((a,r)=>{const m=String(r.box||'').match(/^(\d+)\s*-\s*(\d+)$/);return a+(m?(+m[2]-+m[1]+1):(String(r.box||'').trim()?1:0))},0);
+/* v5: เลข RTV ซ้ำ = เตือนอย่างเดียว (ใบเดียวแยกหลายจ็อบได้) */
+const dupJobs=()=>{const d=String(D.doc||'').trim().toLowerCase();return d?JOBS.filter(j=>j.id!==EDIT&&j.id!==FED&&String(j.data.doc||'').trim().toLowerCase()===d):[]};
+const dupText=()=>{const a=dupJobs();return a.length?`เลข RTV ${esc(String(D.doc).trim())} มีแล้วใน ${a.map(j=>`${j.id} (${j.data.book?'เล่ม '+esc(j.data.book)+' · ':''}${esc(j.data.brname||j.data.brcode||'-')} · ${pst(j).t})`).join(', ')} · เปิดซ้ำได้ถ้าตั้งใจแยกจ็อบ`:''};
+function dupUpd(){const t=dupText(),e=$('dupn'),c=$('chk');if(e)e.innerHTML=t?`<div class="hint warn">⚠ ${t}</div>`:'';if(c)c.outerHTML=checks()}
+function checks(){const out=[];if(dupJobs().length)out.push(dupText());
+  if(vis('total_amt')&&vis('rows')&&colOn('amt')&&D.total_amt&&sumAmt()!==n(D.total_amt))out.push(`จำนวนรวม ${fmt(n(D.total_amt))} ≠ ผลรวมราคาในตาราง ${fmt(sumAmt())}`);
+  if(vis('total_boxes')&&vis('rows')&&colOn('box')&&D.total_boxes&&boxCnt()!==n(D.total_boxes))out.push(`จำนวนกล่องรวม ${n(D.total_boxes)} ≠ ลำดับกล่องในตาราง ${boxCnt()}`);
+  if(D.brcode&&!M_BR[String(D.brcode).trim()])out.push(`ไม่พบรหัสสาขา ${esc(D.brcode)} ใน Master`);
+  return `<div id="chk">${out.length?out.map(t=>`<div class="hint warn">⚠ ${t}</div>`).join(''):(D.doc?'<div class="hint ok">✓ ยอดรวมและจำนวนกล่องตรงกับตาราง</div>':'')}</div>`}
+
+/* ---- input ตามชนิด ---- */
+function inputHtml(f,u){const k=f.key,v=D[k]??'';
+  const cls=`${u?'u':'inp'} ${f.mono?'mono':''} ${f.auto?'auto':''} ${ERR[k]?'err':''}`;
+  const needR=k==='brcode'||k==='storecode'||k==='total_amt'||k==='total_boxes'||CFG.fields.some(x=>x.showIf&&x.showIf.key===k);
+  if(f.type==='combo')return comboHtml(f,u);
+  if(f.type==='date')return dateHtml(f,u);
+  if(f.type==='photo')return photoHtml(f);
+  if(f.type==='pills')return `<div class="chips">${(f.opts||[]).map((o,j)=>`<button class="${v===o?'on':''}" onclick="pick('${k}',${j})">${v===o?'☑':'☐'} ${esc(o)}</button>`).join('')}</div>`;
+  if(f.type==='select')return `<select class="${cls}" data-k="${k}" onchange="setV('${k}',this.value);R()"><option value="">— เลือก —</option>${(f.opts||[]).map(o=>`<option ${v===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  if(f.type==='check')return `<label class="chk"><input type="checkbox" ${v?'checked':''} onchange="setV('${k}',this.checked);${needR?'R()':''}"> ใช่</label>`;
+  if(f.type==='textarea')return `<textarea class="${cls}" data-k="${k}" oninput="setV('${k}',this.value)">${esc(v)}</textarea>`;
+  const t=f.type==='date'?'date':'text',im=f.type==='number'?'numeric':f.type==='money'?'decimal':'';
+  return `<input type="${t}" class="${cls}" data-k="${k}" value="${esc(v)}" placeholder="${esc(f.ph||'')}" ${im?`inputmode="${im}"`:''} ${f.auto?'readonly':''} oninput="setV('${k}',this.value)" ${needR?'onchange="R()"':''}>`}
+
+/* ---- autocomplete (combobox) ---- */
+function comboOpts(f){if(f.src==='branch')return Object.entries(M_BR).map(([c,nm])=>({v:c,t:nm}));return (f.opts||[]).map(o=>({v:o,t:''}))}
+let CBI=-1;
+function comboHtml(f,u){const k=f.key,v=D[k]??'';const nm=f.src==='branch'&&M_BR[v]?M_BR[v]:'';
+  return `<div class="cbw"><input class="${u?'u':'inp'} ${f.mono?'mono':''} ${ERR[k]?'err':''}" data-k="${k}" value="${esc(v)}" placeholder="${esc(f.ph||'')}" autocomplete="off"
+   onfocus="cbOpen('${k}',this)" oninput="setV('${k}',this.value);cbOpen('${k}',this)" onkeydown="cbKey(event,'${k}',this)" onblur="setTimeout(()=>cbClose('${k}'),150)">
+   ${nm&&!u?`<span class="cbok">✓ ${esc(nm)}</span>`:''}<div class="cbl" id="cb-${k}"></div></div>`}
+function cbMatch(f,q){q=String(q||'').trim().toLowerCase();const all=comboOpts(f);if(!q)return all.slice(0,8);
+  return all.filter(o=>o.v.toLowerCase().includes(q)||o.t.toLowerCase().includes(q)).sort((a,b)=>(b.v.toLowerCase().startsWith(q))-(a.v.toLowerCase().startsWith(q))).slice(0,8)}
+const hiMark=(s,q)=>{s=String(s);q=String(q||'').trim();if(!q)return esc(s);const i=s.toLowerCase().indexOf(q.toLowerCase());return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))};
+function cbOpen(k,el){const f=FD(k),box=$('cb-'+k);if(!box)return;const q=el.value,m=cbMatch(f,q);CBI=m.length&&q?0:-1;
+  box.innerHTML=m.length?m.map((o,i)=>`<div class="cbi ${i===CBI?'on':''}" onmousedown="cbPick('${k}','${esc(o.v)}')"><b class="mono">${hiMark(o.v,q)}</b>${o.t?` <span>${hiMark(o.t,q)}</span>`:''}</div>`).join(''):`<div class="cbi none">ไม่พบ “${esc(q)}” ใน Master</div>`;
+  box.style.display='block'}
+function cbClose(k){const b=$('cb-'+k);if(b)b.style.display='none'}
+function cbKey(e,k,el){const box=$('cb-'+k);if(!box||box.style.display!=='block')return;const it=[...box.querySelectorAll('.cbi:not(.none)')];if(!it.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();CBI=(CBI+(e.key==='ArrowDown'?1:-1)+it.length)%it.length;it.forEach((x,i)=>x.classList.toggle('on',i===CBI));it[CBI].scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'&&CBI>=0){e.preventDefault();it[CBI].dispatchEvent(new Event('mousedown'))}else if(e.key==='Escape')cbClose(k)}
+function cbPick(k,v){setV(k,v);cbClose(k);R()}
+
+/* ---- วันที่แบบง่าย: ปุ่มลัด + ปฏิทิน · เก็บเป็น วว/ดด/ปป (พ.ศ.) ---- */
+const thD=d=>`${d.getDate()}/${d.getMonth()+1}/${String(d.getFullYear()+543).slice(2)}`;
+const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return thD(d)};
+const TH_M=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+function thLong(v){const m=String(v||'').match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);if(!m)return '';return `${+m[1]} ${TH_M[+m[2]-1]||''} ${m[3].length===2?'25'+m[3]:m[3]}`}
+function toISO(v){const m=String(v||'').match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);if(!m)return '';const y=(m[3].length===2?2500+ +m[3]:+m[3])-543;return `${y}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`}
+function fromISO(iso){if(!iso)return '';const [y,mo,d]=iso.split('-').map(Number);return `${d}/${mo}/${String(y+543).slice(2)}`}
+function dateHtml(f,u){const k=f.key,v=D[k]??'';
+  const q=[['วันนี้',0],['เมื่อวาน',1],['2 วันก่อน',2]];
+  return `<div class="dpk ${u?'u2':''}"><div class="chips">${q.map(([l,n])=>`<button class="${v===daysAgo(n)?'on':''}" onclick="setV('${k}','${daysAgo(n)}');R()">${l}</button>`).join('')}
+   <button class="${v&&!q.some(([,n])=>v===daysAgo(n))?'on':''}" onclick="const i=this.nextElementSibling;i.showPicker?i.showPicker():i.click()">📅 ${v&&!q.some(([,n])=>v===daysAgo(n))?esc(thLong(v)||v):'เลือกวัน'}</button>
+   <input type="date" class="dhid" value="${toISO(v)}" max="${toISO(daysAgo(0))}" onchange="setV('${k}',fromISO(this.value));R()"></div>
+   ${v?`<div class="mut" style="margin-top:3px">${esc(thLong(v)||v)} <a href="javascript:void 0" onclick="setV('${k}','');R()">ล้าง</a></div>`:''}</div>`}
+
+/* ---- แนบรูป / ถ่ายรูป ---- */
+let PICK_K=null;
+function photoHtml(f){const k=f.key,a=Array.isArray(D[k])?D[k]:[];
+  return `<div class="phs">${a.map((p,i)=>`<div class="pth" onclick="viewPh('${k}',${i})"><img src="${p.url}" alt=""><button class="x" onclick="event.stopPropagation();D['${k}'].splice(${i},1);R()">×</button></div>`).join('')}
+   <button class="pbtn" onclick="pickPh('${k}',1)">📷<span>ถ่ายรูป</span></button><button class="pbtn" onclick="pickPh('${k}',0)">🖼<span>เลือกรูป</span></button></div>
+   <div class="mut" style="margin-top:3px">${a.length?a.length+' รูป · แตะรูปเพื่อดูใหญ่':'เช่น ใบ RTV ทั้งแผ่น, ป้ายบนกล่อง, สภาพกล่อง'}</div>`}
+let PICK_FN=null,PICK_CB=null,TMP_PH=[];
+function pickTo(fn,cam){PICK_FN=fn;PICK_K=null;const i=$('phin');if(cam)i.setAttribute('capture','environment');else i.removeAttribute('capture');i.value='';i.click()}
+function pickPh(k,cam){PICK_FN=null;PICK_K=k;const i=$('phin');if(cam)i.setAttribute('capture','environment');else i.removeAttribute('capture');i.value='';i.click()}
+/* v5: รูปย่อแล้วเก็บใน IndexedDB · localStorage เก็บแค่ id · รีเฟรชแล้วรูปยังอยู่ (เฉพาะเครื่องนี้) */
+const PH_MAX=1280,NOIMG='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" fill="#888"/><text x="60" y="65" font-size="14" fill="#fff" text-anchor="middle">ไม่พบรูป</text></svg>');
+let _db=null;
+const phDb=()=>_db||(_db=new Promise((ok,no)=>{const r=indexedDB.open('rtv-v5-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('ph');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+const phTx=async(mode,fn)=>{const db=await phDb();return new Promise((ok,no)=>{const t=db.transaction('ph',mode),q=fn(t.objectStore('ph'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
+const noUrl=(k,v)=>{if(v&&typeof v==='object'&&v.url&&String(v.id||'').startsWith('ph_')){const {url,...r}=v;return r}return v};
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const z=Math.min(1,PH_MAX/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*z));c.height=Math.max(1,Math.round(im.naturalHeight*z));
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.75))};
+  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('decode'))};im.src=u})}
+async function onPh(files){const list=[...files];let a;
+  if(PICK_FN){a=PICK_FN();PICK_FN=null}else{if(!PICK_K)return;a=Array.isArray(D[PICK_K])?D[PICK_K]:(D[PICK_K]=[])}
+  if(!list.length)return;const cb=PICK_CB;let good=0;toast('กำลังย่อรูป…');
+  for(const f of list){try{const url=await shrink(f),id='ph_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+      let kept=true;try{await phTx('readwrite',o=>o.put(url,id))}catch(e){kept=false}
+      a.push(kept?{name:f.name,id,url}:{name:f.name,url});good++}catch(e){}}
+  const bad=list.length-good,saved=saveJobs();
+  toast(bad?`แนบ ${good} รูป · เปิดไม่ได้ ${bad} ไฟล์ (ใช้ JPG / PNG)`:saved?`แนบ ${good} รูปแล้ว`:'พื้นที่เครื่องเต็ม · รูปอาจหายเมื่อรีเฟรช');
+  if(cb)cb();else R()}
+const jobPhotos=()=>JOBS.flatMap(j=>[...(j.rcv&&j.rcv.photos||[]),...[j.data,j.data.extra||{}].flatMap(o=>Object.values(o).filter(Array.isArray).flat())]).filter(p=>p&&String(p.id||'').startsWith('ph_'));
+async function loadPhotos(){const use=jobPhotos();
+  try{const keys=await phTx('readonly',o=>o.getAllKeys()),vals=await phTx('readonly',o=>o.getAll()),m=new Map(keys.map((k,i)=>[k,vals[i]])),ids=new Set(use.map(p=>p.id));
+    use.forEach(p=>p.url=m.get(p.id)||NOIMG);
+    const old=keys.filter(k=>!ids.has(k)&&Date.now()-(+k.split('_')[1])>864e5);if(old.length)await phTx('readwrite',o=>{let q;old.forEach(k=>q=o.delete(k));return q})}
+  catch(e){use.forEach(p=>p.url=p.url||NOIMG)}}
+function viewA(arr,i){const p=arr[i];modal(`<h3><span>รูป ${i+1}/${arr.length}</span><button class="btn sm" onclick="closeModal()">✕</button></h3><img src="${p.url}" style="width:100%;border-radius:10px"><div class="row2" style="margin-top:8px"><button class="btn" ${i?'':'disabled'} onclick="viewA(window._va,${i-1})">‹ ก่อนหน้า</button><button class="btn" ${i<arr.length-1?'':'disabled'} onclick="viewA(window._va,${i+1})">ถัดไป ›</button></div>`);window._va=arr}
+function viewPh(k,i){const p=D[k][i];modal(`<h3><span>รูป ${i+1}/${D[k].length}</span><button class="btn sm" onclick="closeModal()">✕</button></h3><img src="${p.url}" style="width:100%;border-radius:10px"><div class="mut">${esc(p.name||'')}</div>`)}
+
+function pick(k,j){const o=FD(k).opts[j];setV(k,D[k]===o?'':o);R()}
+
+/* ---- ตาราง ---- */
+function tableHtml(){const cs=visCols();
+  return `<div class="tw"><table class="it"><thead><tr><th>#</th>${cs.map(c=>`<th class="${BUILTIN_COL.has(c.key)?'':'cu'}">${esc(c.label)}</th>`).join('')}<th></th></tr></thead><tbody>
+  ${D.rows.map((r,i)=>`<tr><td class="n">${i+1}</td>${cs.map(c=>`<td style="width:${c.w||90}px"><input class="inp ${c.mono?'mono':''}" value="${esc(r[c.key])}" oninput="D.rows[${i}]['${c.key}']=this.value" onchange="R()"></td>`).join('')}<td class="n"><button class="btn sm" style="padding:1px 6px" title="ลบแถว" onclick="D.rows.splice(${i},1);if(!D.rows.length)D.rows.push(blankRow());R()">✕</button></td></tr>`).join('')}
+  </tbody><tfoot><tr><td colspan="${cs.length+2}" style="text-align:right">รวมจากตาราง ${colOn('qty')?`· ${fmt(sumQty())} ชิ้น`:''} ${colOn('amt')?`· ${fmt(sumAmt())} บาท`:''}</td></tr></tfoot></table></div>
+  ${MODE==='fill'?`<button class="btn sm" style="margin-top:6px" onclick="D.rows.push(blankRow());R()">＋ เพิ่มแถว</button>`:''}`}
+function colsDesign(){return `<div class="mut" style="margin-bottom:4px">คอลัมน์ในตาราง · ← → ย้าย · ✎ แก้ · 🙈 ซ่อน · 🗑 ลบ · 🔒 ใช้คำนวณยอด</div><div class="cols">${CFG.cols.map((c,i)=>{const cu=!BUILTIN_COL.has(c.key);return `<span class="colc ${cu?'cu':''} ${c.hidden?'gone':''}">${c.core?'🔒 ':''}${esc(c.label)}
+  <button title="ซ้าย" onclick="mvCol(${i},-1)">←</button><button title="ขวา" onclick="mvCol(${i},1)">→</button><button title="แก้" onclick="editCol(${i})">✎</button>${c.core?'':`<button title="${c.hidden?'แสดง':'ซ่อน'}" onclick="CFG.cols[${i}].hidden=!CFG.cols[${i}].hidden;persist();R()">${c.hidden?'👁':'🙈'}</button><button class="del" title="ลบ" onclick="delCol(${i})">🗑</button>`}</span>`}).join('')}
+  <button class="btn sm" onclick="editCol(null)">＋ คอลัมน์</button></div>`}
+
+/* ===== A · ฟอร์มแบ่งกล่อง (ใช้ทั้งกรอก + แก้ไขช่อง) ===== */
+function fieldBlock(f,i){const dz=MODE==='design',cu=!BUILTIN.has(f.key);
+  if(!dz&&!vis(f.key))return '';
+  let body;
+  if(f.type==='reason')body=`${dz?'':`<label class="f">เลือก 1 ข้อ${f.req?' <b>*</b>':''}</label>`}<div class="rs ${ERR.reason?'err':''}">${REASONS.map(([k,l])=>`<label class="${D.reason===k?'on':''}"><input type="radio" name="rsA" ${D.reason===k?'checked':''} onchange="setV('reason','${k}');R()"><span>${l}</span></label>
+    ${D.reason===k&&k.startsWith('tr')?`<div class="sub"><input class="inp ${ERR.transfer_to?'err':''}" placeholder="สาขาปลายทาง *" value="${esc(D.transfer_to)}" oninput="D.transfer_to=this.value;ERR.transfer_to=0;this.classList.remove('err')"></div>`:''}`).join('')}</div>`;
+  else if(f.type==='table')body=(dz?colsDesign():'')+tableHtml();
+  else body=`<label class="f">${esc(f.label)}${f.req?' <b>*</b>':''}${f.auto?' <span class="m">ดึงจาก Master</span>':''}${f.showIf?` <span class="m">แสดงเมื่อ ${esc((FD(f.showIf.key)||{}).label||f.showIf.key)} = ${esc(f.showIf.eq)}</span>`:''}</label>${inputHtml(f)}${f.key==='doc'&&!dz?`<div id="dupn">${dupText()?`<div class="hint warn">⚠ ${dupText()}</div>`:''}</div>`:''}`;
+  const tools=dz?`<div class="ft">${f.core?'<span class="lock">🔒 ช่องหลัก</span>':`<span class="key">${esc(f.key)}${cu?' · เพิ่มเอง':''}</span>`}
+    <button title="แก้" onclick="editField(${i})">✎</button><button title="ขึ้น" onclick="mvField(${i},-1)">↑</button><button title="ลง" onclick="mvField(${i},1)">↓</button>
+    <button title="${f.short?'อยู่ในแบบ C (ย่อ) · กดเพื่อเอาออก':'ไม่อยู่ในแบบ C · กดเพื่อใส่'}" class="cs ${f.short?'on':''}" onclick="CFG.fields[${i}].short=CFG.fields[${i}].short?undefined:1;persist();R()">C</button>${f.core?'':`<button title="${f.hidden?'แสดง':'ซ่อน'}" onclick="CFG.fields[${i}].hidden=!CFG.fields[${i}].hidden;persist();R()">${f.hidden?'👁':'🙈'}</button><button class="del" title="ลบ" onclick="delField(${i})">🗑</button>`}</div>`:'';
+  const wide=f.full||['table','reason','textarea'].includes(f.type);
+  return `<div class="fl ${wide?'full':''} ${cu?'cu':''} ${dz&&f.short?'sh':''} ${f.hidden?'gone':''}">${dz&&['reason','table'].includes(f.type)?`<label class="f">${esc(f.label)}</label>`:''}${body}${tools}</div>`}
+function rA(){const dz=MODE==='design';
+  return (dz?`<div class="dnote">🛠 <b>โหมดแก้ไขช่อง</b> — <b>C</b> สีส้ม = ช่องนี้อยู่ในแบบ C (ย่อ) · ＋ เพิ่มช่องท้ายแต่ละส่วน · ✎ แก้ (ชื่อ/ชนิด/ย้ายส่วน/บังคับ/แสดงเมื่อ) · ↑↓ ย้าย · 🙈 ซ่อน (ข้อมูลเก่ายังอยู่) · 🗑 ลบ · 🔒 ช่องหลัก ลบ/ซ่อนไม่ได้</div>`:'')+
+  SECTIONS.map(s=>{const fl=CFG.fields.map((f,i)=>[f,i]).filter(([f])=>f.sec===s.id);
+    const inner=fl.map(([f,i])=>fieldBlock(f,i)).join('');
+    if(!dz&&!inner.trim())return '';
+    const nc=fl.filter(([f])=>!BUILTIN.has(f.key)).length;
+    return `<div class="sec pp"><h4>${s.t}<span class="sp"></span>${dz?`<span class="mut">${fl.length} ช่อง${nc?` · <span style="color:var(--pc)">${nc} เพิ่มเอง</span>`:''}</span>`:''}</h4><div class="g2">${inner}</div>
+     ${dz?`<button class="btn dash" onclick="editField(null,'${s.id}')">＋ เพิ่มช่องในส่วน "${s.t.replace(/^\S+\s/,'')}"</button>`:''}</div>`}).join('')}
+
+/* ===== B · หน้าตาเหมือนใบ ===== */
+function rB(){
+  const U=(k,o={})=>{if(!vis(k))return '';const f=FD(k);
+    const inp=f.type==='pills'?(f.opts||[]).map((v,j)=>`<label class="ck"><input type="checkbox" ${D[k]===v?'checked':''} onchange="pick('${k}',${j})"> ${esc(v)}</label>`).join(''):inputHtml(f,1).replace(/^<(input|select|textarea) /,`<$1 ${o.w?`style="flex:0 0 ${o.w}px" `:''}`);
+    return `<span class="k">${esc(f.label)}${f.req?' <b>*</b>':''}</span>${inp}`};
+  const custom=CFG.fields.filter(f=>!BUILTIN.has(f.key)&&!f.hidden&&condOK(f));
+  return `<div class="ptw"><div class="paper">
+   <div class="pl">${U('book',{w:70})}<span style="flex:1" class="ttl">RTV FORM (Consignment)</span>${U('doc',{w:90})}</div>
+   <div class="pl">${U('from')}${U('brcode',{w:70})}${U('brname')}${U('retdate',{w:80})}</div>
+   <div class="pl">${U('brand')}${U('dept',{w:60})}</div>
+   <div class="pl">${U('store')}${U('storecode',{w:80})}</div>
+   <div class="pl">${U('recvat')}${U('tel')}</div>
+   ${vis('reason')?`<div class="pl" style="margin-top:10px"><b>เหตุผลในการส่งคืน (✓) <span style="color:var(--bad)">*</span></b></div>
+   <div class="prs ${ERR.reason?'err':''}">${REASONS.map(([k,l])=>`<label class="ck"><input type="checkbox" ${D.reason===k?'checked':''} onchange="setV('reason',this.checked?'${k}':'');R()"> ${l}${D.reason===k&&k.startsWith('tr')?` <input class="u ${ERR.transfer_to?'err':''}" style="width:90px" placeholder="สาขา *" value="${esc(D.transfer_to)}" oninput="D.transfer_to=this.value;ERR.transfer_to=0;this.classList.remove('err')">`:''}</label>`).join('')}</div>`:''}
+   ${vis('remark')||vis('remark_boxes')?`<div class="pl">${U('remark')}${U('remark_boxes',{w:50})}</div>`:''}
+   ${custom.length?`<div class="pextra"><span class="tg">＋ ช่องที่เพิ่มเอง</span>${custom.map(f=>`<div class="pl">${U(f.key)}</div>`).join('')}</div>`:''}
+   <div style="margin-top:8px">${tableHtml()}</div>
+   <div class="ptot">${vis('total_amt')?`<span class="k">จำนวนรวม</span><span></span>${inputHtml(FD('total_amt'),1)}`:''}${vis('total_boxes')?`<span class="k">จำนวนกล่องรวม</span><span></span>${inputHtml(FD('total_boxes'),1)}`:''}</div>
+   ${vis('photos')?`<div class="pextra"><span class="tg">📎 ${esc(FD('photos').label)}</span><div style="margin-top:6px">${photoHtml(FD('photos'))}</div></div>`:''}
+  </div></div><div class="mut" style="text-align:center">← เลื่อนซ้าย-ขวาได้บนมือถือ → · ลำดับช่องแบบ B ล็อกตามใบจริง</div>`}
+
+/* ===== แก้ไขช่อง ===== */
+function mvField(i,d){const f=CFG.fields[i];const same=CFG.fields.map((x,j)=>[x,j]).filter(([x])=>x.sec===f.sec).map(([,j])=>j);
+  const p=same.indexOf(i),q=p+d;if(q<0||q>=same.length)return;const j=same[q];[CFG.fields[i],CFG.fields[j]]=[CFG.fields[j],CFG.fields[i]];persist();R()}
+function delField(i){const f=CFG.fields[i];if(!confirm(`ลบช่อง "${f.label}"?\n(จ็อบเก่าที่เคยกรอกช่องนี้ ข้อมูลยังอยู่ใน DB)`))return;CFG.fields.splice(i,1);
+  CFG.fields.forEach(x=>{if(x.showIf&&x.showIf.key===f.key)delete x.showIf});persist();toast(`ลบ "${f.label}" แล้ว`);R()}
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+function editField(i,sec){const isNew=i===null;const f=isNew?{key:'',label:'',type:'text',sec,opts:[]}:CFG.fields[i];const spec=['reason','table'].includes(f.type);
+  const others=CFG.fields.filter(x=>x!==f&&['select','pills','check'].includes(x.type));
+  modal(`<h3><span>${isNew?'＋ เพิ่มช่องใหม่':'✎ แก้ช่อง'}</span>${f.core?'<span class="tag">🔒 ช่องหลัก</span>':''}<button class="btn sm" onclick="closeModal()">✕</button></h3>
+  <label class="f">ชื่อช่อง (แสดงผล)</label><input class="inp" id="eLabel" value="${esc(f.label)}" placeholder="เช่น เลข PO ห้าง">
+  <div class="g2"><div><label class="f">ส่วน</label><select class="inp" id="eSec">${SECTIONS.map(s=>`<option value="${s.id}" ${s.id===f.sec?'selected':''}>${s.t}</option>`).join('')}</select></div>
+   <div><label class="f">ชนิด</label><select class="inp" id="eType" ${f.core||spec?'disabled':''}>${spec?`<option>${f.type==='reason'?'รายการเหตุผล':'ตาราง'}</option>`:Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===f.type?'selected':''}>${v}</option>`).join('')}</select></div></div>
+  <label class="f">key ใน JSON <span class="mut">a-z 0-9 _ · ล็อกหลังสร้าง</span></label><input class="inp mono" id="eKey" value="${esc(f.key)}" ${isNew?'':'readonly'} placeholder="cf_po_no">
+  <div id="eOptW"><label class="f">ตัวเลือก (บรรทัดละ 1)</label><textarea class="inp" id="eOpts">${esc((f.opts||[]).join('\n'))}</textarea></div>
+  <label class="f">ข้อความตัวอย่างในช่อง (placeholder)</label><input class="inp" id="ePh" value="${esc(f.ph||'')}" ${spec?'disabled':''}>
+  <div class="g2" style="margin-top:8px"><label class="chk"><input type="checkbox" id="eFull" ${f.full?'checked':''} ${spec?'disabled':''}> เต็มแถว</label>
+   <label class="chk"><input type="checkbox" id="eReq" ${f.req?'checked':''} ${f.core&&f.req?'disabled':''}> บังคับกรอก</label></div>
+  <div class="g2"><div><label class="f">แสดงเมื่อ (ไม่บังคับ)</label><select class="inp" id="eIfK" ${f.core?'disabled':''}><option value="">— แสดงเสมอ —</option>${others.map(x=>`<option value="${x.key}" ${f.showIf&&f.showIf.key===x.key?'selected':''}>${esc(x.label)}</option>`).join('')}</select></div>
+   <div><label class="f">= ค่า</label><input class="inp" id="eIfV" value="${esc(f.showIf?f.showIf.eq:'')}" placeholder="เช่น ที่BDC" ${f.core?'disabled':''}></div></div>
+  <div class="hint">${isNew?'ช่องใหม่ไม่ต้องแก้ตาราง DB — เก็บค่าใน JSON <span class="mono">extra</span> ของจ็อบ':'เปลี่ยนชื่อได้ ไม่กระทบข้อมูลเก่า (อ้างด้วย key)'}</div>
+  <div class="row2" style="margin-top:8px"><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn pc" id="eSave">${isNew?'เพิ่มช่อง':'บันทึก'}</button></div>`);
+  const tOpt=()=>$('eOptW').style.display=['select','pills'].includes($('eType').value)?'':'none';tOpt();$('eType').onchange=tOpt;
+  if(isNew){$('eLabel').oninput=()=>{if(!$('eKey').dataset.t){const s=slug($('eLabel').value);$('eKey').value='cf_'+(s||String(CFG.fields.length+1).padStart(3,'0'))}};$('eKey').oninput=()=>$('eKey').dataset.t=1}
+  $('eSave').onclick=()=>{const label=$('eLabel').value.trim(),key=$('eKey').value.trim();if(!label)return toast('ใส่ชื่อช่อง');
+    if(isNew){if(!/^[a-z][a-z0-9_]*$/.test(key))return toast('key ใช้ a-z 0-9 _ ขึ้นต้นด้วยตัวอักษร');if(CFG.fields.some(x=>x.key===key))return toast('key ซ้ำ')}
+    const type=spec||f.core?f.type:$('eType').value,opts=$('eOpts').value.split('\n').map(s=>s.trim()).filter(Boolean);
+    if(['select','pills'].includes(type)&&!opts.length)return toast('ใส่ตัวเลือกอย่างน้อย 1');
+    Object.assign(f,{label,sec:$('eSec').value,type,opts,ph:$('ePh').value,full:$('eFull').checked||undefined,req:(f.core&&f.req)||$('eReq').checked||undefined,mono:['number','money'].includes(type)?1:f.mono});
+    if(!f.core)f.showIf=$('eIfK').value?{key:$('eIfK').value,eq:$('eIfV').value.trim()}:undefined;
+    if(isNew){f.key=key;CFG.fields.push(f);toast(`เพิ่ม "${label}" แล้ว`)}else toast('บันทึกแล้ว');
+    persist();closeModal();R()};
+  setTimeout(()=>$('eLabel').focus(),30)}
+function mvCol(i,d){const j=i+d;if(j<0||j>=CFG.cols.length)return;[CFG.cols[i],CFG.cols[j]]=[CFG.cols[j],CFG.cols[i]];persist();R()}
+function delCol(i){const c=CFG.cols[i];if(!confirm(`ลบคอลัมน์ "${c.label}"?`))return;CFG.cols.splice(i,1);persist();R()}
+function editCol(i){const isNew=i===null,c=isNew?{key:'',label:'',w:90}:CFG.cols[i];
+  modal(`<h3><span>${isNew?'＋ เพิ่มคอลัมน์':'✎ แก้คอลัมน์'}</span>${c.core?'<span class="tag">🔒 ใช้คำนวณยอด</span>':''}<button class="btn sm" onclick="closeModal()">✕</button></h3>
+  <label class="f">ชื่อคอลัมน์</label><input class="inp" id="cLabel" value="${esc(c.label)}" placeholder="เช่น สี / ไซซ์">
+  <div class="g2"><div><label class="f">key</label><input class="inp mono" id="cKey" value="${esc(c.key)}" ${isNew?'':'readonly'} placeholder="cf_color"></div>
+   <div><label class="f">ความกว้าง (px)</label><input class="inp mono" id="cW" value="${c.w||90}" inputmode="numeric"></div></div>
+  <label class="chk" style="margin-top:8px"><input type="checkbox" id="cMono" ${c.mono?'checked':''}> ตัวเลข/รหัส (ฟอนต์ mono)</label>
+  <div class="row2" style="margin-top:10px"><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn pc" id="cSave">${isNew?'เพิ่ม':'บันทึก'}</button></div>`);
+  if(isNew){$('cLabel').oninput=()=>{if(!$('cKey').dataset.t)$('cKey').value='cf_'+(slug($('cLabel').value)||'col'+(CFG.cols.length+1))};$('cKey').oninput=()=>$('cKey').dataset.t=1}
+  $('cSave').onclick=()=>{const label=$('cLabel').value.trim(),key=$('cKey').value.trim();if(!label)return toast('ใส่ชื่อคอลัมน์');
+    if(isNew){if(!/^[a-z][a-z0-9_]*$/.test(key))return toast('key ใช้ a-z 0-9 _');if(CFG.cols.some(x=>x.key===key))return toast('key ซ้ำ')}
+    Object.assign(c,{label,w:n($('cW').value)||90,mono:$('cMono').checked?1:undefined});
+    if(isNew){c.key=key;CFG.cols.push(c);D.rows.forEach(r=>r[key]='');toast(`เพิ่มคอลัมน์ "${label}" แล้ว`)}
+    persist();closeModal();R()};
+  setTimeout(()=>$('cLabel').focus(),30)}
+function showCfg(){modal(`<h3><span>{ } นิยามช่อง (field_defs)</span><button class="btn sm" onclick="closeModal()">✕</button></h3><div class="mut">ระบบจริงเก็บในตาราง field_defs · หน้า PC อ่านไปสร้างฟอร์ม</div><pre class="js">${esc(JSON.stringify(CFG,null,1))}</pre>`)}
+
+/* ===== บันทึก ===== */
+function record(){const core={},extra={};
+  CFG.fields.forEach(f=>{if(f.type==='table'||f.type==='reason')return;let v=D[f.key];if(v===undefined||v==='')return;if(f.type==='photo'){if(!v.length)return;v=v.map((p,i)=>({file:p.name||('photo_'+(i+1)+'.jpg'),id:p.id,url:p.url}))}(BUILTIN.has(f.key)?core:extra)[f.key]=v});
+  return {...core,reason:D.reason||'',transfer_to:isTr(D.reason)?String(D.transfer_to||'').trim():'',rows:D.rows.filter(r=>Object.values(r).some(x=>String(x).trim())),extra}}
+function showJson(){modal(`<h3><span>{ } ข้อมูลที่จะบันทึก</span><button class="btn sm" onclick="closeModal()">✕</button></h3><div class="mut">ช่องที่เพิ่มเองอยู่ใน <span class="mono">extra</span></div><pre class="js">${esc(JSON.stringify(record(),noUrl,2))}</pre>`)}
+function save(){ERR={};const ms=missing();if(ms.length){ms.forEach(f=>ERR[f.key]=1);toast('กรอกช่อง * ให้ครบ: '+ms.map(f=>f.label).join(', '));R();return}
+  const warn=[...$('chk').querySelectorAll('.warn')].map(e=>e.textContent);if(warn.length&&!confirm(`มี ${warn.length} จุดที่ต้องดู:\n${warn.join('\n')}\n\nเปิดจ็อบเลยไหม?`))return;
+  const rs=(REASONS.find(r=>r[0]===D.reason)||[,'-'])[1];
+  const kv=CFG.fields.filter(f=>vis(f.key)&&!['table','reason'].includes(f.type)&&String(D[f.key]??'')!=='').map(f=>`<span class="k">${esc(f.label)}</span><span>${esc(D[f.key]===true?'ใช่':Array.isArray(D[f.key])?D[f.key].length+' รูป':D[f.key])}</span>`).join('');
+  let job;if(EDIT){job=JOBS.find(x=>x.id===EDIT);job.data=record();job.sub=TODAY_TH;job.stage=job.rcv&&job.rcv.done?'check':'recv';if(job.ret&&job.rets&&job.rets.length)job.rets[job.rets.length-1].fixed=TODAY_TH;delete job.ret;saveJobs();EDIT=null}else job=addJob(record());
+  const nx=job.stage==='check'?3:2;
+  modal(`<div style="font-size:18px;font-weight:800">✅ ${job.id} ส่งต่อแล้ว</div><div class="mut">แบบ ${VAR} · ${V[VAR].t} · ส่งให้ขนส่ง/คลังแล้ว (ขั้น ${nx} ${SN[nx].t}) (mockup)</div>
+   <div class="kv">${kv}<span class="k">เหตุผล</span><span>${esc(rs)}${isTr(D.reason)?' → '+esc(D.transfer_to):''}</span><span class="k">รายการ</span><span>${record().rows.length} แถว</span></div>
+   <div class="row2"><button class="btn" onclick="closeModal();D=blank();PCV='list';R()">📋 รายการ</button><button class="btn pc" onclick="closeModal();D=blank();R()">เปิดจ็อบใหม่</button></div>`)}
+
+/* ===== D · งานรับของ (คลัง) ===== */
+const LSJ='rtv-v5-jobs3';
+const TODAY_TH=(()=>{const d=new Date();return `${d.getDate()}/${d.getMonth()+1}/${String(d.getFullYear()+543).slice(2)}`})();
+const seedBase=()=>[
+ {id:'RF-0004',created:'1/12/69',data:{doc:'100148',book:'2303',brcode:'20140',brname:'มุกดาหาร',retdate:'1/12/69',brand:'BRAND-A',recvat:'ที่สาขา',tel:'02-000-0000',reason:'promo',total_boxes:'31',total_amt:'125,900',rows:[{box:'1-31',qty:'343',amt:'125,900'}]},rcv:{got:'',s:'',why:'',by:'',at:'',note:'',done:false}},
+ {id:'RF-0005',created:'3/12/69',data:{doc:'115201',book:'2304',brcode:'22702',brname:'ราชบุรี',retdate:'3/12/69',brand:'BRAND-A',recvat:'ที่BDC',tel:'032-000-111',reason:'normal',total_boxes:'12',total_amt:'84,500',rows:[{box:'1-12',qty:'120',amt:'84,500'}]},
+  rcv:{got:'12',s:'',why:'',by:'สมชาย',at:'',note:'',done:false}},
+ {id:'RF-0006',created:'5/12/69',data:{doc:'115230',book:'2304',brcode:'20122',brname:'สาขา 20122',retdate:'5/12/69',brand:'BRAND-A',recvat:'ที่สาขา',tel:'',reason:'close',total_boxes:'5',total_amt:'31,200',rows:[{box:'1-5',qty:'52',amt:'31,200'}]},
+  rcv:{got:'5',s:'bad',why:'กล่องเปียก',pnote:'กล่อง 5 มุมล่างเปียก ของข้างในยังโอเค',by:'วิชัย',at:'8/12/69',note:'',done:true}}];
+const seedJobs=()=>[
+ {id:'RF-0001',stage:'sent',batch:'ACC-0001',created:'20/11/69',data:{doc:'114980',book:'2301',brcode:'20118',brname:'ขอนแก่น',retdate:'20/11/69',brand:'BRAND-A',recvat:'ที่สาขา',tel:'043-000-333',reason:'normal',total_boxes:'6',total_amt:'40,100',rows:[{box:'1-6',qty:'64',amt:'40,100'}]},rcv:{got:'6',s:'ok',by:'วิชัย',at:'22/11/69',note:'',done:true},chk:{by:'สุดา',at:'25/11/69',note:'',ok:true}},
+ {id:'RF-0003',stage:'send',created:'28/11/69',data:{doc:'115102',book:'2302',brcode:'21010',brname:'ชลบุรี',retdate:'28/11/69',brand:'BRAND-A',recvat:'ที่BDC',tel:'038-000-222',reason:'normal',total_boxes:'8',total_amt:'52,400',rows:[{box:'1-8',qty:'86',amt:'52,400'}]},rcv:{got:'8',s:'ok',by:'สมชาย',at:'30/11/69',note:'',done:true},chk:{by:'สุดา',at:'1/12/69',note:'',ok:true}},
+ /* v5: ตัวอย่างวันที่สัมพัทธ์กับวันนี้ ให้หน้าภาพรวมมีครบทุกสถานะ */
+ {id:'RF-0002',stage:'acc',batch:'ACC-0001',created:daysAgo(34),data:{doc:'114995',book:'2301',brcode:'23001',brname:'เชียงใหม่',retdate:daysAgo(34),brand:'BRAND-A',recvat:'ที่สาขา',tel:'',reason:'normal',total_boxes:'4',total_amt:'22,800',rows:[{box:'1-4',qty:'40',amt:'22,800'}]},rcv:{got:'4',s:'ok',by:'วิชัย',at:daysAgo(31),note:'',done:true},chk:{by:'สุดา',at:daysAgo(29),note:'',ok:true},acc:{by:'มานี',at:daysAgo(24)}},
+ {id:'RF-0007',stage:'recv',created:daysAgo(1),data:{doc:'115260',book:'2305',brcode:'24019',brname:'ภูเก็ต',retdate:daysAgo(1),brand:'BRAND-A',recvat:'ที่สาขา',tel:'',reason:'promo',total_boxes:'9',total_amt:'61,000',rows:[{box:'1-9',qty:'95',amt:'61,000'}]},rcv:{got:'',s:'',why:'',by:'',at:'',note:'',done:false}},
+ {id:'RF-0008',stage:'draft',created:daysAgo(8),ret:{why:'รูปไม่ชัด / ไม่ครบ',note:'ขอรูปใบ RTV ใหม่',by:'สุดา',at:daysAgo(4)},rets:[{why:'รูปไม่ชัด / ไม่ครบ',note:'ขอรูปใบ RTV ใหม่',by:'สุดา',at:daysAgo(4)}],data:{doc:'115248',book:'2305',brcode:'21022',brname:'ระยอง',retdate:daysAgo(8),brand:'BRAND-A',recvat:'ที่BDC',tel:'',reason:'normal',total_boxes:'7',total_amt:'48,300',rows:[{box:'1-7',qty:'70',amt:'48,300'}]},rcv:{got:'7',s:'',why:'',by:'สมชาย',at:daysAgo(6),note:'',done:true}},
+ ...seedBase().map(j=>({stage:j.rcv.done?'check':'recv',...j}))];
+let BATCH=(()=>{try{return JSON.parse(localStorage.getItem('rtv-v5-batches'))}catch(e){return null}})()||[{id:'ACC-0001',at:'27/11/69',by:'สุดา',jobs:['RF-0001','RF-0002']}];
+const saveBatch=()=>{try{localStorage.setItem('rtv-v5-batches',JSON.stringify(BATCH))}catch(e){}};
+let JOBS=(()=>{try{return JSON.parse(localStorage.getItem(LSJ))}catch(e){return null}})()||seedJobs();
+JOBS.forEach(j=>{if(!j.stage)j.stage=j.rcv&&j.rcv.done?'check':'recv'});
+const saveJobs=()=>{try{localStorage.setItem(LSJ,JSON.stringify(JOBS,noUrl));return true}catch(e){return false}};
+function addJob(rec,stage){const no=Math.max(0,...JOBS.map(j=>+j.id.split('-')[1]))+1;const j={id:'RF-'+String(no).padStart(4,'0'),stage:stage||'recv',created:TODAY_TH,data:rec,rcv:{got:'',s:'',why:'',by:'',at:'',note:'',done:false}};JOBS.unshift(j);saveJobs();return j}
+function boxN(j){const t=n(j.data.total_boxes);if(t)return t;return (j.data.rows||[]).reduce((a,r)=>{const m=String(r.box||'').match(/^(\d+)\s*-\s*(\d+)$/);return a+(m?(+m[2]-+m[1]+1):(String(r.box||'').trim()?1:0))},0)}
+function cnt(j){const all=boxN(j),r=j.rcv,gs=String(r.got??'').trim()!=='',got=gs?n(r.got):0,prob=r.s==='bad'||(gs&&got!==all);
+  return {all,got,gotSet:gs,prob,ok:prob?0:got,bad:prob?got:0}}
+function jst(j){const c=cnt(j);if(j.rcv.done)return c.prob?'bad':'ok';return (j.rcv.photos||[]).length?'part':'wait'}
+const STL={wait:'รอรับ',part:'ถ่ายรูปแล้ว',bad:'รับแล้ว · มีปัญหา',ok:'รับครบ'};
+const rsName=k=>(REASONS.find(r=>r[0]===k)||[,''])[1];
+
+/* ---- การแสดงผลของหน้ารับของ (แก้ได้ในโหมด 🛠 · เก็บ localStorage) ---- */
+const LSD='rtv-v5-dcfg';
+const DEF_DCFG=()=>({card:['brcode','brname','recvat','created'],showBar:1,
+ head:['brcode','brname','retdate','recvat','tel','reason','boxes','total_amt','photos'],
+ rcvPhoto:1,rcvPhotoReq:0,probPhoto:1,
+ why:['จำนวนกล่องไม่ตรงใบ','กล่องชำรุด','กล่องเปียก','เทปขาด / ถูกเปิด','ไม่มีป้าย RTV','จำนวนคู่ไม่ตรง','อื่น ๆ'],
+ rcvF:[{key:'by',label:'ผู้รับของ (คลัง)',req:1,lock:1,ph:'ชื่อผู้รับ'},{key:'at',label:'วันที่รับ',mono:1,today:1},{key:'note',label:'หมายเหตุการรับ',full:1,ph:'เช่น รถมาช้า / ของเกิน 1 กล่อง'}]});
+let DC=(()=>{try{return JSON.parse(localStorage.getItem(LSD))}catch(e){return null}})()||DEF_DCFG();
+DC={...DEF_DCFG(),...DC};
+const saveDC=()=>{try{localStorage.setItem(LSD,JSON.stringify(DC))}catch(e){}};
+const dFields=()=>[{key:'created',label:'วันที่เปิดจ็อบ'},{key:'boxes',label:'จำนวนกล่องตามใบ'},{key:'status',label:'สถานะ'},
+ ...CFG.fields.filter(f=>f.type!=='table').map(f=>({key:f.key,label:f.label,cu:!BUILTIN.has(f.key)}))];
+const dLabel=k=>(dFields().find(f=>f.key===k)||{label:k+' (ช่องถูกลบ)'}).label;
+function dVal(j,k){if(k==='created')return j.created;if(k==='boxes')return boxN(j)+' กล่อง';if(k==='status')return STL[jst(j)];
+  if(k==='reason')return rsName(j.data.reason)+(j.data.transfer_to?' → '+j.data.transfer_to:'');if(k==='recvat'&&j.data.recvat)return 'รับ'+j.data.recvat;
+  const v=j.data[k]??(j.data.extra||{})[k];return v===true?'ใช่':Array.isArray(v)?v.length+' รูป':(v??'')}
+let RCV=null,FLT='all',Q='',MARK='ok',DMODE='use';
+const curJ=()=>JOBS.find(x=>x.id===(RCV||CHK));
+
+function rD(){$('scr').className='scr';
+  $('vbar').innerHTML=`<div class="mode"><button class="${DMODE==='use'?'on':''}" onclick="DMODE='use';R()">📦 รับของ (คลัง)</button><button class="${DMODE==='design'?'on':''}" onclick="DMODE='design';RCV=null;render()">🛠 แก้การแสดงผล (Admin)</button></div>
+   ${DMODE==='design'?`<span>เลือกว่าคลังเห็นอะไร · เรียงลำดับ · เพิ่ม/ลบ</span><button class="btn sm" onclick="if(confirm('คืนการแสดงผลเป็นค่าเริ่มต้น?')){DC=DEF_DCFG();saveDC();R()}">↺ ค่าเริ่มต้น</button>`
+   :RCV?`<button class="btn sm" onclick="RCV=null;render()">‹ รายการ</button><span><b style="color:var(--ink)">${RCV}</b> · ${STL[jst(curJ())]}</span>`
+   :`<span>${V.D.d}</span><button class="btn sm" onclick="if(confirm('คืนรายการจ็อบเป็นตัวอย่าง?')){JOBS=seedJobs();saveJobs();R()}">↺ จ็อบตัวอย่าง</button>`}`;
+  if(DMODE==='design')return rDDesign();
+  if(!RCV){
+    if(!['all','wait','part'].includes(FLT))FLT='all';
+    const pool=JOBS.filter(j=>j.stage==='recv');
+    const list=pool.filter(j=>(FLT==='all'||jst(j)===FLT)&&(!Q||(j.id+' '+dFields().map(f=>dVal(j,f.key)).join(' ')).toLowerCase().includes(Q.toLowerCase())));
+    const c=s=>pool.filter(j=>jst(j)===s).length;
+    $('scr').innerHTML=`<input class="inp" placeholder="🔍 ค้นหา เลขจ็อบ / เลขที่ RTV / สาขา" value="${esc(Q)}" oninput="Q=this.value;clearTimeout(window._q);window._q=setTimeout(()=>{R();const e=document.querySelector('#scr input');e.focus();e.setSelectionRange(99,99)},250)" style="margin-bottom:8px">
+     <div class="chips flt">${[['all','ทั้งหมด '+pool.length],['wait','ยังไม่ถ่ายรูป '+c('wait')],['part','ถ่ายรูปแล้ว '+c('part')]].map(([k,l])=>`<button class="${FLT===k?'on':''}" onclick="FLT='${k}';R()">${l}</button>`).join('')}</div>
+     ${list.map(j=>cardHtml(j,`RCV='${j.id}';MARK='ok';render()`)).join('')||'<div class="hint ok">ไม่มีงานรอรับ</div>'}
+     <div class="mut" style="text-align:center;margin-top:6px">จ็อบที่ PC เปิดในขั้น 1 จะมาอยู่ที่นี่ · รับครบแล้วจะไปขั้น 3</div>`;
+    $('act').innerHTML='';return}
+  const j=curJ();if(!j){RCV=null;return render()}
+  const k=cnt(j),N=k.all,s=jst(j),ro=j.rcv.done;
+  $('scr').innerHTML=headHtml(j)+rcvPhotoSec(j,ro)+rcvFormHtml(j,ro)+`<div class="hint">ถ่ายรูป + กรอกข้อมูลการรับ แล้วกดรับเอกสาร · นับกล่อง / บันทึกปัญหา ทำต่อในขั้น 3 ตรวจ</div>`;
+  $('act').innerHTML=ro?`<div class="row2"><button class="btn" onclick="RCV=null;render()">‹ กลับรายการ</button><button class="btn" onclick="curJ().rcv.done=false;saveJobs();toast('เปิดแก้การรับอีกครั้ง');R()">✎ แก้การรับ</button></div>`
+   :`<div class="row2"><button class="btn" style="flex:0 0 90px" onclick="RCV=null;render()">‹ กลับ</button><button class="btn pc big" onclick="confirmRcv()">📥 รับเอกสาร</button></div>`}
+
+function cardHtml(j,click){const k=cnt(j),s=jst(j),N=k.all||1;
+  const line=DC.card.map(f=>dVal(j,f)).filter(v=>String(v).trim()).map(v=>esc(v)).join(' · ');
+  return `<div class="jc" ${click?`onclick="${click}"`:''}><span class="t">${j.id} · RTV <span class="mono">${esc(j.data.book?j.data.book+'/':'')}${esc(j.data.doc)}</span></span><span class="st ${s}">${STL[s]}</span>
+   <span class="mut">${line||'&nbsp;'}</span><span class="mut">📷 ${(j.rcv.photos||[]).length} รูป · ${k.all} กล่อง</span>
+   ${DC.showBar&&k.gotSet?`<div class="bar"><i style="width:${k.ok/N*100}%;background:var(--ok)"></i><i style="width:${k.bad/N*100}%;background:var(--bad)"></i></div>`:''}</div>`}
+function headHtml(j){const s=jst(j);
+  return `<div class="sec pp"><h4>📄 RTV <span class="mono">${esc(j.data.book?j.data.book+'/':'')}${esc(j.data.doc)}</span><span class="sp"></span><span class="st ${s}">${STL[s]}</span></h4>
+   <div class="kv" style="margin:0">${DC.head.map(f=>`<span class="k">${esc(dLabel(f))}</span><span>${esc(dVal(j,f))||'-'}</span>`).join('')}</div></div>`}
+function rcvPhotoSec(j,ro){if(DC.rcvPhoto===0)return '';const a=j.rcv.photos||[];
+  return `<div class="sec"><h4>📷 รูปตอนรับของ${DC.rcvPhotoReq?' <b style="color:var(--bad)">*</b>':''}<span class="sp"></span><span class="mut">${a.length} รูป</span></h4><div class="phs">${a.map((p,i)=>`<div class="pth" onclick="viewA(JOBS.find(x=>x.id==='${j.id}').rcv.photos,${i})"><img src="${p.url}">${ro?'':`<button class="x" onclick="event.stopPropagation();JOBS.find(x=>x.id==='${j.id}').rcv.photos.splice(${i},1);saveJobs();R()">×</button>`}</div>`).join('')}
+   ${ro?(a.length?'':'<span class="mut">ไม่มีรูป</span>'):`<button class="pbtn" onclick="pickTo(()=>{const r=curJ().rcv;return r.photos||(r.photos=[])},1)">📷<span>ถ่ายรูป</span></button><button class="pbtn" onclick="pickTo(()=>{const r=curJ().rcv;return r.photos||(r.photos=[])},0)">🖼<span>เลือกรูป</span></button>`}</div>
+   <div class="mut" style="margin-top:3px">${ro?'':'เช่น กองกล่องตอนมาถึง · ใบส่งของ · ป้ายบนกล่อง · กล่อง/ของที่มีปัญหา'}</div></div>`}
+function rcvCountHtml(j,ro){const k=cnt(j),N=k.all,r=j.rcv,id=j.id,diff=k.gotSet?k.got-N:0;
+  let h=`<div class="sec"><h4>📦 นับกล่องที่รับ<span class="sp"></span><span class="mut">นับรวม ไม่ต้องเช็กทีละกล่อง</span></h4>
+   <div class="cnt3"><div><small>ตามใบ</small><b>${N}</b></div><div><small>รับจริง</small>${ro?`<b>${k.gotSet?k.got:'-'}</b>`:`<div class="stp"><button onclick="setGot(${k.got}-1)">−</button><input inputmode="numeric" value="${k.gotSet?k.got:''}" placeholder="0" onchange="setGot(this.value)"><button onclick="setGot(${k.got}+1)">+</button></div>`}</div>
+    <div><small>ผล</small><b style="color:${!k.gotSet?'var(--mut)':k.prob?'var(--bad)':'var(--ok)'}">${!k.gotSet?'—':k.prob?'⚠ มีปัญหา':'✓ ปกติ'}</b></div></div>
+   ${ro?'':`<div class="row2" style="margin-top:8px"><button class="btn" onclick="setGot(${N})">✓ รับครบ ${N} กล่อง</button><button class="btn ${r.s==='bad'?'pc':''}" onclick="setRs()">⚠ ${r.s==='bad'?'ยกเลิกแจ้งปัญหา':'แจ้งปัญหา (สภาพกล่อง / ของ)'}</button></div>`}
+   ${k.gotSet&&diff?`<div class="hint warn">รับ ${k.got} จาก ${N} กล่อง · ${diff<0?'ขาด '+(-diff):'เกิน '+diff} กล่อง</div>`:''}</div>`;
+  return h}
+function rcvProbHtml(j,ro){const k=cnt(j),r=j.rcv;if(!k.prob)return '';
+  return `<div class="sec"><h4>⚠ ปัญหาที่พบ<span class="sp"></span><span class="mut">แนบรูปที่มีปัญหาใน “รูปตอนรับของ” ด้านบน</span></h4><div class="chips">${DC.why.map((w,x)=>`<button class="${r.why===w?'on':''}" ${ro?'disabled':''} onclick="setWhy(${x})">${esc(w)}</button>`).join('')}</div>
+   <label class="f">รายละเอียด</label><input class="inp" value="${esc(r.pnote||'')}" placeholder="เช่น กล่อง 3 มุมล่างเปียก" ${ro?'readonly':''} oninput="curJ().rcv.pnote=this.value;saveJobs()"></div>`}
+function probHtml(j){const k=cnt(j);if(!k.prob)return '';const r=j.rcv,d=k.gotSet?k.got-k.all:0;
+  return `<div class="sec"><h4>⚠ ปัญหาที่คลังแจ้ง</h4><div class="kv" style="margin:2px 0">${d?`<span class="k">จำนวนกล่อง</span><span><b>รับ ${k.got}/${k.all}</b> · ${d<0?'ขาด '+(-d):'เกิน '+d}</span>`:''}<span class="k">เหตุผล</span><span><b>${esc(r.why||'-')}</b>${r.pnote?' · '+esc(r.pnote):''}</span></div></div>`}
+function rcvFormHtml(j,demo){const ro=!!demo;
+  return `<div class="sec"><h4>🧾 ข้อมูลการรับ</h4><div class="g2">${DC.rcvF.map(f=>`<div class="${f.full?'full':''}"><label class="f">${esc(f.label)}${f.req?' <b>*</b>':''}</label><input class="inp ${f.mono?'mono':''}" value="${esc(j.rcv[f.key]||(f.today?TODAY_TH:''))}" placeholder="${esc(f.ph||'')}" ${ro?'readonly':''} oninput="curJ().rcv['${f.key}']=this.value;saveJobs()"></div>`).join('')}</div></div>`}
+
+function setGot(v){const j=curJ();j.rcv.got=String(Math.max(0,n(v)));saveJobs();R()}
+function setRs(){const r=curJ().rcv;r.s=r.s==='bad'?'':'bad';saveJobs();R()}
+function setWhy(x){curJ().rcv.why=DC.why[x];saveJobs();R()}
+function confirmRcv(){const j=curJ(),np=(j.rcv.photos||[]).length;
+  const miss=DC.rcvF.filter(f=>f.req&&!String(j.rcv[f.key]||(f.today?TODAY_TH:'')).trim());if(miss.length)return toast('กรอกให้ครบ: '+miss.map(f=>f.label).join(', '));
+  if(DC.rcvPhoto!==0&&DC.rcvPhotoReq&&!np)return toast('ถ่ายรูปอย่างน้อย 1 รูป');
+  if(!np&&!confirm('ยังไม่มีรูป · รับเอกสารเลยไหม?'))return;
+  DC.rcvF.forEach(f=>{if(f.today&&!j.rcv[f.key])j.rcv[f.key]=TODAY_TH});
+  j.rcv.done=true;j.rcv.at=j.rcv.at||TODAY_TH;j.stage='check';saveJobs();toast(`รับเอกสาร ${j.id} แล้ว · ส่งไปขั้น 3 ตรวจ`);RCV=null;render()}
+function askText(title,val,cb,ph){modal(`<h3><span>${title}</span><button class="btn sm" onclick="closeModal()">✕</button></h3><input class="inp" id="askV" value="${esc(val||'')}" placeholder="${esc(ph||'')}">
+  <div class="row2" style="margin-top:10px"><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn pc" id="askOk">ตกลง</button></div>`);
+  const ok=()=>{const v=$('askV').value.trim();if(!v)return toast('ใส่ข้อความ');closeModal();cb(v);saveDC();R()};$('askOk').onclick=ok;$('askV').onkeydown=e=>{if(e.key==='Enter')ok()};setTimeout(()=>$('askV').focus(),30)}
+const mv=(arr,i,d)=>{const j=i+d;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];saveDC();R()};
+const rmAt=(arr,i)=>{arr.splice(i,1);saveDC();R()};
+function pickList(arrName,title){const arr=DC[arrName],left=dFields().filter(f=>!arr.includes(f.key));
+  return `<div class="cols">${arr.map((k,i)=>`<span class="colc">${esc(dLabel(k))}<button title="เลื่อนก่อน" onclick="mv(DC.${arrName},${i},-1)">${arrName==='card'?'←':'↑'}</button><button title="เลื่อนหลัง" onclick="mv(DC.${arrName},${i},1)">${arrName==='card'?'→':'↓'}</button><button class="del" title="เอาออก" onclick="rmAt(DC.${arrName},${i})">✕</button></span>`).join('')||'<span class="mut">ยังไม่มี</span>'}</div>
+   ${left.length?`<div class="mut" style="margin:4px 0 3px">＋ ${title}</div><div class="chips">${left.map(f=>`<button style="padding:3px 10px;font-size:12px${f.cu?';border-color:var(--pc);color:var(--pc)':''}" onclick="DC.${arrName}.push('${f.key}');saveDC();R()">＋ ${esc(f.label)}</button>`).join('')}</div>`:''}`}
+function rDDesign(){const ex=JOBS.find(j=>jst(j)==='part')||JOBS[0]||seedJobs()[1];
+  $('scr').className='scr';
+  $('scr').innerHTML=`<div class="dnote">🛠 <b>แก้การแสดงผลหน้ารับของ</b> — แต่ละส่วนมี <b>ตัวอย่างสด</b> ด้านบน · ใช้ช่องจากฟอร์ม PC ได้ทุกช่อง (รวมช่องที่ PC เพิ่มเอง สีม่วง)</div>
+  <div class="sec pp"><h4>1 · การ์ดในรายการจ็อบ</h4><div class="mut" style="margin-bottom:4px">ตัวอย่าง</div>${cardHtml(ex)}
+   <div class="mut" style="margin:6px 0 3px">ข้อมูลบรรทัดที่ 2 (เรียงซ้าย→ขวา)</div>${pickList('card','เพิ่มข้อมูลในการ์ด')}
+   <label class="chk" style="margin-top:8px"><input type="checkbox" ${DC.showBar?'checked':''} onchange="DC.showBar=this.checked?1:0;saveDC();R()"> แสดงแถบความคืบหน้า</label></div>
+  <div class="sec pp"><h4>2 · หัวจ็อบ (หน้าเช็กรับ)</h4><div class="mut" style="margin-bottom:4px">ตัวอย่าง</div>${headHtml(ex)}
+   <div class="mut" style="margin:6px 0 3px">ช่องที่แสดง (เรียงบน→ล่าง)</div>${pickList('head','เพิ่มช่องในหัวจ็อบ')}</div>
+  <div class="sec pp"><h4>3 · ช่องนับกล่องที่รับ <span class="mut">(ใช้ในขั้น 3)</span></h4><div class="mut" style="margin-bottom:4px">ตัวอย่าง (คลังนับรวมทั้งจ็อบ ไม่เช็กทีละกล่อง)</div>${rcvCountHtml(ex,1)}</div>
+  <div class="sec pp"><h4>4 · เหตุผลเมื่อรับมีปัญหา</h4>
+   <div class="cols">${DC.why.map((w,i)=>`<span class="colc">${esc(w)}<button title="ขึ้น" onclick="mv(DC.why,${i},-1)">←</button><button title="ลง" onclick="mv(DC.why,${i},1)">→</button><button title="แก้" onclick="askText('✎ แก้เหตุผล',DC.why[${i}],v=>DC.why[${i}]=v)">✎</button><button class="del" title="ลบ" onclick="${DC.why.length>1?`rmAt(DC.why,${i})`:`toast('ต้องมีอย่างน้อย 1')`}">🗑</button></span>`).join('')}
+   <button class="btn sm" onclick="askText('＋ เพิ่มเหตุผล','',v=>DC.why.push(v),'เช่น ของผิดรุ่น')">＋ เหตุผล</button></div></div>
+  <div class="sec pp"><h4>5 · ข้อมูลการรับ <span class="mut">(กรอกในขั้น 2)</span></h4>
+   ${DC.rcvF.map((f,i)=>`<div class="cr2"><span>${f.lock?'🔒 ':''}${esc(f.label)}${f.req?' <b style="color:var(--bad)">*</b>':''}</span>
+     <label class="chk" style="font-size:12px"><input type="checkbox" ${f.req?'checked':''} ${f.lock?'disabled':''} onchange="DC.rcvF[${i}].req=this.checked?1:0;saveDC();R()"> บังคับ</label>
+     <label class="chk" style="font-size:12px"><input type="checkbox" ${f.full?'checked':''} onchange="DC.rcvF[${i}].full=this.checked?1:0;saveDC();R()"> เต็มแถว</label>
+     <span class="ft" style="margin:0"><button onclick="askText('✎ แก้ชื่อช่อง',DC.rcvF[${i}].label,v=>DC.rcvF[${i}].label=v)">✎</button><button onclick="mv(DC.rcvF,${i},-1)">↑</button><button onclick="mv(DC.rcvF,${i},1)">↓</button>${f.lock?'':`<button class="del" onclick="rmAt(DC.rcvF,${i})">🗑</button>`}</span></div>`).join('')}
+   <button class="btn dash" onclick="askText('＋ เพิ่มช่องข้อมูลการรับ','',v=>DC.rcvF.push({key:'rf_'+Date.now().toString(36),label:v}),'เช่น ทะเบียนรถ / ชื่อคนขับ')">＋ เพิ่มช่อง เช่น ทะเบียนรถ</button>
+   <div style="margin-top:8px"><label class="chk"><input type="checkbox" ${DC.rcvPhoto!==0?'checked':''} onchange="DC.rcvPhoto=this.checked?1:0;saveDC();R()"> มีช่องถ่ายรูปตอนรับของ (ทั้งจ็อบ)</label></div>
+   <div style="margin:4px 0 0 24px"><label class="chk" style="font-size:12.5px"><input type="checkbox" ${DC.rcvPhotoReq?'checked':''} ${DC.rcvPhoto===0?'disabled':''} onchange="DC.rcvPhotoReq=this.checked?1:0;saveDC();R()"> บังคับถ่ายอย่างน้อย 1 รูปก่อนยืนยันรับ</label></div>
+   <div class="mut" style="margin:8px 0 3px">ตัวอย่าง</div>${rcvPhotoSec(ex,1)}${rcvFormHtml(ex,1)}</div>`;
+  $('act').innerHTML=`<div class="row2"><button class="btn" style="flex:0 0 110px" onclick="showDC()">{ } ค่าที่ตั้ง</button><button class="btn pc big" onclick="DMODE='use';R();toast('บันทึกการแสดงผลแล้ว')">✓ เสร็จ · กลับไปรับของ</button></div>`}
+function showDC(){modal(`<h3><span>{ } การแสดงผลหน้ารับของ</span><button class="btn sm" onclick="closeModal()">✕</button></h3><div class="mut">ระบบจริงเก็บเป็น config 1 แถว · ทุกเครื่องของคลังใช้ร่วมกัน</div><pre class="js">${esc(JSON.stringify(DC,null,1))}</pre>`)}
+
+/* ===== ขั้น 3 · ตรวจ ===== */
+const retHist=j=>(j.rets||[]).length?`<div class="sec"><h4>↩ ประวัติตีกลับ<span class="sp"></span><span class="st bad">${j.rets.length} ครั้ง</span></h4>${j.rets.map((r,i)=>`<div class="cki"><span><b>${i+1}. ${esc(r.why)}</b>${r.note?' · '+esc(r.note):''}<br><span class="mut">${r.ac?'บัญชี → ขั้น 4':'ผู้ตรวจ → PC'} · ${esc(r.at)} โดย ${esc(r.by)} · ${r.fixed?(r.ac?'ส่ง บช ใหม่ ':'PC ส่งใหม่ ')+esc(r.fixed):r.ac?'รอขนส่ง/คลังแก้':'รอ PC แก้'}</span></span></div>`).join('')}</div>`:'';
+let CHK=null;
+const RET_WHY=['ข้อมูลในจ็อบไม่ตรงใบ RTV','รูปไม่ชัด / ไม่ครบ','ยอดชิ้น / ราคาไม่ตรง','ขาดเอกสาร (CN / ใบสรุป)','อื่น ๆ'];
+const CHK_MAN=['ใบ RTV ครบทั้งแผ่น ชัดเจน','ใบลดหนี้ (CN) ตรงกับใบ','จำนวนคู่ / ชิ้นตรงกับของจริง'];
+const photosOf=j=>{const v=j.data.photos??(j.data.extra||{}).photos;return Array.isArray(v)?v.length:0};
+const rcvPhotosOf=j=>(j.rcv.photos||[]).length;
+const rowsAmt=j=>(j.data.rows||[]).reduce((a,r)=>a+n(r.amt),0);
+function autoChecks(j){const k=cnt(j),ta=n(j.data.total_amt),ra=rowsAmt(j);
+  return [{ok:k.gotSet&&k.got===k.all,t:'จำนวนกล่องที่รับ = ตามใบ',d:`รับ ${k.got}/${k.all} กล่อง`},
+   {ok:j.rcv.s!=='bad',t:'คลังไม่แจ้งปัญหา',d:j.rcv.s==='bad'?(j.rcv.why||'มีปัญหา'):'ปกติ'},
+   {ok:!ta||!ra||ta===ra,t:'ยอดรวมตรงกับตารางสินค้า',d:`ใบ ${fmt(ta)} · ตาราง ${fmt(ra)}`},
+   {ok:photosOf(j)+rcvPhotosOf(j)>0,t:'มีรูปแนบ (PC หรือคลัง)',d:`PC ${photosOf(j)} · คลัง ${rcvPhotosOf(j)} รูป`}]}
+function rE(){$('scr').className='scr';
+  const j=CHK&&JOBS.find(x=>x.id===CHK&&x.stage==='check');if(CHK&&!j)CHK=null;
+  if(!j){const list=JOBS.filter(x=>x.stage==='check');
+    $('vbar').innerHTML=`<span>เลือกจ็อบที่รับเอกสารแล้ว → นับกล่อง / บันทึกปัญหา / ตรวจใบ RTV → <b>ผ่าน</b> ไปขั้น 4 หรือ <b>ส่งกลับ PC</b></span>`;
+    $('scr').innerHTML=list.map(x=>{const w=autoChecks(x).filter(c=>!c.ok).length,k=cnt(x);return `<div class="jc" onclick="CHK='${x.id}';render()"><span class="t">${x.id} · RTV <span class="mono">${esc(x.data.book?x.data.book+'/':'')}${esc(x.data.doc)}</span></span><span class="st ${w?'bad':'ok'}">${w?'⚠ '+w+' ข้อต้องดู':'พร้อมตรวจ'}</span>
+      <span class="mut">${esc(x.data.brcode)} ${esc(x.data.brname||'')} · ${k.all} กล่อง · ${esc(x.data.total_amt||'-')} บาท</span><span class="mut">รับโดย ${esc(x.rcv.by||'-')} · ${esc(x.rcv.at)} · 📷 ${(x.rcv.photos||[]).length} รูป${(x.rets||[]).length?` · <span style="color:var(--bad)">↩ เคยส่งกลับ ${x.rets.length} ครั้ง</span>`:''}</span></div>`}).join('')||'<div class="hint ok">ไม่มีงานรอตรวจ</div>';
+    $('act').innerHTML='';return}
+  j.cd=j.cd||{by:'',note:'',man:[]};const c=j.cd,k=cnt(j),ac=autoChecks(j);
+  $('vbar').innerHTML=`<button class="btn sm" onclick="CHK=null;render()">‹ รายการ</button><span><b style="color:var(--ink)">${j.id}</b> · ตรวจใบ RTV เทียบของที่รับ</span>`;
+  $('scr').innerHTML=headHtml(j)+retHist(j)+rcvPhotoSec(j,0)+rcvCountHtml(j,0)+rcvProbHtml(j,0)+`
+   <div class="sec pp"><h4>🔎 ระบบตรวจให้</h4>${ac.map(x=>`<div class="cki ${x.ok?'':'w'}"><span class="ic">${x.ok?'✅':'⚠️'}</span>${x.t}<small>${esc(x.d)}</small></div>`).join('')}</div>
+   <div class="sec pp"><h4>👁 ตรวจด้วยตา <span class="mut">(ติ๊กให้ครบก่อนผ่าน)</span></h4>${CHK_MAN.map((t,i)=>`<label class="cki" style="cursor:pointer"><input type="checkbox" class="ckb" ${c.man[i]?'checked':''} onchange="JOBS.find(x=>x.id==='${j.id}').cd.man[${i}]=this.checked;saveJobs()"> ${t}</label>`).join('')}</div>
+   <div class="sec"><h4>🧾 ผู้ตรวจ</h4><div class="g2"><div><label class="f">ชื่อผู้ตรวจ <b>*</b></label><input class="inp" value="${esc(c.by)}" placeholder="ชื่อผู้ตรวจ" oninput="JOBS.find(x=>x.id==='${j.id}').cd.by=this.value;saveJobs()"></div>
+    <div><label class="f">วันที่ตรวจ</label><input class="inp mono" value="${TODAY_TH}" readonly></div>
+    <div class="full"><label class="f">หมายเหตุ</label><input class="inp" value="${esc(c.note)}" placeholder="ไม่บังคับ" oninput="JOBS.find(x=>x.id==='${j.id}').cd.note=this.value;saveJobs()"></div></div></div>`;
+  $('act').innerHTML=`<div class="row2"><button class="btn" style="flex:0 0 80px" onclick="CHK=null;render()">‹ กลับ</button><button class="btn" style="flex:0 0 130px;color:var(--bad)" onclick="retChk()">↩ ส่งกลับ PC</button><button class="btn pc big" onclick="passChk()">✓ ผ่าน → ขั้น 4</button></div>`}
+function passChk(){const j=JOBS.find(x=>x.id===CHK),c=j.cd,k=cnt(j);
+  if(!k.gotSet)return toast('ใส่จำนวนกล่องที่รับจริง');
+  if(k.prob&&!String(j.rcv.why||'').trim())return toast('เลือกเหตุผลที่มีปัญหา');
+
+  if(!c.by.trim())return toast('ใส่ชื่อผู้ตรวจ');
+  if(CHK_MAN.some((_,i)=>!c.man[i]))return toast('ติ๊กรายการ “ตรวจด้วยตา” ให้ครบ');
+  const w=autoChecks(j).filter(x=>!x.ok).length;if(w&&!confirm(`ระบบเตือน ${w} ข้อ · ให้ผ่านต่อไหม?`))return;
+  j.chk={by:c.by,at:TODAY_TH,note:c.note,ok:true};j.stage='send';saveJobs();CHK=null;toast(`${j.id} ผ่านการตรวจ → ขั้น 4 ส่ง บช`);render()}
+function retChk(){modal(`<h3><span>↩ ส่งกลับ PC แก้ไข</span><button class="btn sm" onclick="closeModal()">✕</button></h3>
+  <div class="chips" id="rw">${RET_WHY.map((w,i)=>`<button class="${i===0?'on':''}" onclick="document.querySelectorAll('#rw button').forEach(e=>e.classList.remove('on'));this.classList.add('on')">${w}</button>`).join('')}</div>
+  <label class="f">รายละเอียดที่ต้องแก้</label><input class="inp" id="rwN" placeholder="เช่น เลขที่ RTV พิมพ์ผิด">
+  <div class="row2" style="margin-top:10px"><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn pc" onclick="doRet()">ส่งกลับ</button></div>`)}
+function doRet(){const j=JOBS.find(x=>x.id===CHK),o=document.querySelector('#rw .on');
+  j.ret={why:o?o.textContent:'อื่น ๆ',note:$('rwN').value,by:(j.cd&&j.cd.by)||'ผู้ตรวจ',at:TODAY_TH};
+  (j.rets=j.rets||[]).push({...j.ret});if(j.cd)j.cd.man=[];j.stage='draft';saveJobs();closeModal();CHK=null;toast(`ส่ง ${j.id} กลับขั้น 1 (PC) แล้ว`);render()}
+
+/* ===== ขั้น 4 · ส่ง บช ===== */
+let SEL=new Set(),SENDER='',FED=null,FR=null;
+const csvQ=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+/* v5: ให้บัญชีเห็นของขาด/เกิน + ปัญหา */
+function rcvCols(j){const k=cnt(j);return [k.all,k.gotSet?k.got:'',k.gotSet?k.got-k.all:'',k.prob?(j.rcv.why||'ไม่ระบุ'):'',k.prob?(j.rcv.pnote||''):'']}
+function probLine(j){const k=cnt(j);if(!k.prob)return '';const d=k.gotSet?k.got-k.all:0;
+  return `<div class="hint warn" style="grid-column:1/-1;margin:4px 0 0">⚠ รับ ${k.gotSet?k.got:'-'}/${k.all} กล่อง${d?` (${d<0?'ขาด '+(-d):'เกิน '+d})`:''} · ${esc(j.rcv.why||'ไม่ระบุเหตุผล')}${j.rcv.pnote?' · '+esc(j.rcv.pnote):''}</div>`}
+function csvOf(ids){const rows=[['เลขจ็อบ','เลขที่ RTV','เล่มที่','รหัสสาขา','สาขา','วันที่ส่งคืน','เหตุผลส่งคืน','กล่องตามใบ','กล่องรับจริง','ขาด/เกิน','ปัญหาที่พบ','รายละเอียดปัญหา','ราคารวม (บาท)','ผู้รับของ','วันที่รับ','ผู้ตรวจ','วันที่ตรวจ','แก้ไขก่อนส่ง']];
+  ids.forEach(id=>{const j=JOBS.find(x=>x.id===id);if(j)rows.push([j.id,j.data.doc,j.data.book,j.data.brcode,j.data.brname,j.data.retdate,dVal(j,'reason'),...rcvCols(j),n(j.data.total_amt),j.rcv.by,j.rcv.at,(j.chk||{}).by,(j.chk||{}).at,(j.edits||[]).map(e=>e.at+' '+e.by+': '+e.f.join('/')).join(' | ')])});
+  return rows.map(r=>r.map(csvQ).join(',')).join('\r\n')}
+function dlCsv(name,ids){const b=new Blob(['\ufeff'+csvOf(ids)],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function rF(){$('scr').className='scr';if(FED)return rFEdit();
+  const list=JOBS.filter(x=>x.stage==='send');SEL=new Set([...SEL].filter(id=>list.some(j=>j.id===id)));
+  const sel=list.filter(j=>SEL.has(j.id)),sb=sel.reduce((a,j)=>a+boxN(j),0),sg=sel.reduce((a,j)=>a+cnt(j).got,0),sa=sel.reduce((a,j)=>a+n(j.data.total_amt),0);
+  $('vbar').innerHTML=`<span>เลือกจ็อบที่ผ่านการตรวจ → รวมเป็นใบนำส่งบัญชี 1 ชุด → ส่งออก Excel (CSV)</span>`;
+  $('scr').innerHTML=`<div class="row2" style="margin-bottom:8px;align-items:center"><span class="mut" style="flex:1">รอส่งบัญชี ${list.length} จ็อบ</span><button class="btn sm" style="flex:0 0 auto" onclick="SEL=new Set([${list.length&&SEL.size===list.length?'':list.map(j=>`'${j.id}'`).join(',')}]);R()">${list.length&&SEL.size===list.length?'ยกเลิกทั้งหมด':'เลือกทั้งหมด'}</button></div>
+   ${list.map(j=>`<div class="jc ${SEL.has(j.id)?'sel':''}" onclick="SEL.has('${j.id}')?SEL.delete('${j.id}'):SEL.add('${j.id}');R()"><span class="t"><input type="checkbox" class="ckb" ${SEL.has(j.id)?'checked':''} onclick="event.stopPropagation()" onchange="this.checked?SEL.add('${j.id}'):SEL.delete('${j.id}');R()">${j.id} · RTV <span class="mono">${esc(j.data.book?j.data.book+'/':'')}${esc(j.data.doc)}</span></span><span class="st ${j.aret?'bad':'ok'}">${j.aret?'บช ตีกลับ':'ผ่านตรวจ'}</span>
+     <span class="mut">${esc(j.data.brcode)} ${esc(j.data.brname||'')} · ${boxN(j)} กล่อง${(j.edits||[]).length?` · <span style="color:var(--yel)">✎ แก้ไขแล้ว ${j.edits.length} ครั้ง</span>`:''}</span><span class="mut"><b style="color:var(--ink)">${esc(j.data.total_amt||'-')}</b> บาท</span>
+     ${j.aret?`<div class="hint warn" style="grid-column:1/-1;margin:4px 0 0">↩ ${esc(j.aret.why)}${j.aret.note?' · '+esc(j.aret.note):''} <span class="mut">(${esc(j.aret.by)} ${esc(j.aret.at)})</span></div>`:''}${probLine(j)}<div style="grid-column:1/-1;margin-top:6px"><button class="btn sm" onclick="event.stopPropagation();fEdit('${j.id}')">✎ แก้ไขข้อมูลทั้งหมด</button></div></div>`).join('')||'<div class="hint ok">ไม่มีงานรอส่งบัญชี</div>'}
+   <div class="sec" style="margin-top:6px"><h4>📤 ใบนำส่งชุดใหม่</h4><div class="sum3" style="grid-template-columns:repeat(3,1fr)"><div><b>${sel.length}</b>จ็อบ</div><div><b style="${sg!==sb?'color:var(--bad)':''}">${fmt(sg)}/${fmt(sb)}</b>กล่อง รับจริง/ตามใบ</div><div><b>${fmt(sa)}</b>บาท</div></div>
+    <label class="f">ผู้ส่งบัญชี <b>*</b></label><input class="inp" value="${esc(SENDER)}" placeholder="ชื่อผู้ส่ง" oninput="SENDER=this.value"></div>
+   <div class="sec"><h4>🗂 ประวัติการส่ง <span class="mut">${BATCH.length} ชุด</span></h4>${BATCH.map(b=>`<div class="pdj"><div><b>${b.id}</b> · ${esc(b.at)} · ${b.jobs.length} จ็อบ<div class="mut">ผู้ส่ง ${esc(b.by)} · ${b.jobs.join(', ')}${(b.ret||[]).length?`<br><span style="color:var(--bad)">↩ บช ตีกลับ ${b.ret.join(', ')}</span>`:''}</div></div><button class="btn sm" onclick="dlCsv('${b.id}.csv',${JSON.stringify(b.jobs).replace(/"/g,'&quot;')})">⬇ Excel</button></div>`).join('')||'<span class="mut">ยังไม่เคยส่ง</span>'}</div>`;
+  $('act').innerHTML=`<button class="btn pc big" ${sel.length?'':'disabled style="opacity:.5"'} onclick="sendAcc()">📤 ส่งบัญชี (${sel.length} จ็อบ)</button>`}
+function fEdit(id){const j=JOBS.find(x=>x.id===id);D=loadD(j);ERR={};MODE='fill';FED=id;
+  FR={rcv:{by:j.rcv.by||'',at:j.rcv.at||'',got:j.rcv.got??'',note:j.rcv.note||'',why:j.rcv.why||'',pnote:j.rcv.pnote||''},chk:{by:(j.chk||{}).by||'',at:(j.chk||{}).at||''},who:FR&&FR.who||'',why:''};render()}
+const frIn=(o,k,lab,req,ph,mono)=>`<div class="fl"><label class="f">${lab}${req?' <b>*</b>':''}</label><input class="inp ${mono?'mono':''}" value="${esc(FR[o][k])}" placeholder="${ph||''}" oninput="FR['${o}']['${k}']=this.value"></div>`;
+function rFEdit(){const j=JOBS.find(x=>x.id===FED);
+  $('vbar').innerHTML=`<button class="btn sm" onclick="fCancel()">‹ รายการ</button><span>✎ แก้ไข <b>${j.id}</b> ก่อนส่ง บช · แก้ได้ทุกช่อง · กดบันทึกแล้วยังอยู่ในขั้น 4</span><button class="btn sm" onclick="showJson()">{ } JSON</button>`;
+  $('scr').innerHTML=`<div class="hint">ข้อมูลใบ RTV (ช่องเดียวกับที่ PC กรอก) + ข้อมูลรับของ / ตรวจ · ถ้าไม่กดบันทึก ข้อมูลเดิมไม่เปลี่ยน</div>`+rA()+checks()+
+   `<div class="sec pp"><h4>📦 ข้อมูลรับของ (ขั้น 2)</h4><div class="g2">${frIn('rcv','by','ผู้รับของ',1)}${frIn('rcv','at','วันที่รับ',0,'d/m/yy',1)}${frIn('rcv','got',`รับจริง (กล่อง) · ตามใบ ${boxN({data:record()})}`,0,'',1)}${frIn('rcv','note','หมายเหตุ')}${frIn('rcv','why','ปัญหาที่พบ (บังคับถ้ารับไม่ตรงใบ)',0,'เช่น จำนวนกล่องไม่ตรงใบ')}${frIn('rcv','pnote','รายละเอียดปัญหา')}</div></div>
+   <div class="sec pp"><h4>📄 ข้อมูลการตรวจ (ขั้น 3)</h4><div class="g2">${frIn('chk','by','ผู้ตรวจ',1)}${frIn('chk','at','วันที่ตรวจ',0,'d/m/yy',1)}</div></div>
+   <div class="sec pp"><h4>🧾 บันทึกการแก้ไข</h4><div class="g2"><div class="fl"><label class="f">ผู้แก้ไข <b>*</b></label><input class="inp" value="${esc(FR.who)}" placeholder="ชื่อผู้แก้" oninput="FR.who=this.value"></div><div class="fl"><label class="f">แก้เพราะ</label><input class="inp" value="${esc(FR.why)}" placeholder="เช่น ยอดเงินพิมพ์ผิด" oninput="FR.why=this.value"></div></div>
+   ${(j.edits||[]).length?`<div class="mut" style="margin-top:6px">ประวัติ: ${j.edits.map(e=>`${esc(e.at)} ${esc(e.by)}${e.why?' ('+esc(e.why)+')':''} · ${esc(e.f.join(', ')||'-')}`).join('<br>')}</div>`:''}</div>`;
+  $('act').innerHTML=`<div class="row2"><button class="btn" style="flex:0 0 96px" onclick="fCancel()">ยกเลิก</button><button class="btn pc big" onclick="fSave()">💾 บันทึกการแก้ไข</button></div>`}
+function fCancel(){FED=null;D=blank();render()}
+function fSave(){const j=JOBS.find(x=>x.id===FED);
+  const miss=missing();
+  if(miss.length){ERR={};miss.forEach(f=>ERR[f.key]=1);R();return toast('กรอกช่อง * ให้ครบ: '+miss.map(f=>f.label).join(', '))}
+  if(!FR.rcv.by.trim())return toast('ใส่ชื่อผู้รับของ');if(!FR.chk.by.trim())return toast('ใส่ชื่อผู้ตรวจ');if(!FR.who.trim())return toast('ใส่ชื่อผู้แก้ไข');
+  const nd=record(),ch=[];if(cnt({data:nd,rcv:{...j.rcv,...FR.rcv}}).prob&&!FR.rcv.why.trim())return toast('ใส่ปัญหาที่พบ (รับไม่ตรงใบ / คลังแจ้งปัญหา)');const lb=k=>(FD(k)||{label:k}).label;
+  new Set([...Object.keys(j.data),...Object.keys(nd)]).forEach(k=>{if(k==='extra'){new Set([...Object.keys(j.data.extra||{}),...Object.keys(nd.extra||{})]).forEach(x=>{if(JSON.stringify((j.data.extra||{})[x])!==JSON.stringify((nd.extra||{})[x]))ch.push(lb(x))});return}
+    const nr=v=>k==='rows'?JSON.stringify((v||[]).map(r=>Object.fromEntries(Object.entries(r).filter(([,x])=>String(x??'').trim())))):JSON.stringify(v??'');if(nr(j.data[k])!==nr(nd[k]))ch.push(k==='rows'?'รายการสินค้า':lb(k))});
+  [['rcv','by','ผู้รับของ'],['rcv','at','วันที่รับ'],['rcv','got','รับจริง'],['rcv','note','หมายเหตุรับ'],['rcv','why','ปัญหาที่พบ'],['rcv','pnote','รายละเอียดปัญหา'],['chk','by','ผู้ตรวจ'],['chk','at','วันที่ตรวจ']].forEach(([o,k,l])=>{if(String((j[o]||{})[k]??'')!==String(FR[o][k]))ch.push(l)});
+  if(!ch.length){toast('ไม่มีอะไรเปลี่ยน');return fCancel()}
+  j.data=nd;Object.assign(j.rcv,FR.rcv);j.chk=Object.assign(j.chk||{},FR.chk);
+  (j.edits=j.edits||[]).push({at:TODAY_TH,by:FR.who.trim(),why:FR.why.trim(),f:ch});saveJobs();
+  toast(`บันทึก ${j.id} แล้ว · แก้ ${ch.length} ช่อง`);FED=null;D=blank();render()}
+function sendAcc(){if(!SEL.size)return toast('เลือกจ็อบอย่างน้อย 1');if(!SENDER.trim())return toast('ใส่ชื่อผู้ส่งบัญชี');
+  const no=Math.max(0,...BATCH.map(b=>+b.id.split('-')[1]))+1,b={id:'ACC-'+String(no).padStart(4,'0'),at:TODAY_TH,by:SENDER.trim(),jobs:[...SEL]};
+  BATCH.unshift(b);saveBatch();JOBS.forEach(j=>{if(SEL.has(j.id)){j.stage='sent';j.batch=b.id;if(j.aret){const l=(j.rets||[]).filter(r=>r.ac).pop();if(l)l.fixed=TODAY_TH;delete j.aret}}});saveJobs();SEL=new Set();
+  dlCsv(b.id+'.csv',b.jobs);toast(`ส่งบัญชีแล้ว · ${b.id} · ${b.jobs.length} จ็อบ · ดาวน์โหลด Excel แล้ว`);render()}
+
+/* ===== ขั้น 5 · บัญชีรับเอกสาร / ตีกลับ (v5) ===== */
+let ASEL=new Set(),AFLT='wait',ABY='',AHAND=false;
+const ARET_WHY=['เอกสารไม่ครบ / ตกหล่น','ใบกำกับภาษีไม่มา','ยอดเงินไม่ตรง','จำนวนไม่ตรงเอกสาร','อื่น ๆ'];
+function rG(){$('scr').className='scr';
+  const wait=JOBS.filter(j=>j.stage==='sent'),got=JOBS.filter(j=>j.stage==='acc'),w=AFLT==='wait',list=w?wait:got;
+  ASEL=new Set([...ASEL].filter(id=>wait.some(j=>j.id===id)));const sel=wait.filter(j=>ASEL.has(j.id));
+  $('vbar').innerHTML='<span>เลือกจ็อบที่ <b>เอกสารตัวจริงถึงมือแล้ว</b> → กดรับ · ไม่ครบ → ตีกลับพร้อมเหตุผล</span>';
+  const card=j=>`<div class="jc ${ASEL.has(j.id)?'sel':''}" ${w?`onclick="aTog('${j.id}')"`:''}><span class="t">${w?`<input type="checkbox" class="ckb" ${ASEL.has(j.id)?'checked':''} onclick="event.stopPropagation();aTog('${j.id}')">`:''}${j.id} · RTV <span class="mono">${esc(j.data.book?j.data.book+'/':'')}${esc(j.data.doc)}</span></span><span class="st ${pst(j).c}">${pst(j).t}</span>
+     <span class="mut">${esc(j.data.brcode)} ${esc(j.data.brname||'')} · ${boxN(j)} กล่อง</span><span class="mut"><b style="color:var(--ink)">${esc(j.data.total_amt||'-')}</b> บาท</span>
+     ${j.acc?`<span class="mut" style="grid-column:1/-1">รับโดย ${esc(j.acc.by)} · ${esc(j.acc.at)}</span>`:''}${probLine(j)}
+     <div style="grid-column:1/-1;margin-top:6px;display:flex;gap:6px"><button class="btn sm" onclick="event.stopPropagation();pcView('${j.id}')">🔍 ดูรายละเอียด</button><button class="btn sm" style="color:var(--bad)" onclick="event.stopPropagation();aRet('${j.id}')">↩ ตีกลับ</button></div></div>`;
+  const bs=[...new Set(list.map(j=>j.batch))];
+  $('scr').innerHTML=`<div class="chips flt"><button class="${w?'on':''}" onclick="AFLT='wait';R()">รอรับ ${wait.length}</button><button class="${w?'':'on'}" onclick="AFLT='got';R()">รับแล้ว ${got.length}</button></div>
+   ${bs.map(b=>{const x=BATCH.find(y=>y.id===b)||{},js=list.filter(j=>j.batch===b);return `<div class="mut" style="margin:8px 0 4px;display:flex;align-items:center;gap:8px"><span style="flex:1">🗂 <b style="color:var(--ink)">${b}</b> · ส่ง ${esc(x.at||'-')} โดย ${esc(x.by||'-')}</span>${w?`<button class="btn sm" onclick="aAll('${b}')">เลือกทั้งชุด</button>`:''}</div>${js.map(card).join('')}`}).join('')||`<div class="hint ok">${w?'ไม่มีเอกสารรอรับ':'ยังไม่มีจ็อบที่รับแล้ว'}</div>`}
+   ${w&&wait.length?`<div class="sec" style="margin-top:6px"><h4>🔵 รับเอกสาร</h4><label class="f">ผู้รับ (บัญชี) <b>*</b></label><input class="inp" value="${esc(ABY)}" placeholder="ชื่อผู้รับ" oninput="ABY=this.value">
+    <label class="chk" style="margin-top:8px"><input type="checkbox" ${AHAND?'checked':''} onchange="AHAND=this.checked"> ได้เอกสารตัวจริงครบแล้ว</label></div>`:''}`;
+  $('act').innerHTML=w?`<button class="btn pc big" ${sel.length?'':'disabled style="opacity:.5"'} onclick="aRecv()">✓ รับเอกสาร (${sel.length} จ็อบ)</button>`:''}
+function aTog(id){ASEL.has(id)?ASEL.delete(id):ASEL.add(id);AHAND=false;R()}
+function aAll(b){JOBS.forEach(j=>{if(j.stage==='sent'&&j.batch===b)ASEL.add(j.id)});AHAND=false;R()}
+function aRecv(){if(!ASEL.size)return toast('เลือกจ็อบอย่างน้อย 1');if(!ABY.trim())return toast('ใส่ชื่อผู้รับ');if(!AHAND)return toast('ติ๊ก “ได้เอกสารตัวจริงครบแล้ว” ก่อน');
+  const c=ASEL.size;JOBS.forEach(j=>{if(ASEL.has(j.id)&&j.stage==='sent'){j.stage='acc';j.acc={by:ABY.trim(),at:TODAY_TH}}});ASEL=new Set();AHAND=false;saveJobs();toast(`บัญชีรับเอกสารแล้ว ${c} จ็อบ`);R()}
+function aRet(id){modal(`<h3><span>↩ ตีกลับ ${id} → ขั้น 4</span><button class="btn sm" onclick="closeModal()">✕</button></h3>
+  <label class="f">เหตุผล <b>*</b></label><div class="chips" id="aw">${ARET_WHY.map(w=>`<button onclick="document.querySelectorAll('#aw button').forEach(e=>e.classList.remove('on'));this.classList.add('on')">${w}</button>`).join('')}</div>
+  <label class="f">รายละเอียด <span class="mut">(บังคับถ้าเลือก “อื่น ๆ”)</span></label><input class="inp" id="awN" placeholder="เช่น ขาดใบกำกับภาษี 1 ใบ">
+  <label class="f">ผู้ตีกลับ <b>*</b></label><input class="inp" id="awB" value="${esc(ABY)}" placeholder="ชื่อบัญชี">
+  <div class="row2" style="margin-top:10px"><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn pc" onclick="aDoRet('${id}')">ตีกลับ</button></div>`)}
+function aDoRet(id){const j=JOBS.find(x=>x.id===id),o=document.querySelector('#aw .on'),note=$('awN').value.trim(),by=$('awB').value.trim();
+  if(!o)return toast('เลือกเหตุผล');if(o.textContent==='อื่น ๆ'&&!note)return toast('ใส่รายละเอียด');if(!by)return toast('ใส่ชื่อผู้ตีกลับ');
+  ABY=by;j.aret={why:o.textContent,note,by,at:TODAY_TH,ac:1};(j.rets=j.rets||[]).push({...j.aret});
+  const b=BATCH.find(x=>x.id===j.batch);if(b){b.ret=[...new Set([...(b.ret||[]),id])];saveBatch()}
+  delete j.batch;delete j.acc;j.stage='send';ASEL.delete(id);saveJobs();closeModal();toast(`ตีกลับ ${id} ไปขั้น 4 แล้ว`);R()}
+
+/* ===== 👑 ภาพรวม + นับวันค้าง (v5 · ดูอย่างเดียว) ===== */
+const OWN={PC:{t:'PC',c:'var(--pc)'},TR:{t:'ขนส่ง/คลัง',c:'var(--tr)'},AC:{t:'บัญชี',c:'var(--ac)'}};
+let OO='',OF='open',OQ='',LIM=(()=>{try{return +localStorage.getItem('rtv-v5-lim')||7}catch(e){return 7}})();
+function setLim(v){LIM=v;try{localStorage.setItem('rtv-v5-lim',v)}catch(e){}R()}
+const dn=v=>{const t=Date.parse(toISO(v));return isNaN(t)?null:Math.round(t/864e5)};
+const gap=(a,b)=>{const x=dn(a),y=dn(b);return x===null||y===null?null:Math.max(0,y-x)};
+const later=(...a)=>a.filter(v=>dn(v)!==null).sort((x,y)=>dn(y)-dn(x))[0]||'';
+const owner=j=>j.stage==='draft'?'PC':j.stage==='sent'?'AC':'TR';
+const batchAt=j=>(BATCH.find(b=>b.id===j.batch)||{}).at||'';
+/* วันที่งานเข้าขั้นปัจจุบัน */
+const since=j=>({draft:()=>j.ret?j.ret.at:j.created,recv:()=>later(j.sub,j.created),check:()=>later(j.rcv.at,j.sub),send:()=>later((j.chk||{}).at,(j.aret||{}).at),sent:()=>batchAt(j)}[j.stage]||(()=>''))()||j.created;
+const stuck=j=>j.stage==='acc'?0:gap(since(j),TODAY_TH)||0;
+function flags(j){if(j.stage==='acc')return [];const a=[],k=cnt(j);
+  if(stuck(j)>LIM)a.push(`ค้าง ${stuck(j)} วัน (เกิน ${LIM})`);if(k.prob)a.push(k.gotSet&&k.got!==k.all?`รับ ${k.got}/${k.all} กล่อง`:(j.rcv.why||'คลังแจ้งปัญหา'));
+  if(j.ret)a.push('ส่งกลับ PC: '+j.ret.why);if(j.aret)a.push('บช ตีกลับ: '+j.aret.why);return a}
+function dayStrip(j){const cur=pst(j).i,ds=[j.created,j.rcv.done?j.rcv.at:'',(j.chk||{}).at,batchAt(j),(j.acc||{}).at],nm=['เปิด','รับ','ตรวจ','ส่ง บช','บช รับ'],sd=v=>String(v||'').split('/').slice(0,2).join('/');
+  return `<div class="dst">${nm.map((t,x)=>{if(j.stage!=='acc'&&x===cur)return `<span class="${stuck(j)>LIM?'l':'c'}">${t}<b>ค้าง ${stuck(j)} ว</b>${sd(since(j))}</span>`;
+    if(x<cur||j.stage==='acc'){const g=x?gap(ds[x-1],ds[x]):null;return `<span class="d">${t}<b>${x?(g===null?'–':g+' ว'):'✓'}</b>${sd(ds[x])||'–'}</span>`}return `<span>${t}<b>–</b>&nbsp;</span>`}).join('')}</div>`}
+function rO(){$('scr').className='scr';$('role').style.display='none';$('vsw').style.display='none';$('top').className='top';$('top').style.background='#334155';
+  $('ttl').innerHTML='👑 ภาพรวม<small>ทุกฝ่ายดูได้ · ดูอย่างเดียว · งานค้างนานสุดอยู่บน</small>';
+  const open=JOBS.filter(j=>j.stage!=='acc'),done=JOBS.filter(j=>j.stage==='acc'),fl=open.filter(j=>flags(j).length),mx=Math.max(1,...Object.keys(OWN).map(o=>open.filter(j=>owner(j)===o).length));
+  $('vbar').innerHTML=`<span>ต้องตามเมื่อค้างเกิน</span><div class="mode">${[3,7,14].map(v=>`<button class="${LIM===v?'on':''}" onclick="setLim(${v})">${v} วัน</button>`).join('')}</div>`;
+  const q=OQ.trim().toLowerCase(),base=OF==='done'?done:OF==='flag'?fl:open;
+  const list=base.filter(j=>(!OO||OF==='done'||owner(j)===OO)&&(!q||[j.id,j.data.doc,j.data.book,j.data.brcode,j.data.brname].join(' ').toLowerCase().includes(q))).sort((a,b)=>stuck(b)-stuck(a));
+  $('scr').innerHTML=`<div class="ov4"><div><b>${open.length}</b>ยังไม่จบ</div><div><b style="color:${fl.length?'var(--bad)':'var(--ok)'}">${fl.length}</b>ต้องตาม</div><div><b>${fmt(open.reduce((a,j)=>a+n(j.data.total_amt),0))}</b>บาทค้าง</div><div><b style="color:var(--ok)">${done.length}</b>บช รับแล้ว</div></div>
+   <div class="sec"><h4>งานค้างอยู่ที่ใคร<span class="sp"></span><span class="mut">แตะเพื่อกรอง</span></h4>${Object.entries(OWN).map(([o,v])=>{const a=open.filter(j=>owner(j)===o);return `<button class="own ${OO===o?'on':''}" style="--c:${v.c}" onclick="OO=OO==='${o}'?'':'${o}';if(OF==='done')OF='open';R()"><b>${v.t}</b><span><i style="width:${a.length/mx*100}%"></i></span><span>${a.length} งาน${a.length?` <span class="mut">· นานสุด ${Math.max(...a.map(stuck))} วัน</span>`:''}</span></button>`}).join('')}</div>
+   <input class="inp" id="oq" placeholder="🔍 ค้นหา เลขจ็อบ / เลขที่ RTV / สาขา" value="${esc(OQ)}" oninput="OQ=this.value;clearTimeout(window._oq);window._oq=setTimeout(()=>{if(ROLE!=='ADMIN')return;R();const e=$('oq');e.focus();e.setSelectionRange(99,99)},250)" style="margin-bottom:8px">
+   <div class="chips flt">${[['open','ยังไม่จบ '+open.length],['flag','ต้องตาม '+fl.length],['done','บช รับแล้ว '+done.length]].map(([k,l])=>`<button class="${OF===k?'on':''}" onclick="OF='${k}';R()">${l}</button>`).join('')}${OO&&OF!=='done'?`<button onclick="OO='';R()">✕ ${OWN[OO].t}</button>`:''}</div>
+   ${list.map(j=>{const f=flags(j),p=pst(j);return `<div class="jc" onclick="pcView('${j.id}')"><span class="t">${j.id} · RTV <span class="mono">${esc(j.data.book?j.data.book+'/':'')}${esc(j.data.doc||'-')}</span></span><span class="st ${p.c}">${p.t}</span>
+     <span class="mut">${esc(j.data.brcode||'')} ${esc(j.data.brname||'')}${j.stage==='acc'?'':` · อยู่ที่ <b style="color:${OWN[owner(j)].c}">${OWN[owner(j)].t}</b>`}</span><span class="mut">${esc(j.data.total_amt||'-')} บาท</span>
+     <div style="grid-column:1/-1">${dayStrip(j)}${f.length?`<div class="hint warn" style="margin:6px 0 0">⚠ ${f.map(esc).join(' · ')}</div>`:''}${j.stage==='acc'?`<div class="hint ok" style="margin:6px 0 0">✓ ใช้เวลารวม ${gap(j.created,j.acc.at)??'–'} วัน</div>`:''}</div></div>`}).join('')||'<div class="hint ok">ไม่มีงานในกลุ่มนี้</div>'}`;
+  $('act').innerHTML=''}
+
+Promise.race([loadPhotos(),new Promise(r=>setTimeout(r,3000))]).then(()=>location.hash==='#overview'?navGo('ADMIN'):SES?navGo(SES):render());
+</script>
+</body>
+</html>
